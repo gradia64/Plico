@@ -7,13 +7,13 @@
 
 # Plico
 
-A true native PDF editor for Linux, built with **Qt6** and **PySide6**, using
+A PDF editor for Linux, built with **Qt6** and **PySide6**, using
 **PyMuPDF** to read and render PDFs and **pikepdf** (qpdf) to compress them.
 
 > The PDF file is never touched until you save.
 
 <p align="center">
-  <img src="flatpak/screenshots/main.png" alt="Plico — main window" width="32%" />
+  <img src="flatpak/screenshots/main.png" alt="Plico: main window" width="32%" />
   <img src="flatpak/screenshots/edit.png" alt="Text editing" width="32%" />
   <img src="flatpak/screenshots/redact.png" alt="Redaction" width="32%" />
 </p>
@@ -43,20 +43,20 @@ A true native PDF editor for Linux, built with **Qt6** and **PySide6**, using
   document it belongs to. You can also merge an image (a photographed
   receipt tacked onto the end of a PDF)
 - **Create a PDF from images** (_File → Create from Images…_, `Ctrl+Shift+N`):
-  photos and scans — PNG, JPEG, TIFF, BMP, GIF — become one page each, in
+  photos and scans (PNG, JPEG, TIFF, BMP, GIF) become one page each, in
   the chosen order. A scan keeps its real size (an A4 at 300 dpi stays an
   A4), a phone photo is fitted to an A4 oriented like the photo, and JPEGs
   are embedded without being recompressed
-- **Extract pages** (split) into a new file with a range like `1-3,5,8` —
-  the typed order is preserved, so this doubles as reordering. Commas and
+- **Extract pages** (split) into a new file with a range like `1-3,5,8`.
+  The typed order is preserved, so this doubles as reordering. Commas and
   blanks separate alike: `1 3` is pages 1 and 3
 - **Find** (_Edit → Find…_, `Ctrl+F`): a bar under the page highlights every
   match, `Enter`/`F3` goes to the next, `Shift+F3` to the previous, `Esc`
   closes. It also finds words just recognised by OCR, before saving
 - **Settings** (_Settings → Configure Plico…_, `Ctrl+Shift+,`): the interface
-  language — automatic, that is the system's, or one of Italian, English,
+  language (automatic, that is the system's, or one of Italian, English,
   French, German and Spanish; a system language Plico does not have gets
-  English — and the icon in the notification area. With the icon, the X can
+  English) and the icon in the notification area. With the icon, the X can
   also minimize Plico to the notification area instead of closing it: you
   quit from _File → Quit_ (`Ctrl+Q`) or from "Quit" in the icon's menu. The
   language changes at the next start
@@ -72,7 +72,7 @@ A true native PDF editor for Linux, built with **Qt6** and **PySide6**, using
   the package manager handles it, and the Flatpak, which has no network
   access, opens the releases page
 - **Undo/Redo** in full, backed by `QUndoStack`
-- **Asynchronous rendering** in a separate thread — the UI never blocks
+- **Asynchronous rendering** in a separate thread, so the UI never blocks
 - **Lazy rendering**: only the visible pages are rendered, not the whole
   document
 - **Byte-budgeted page cache**, LRU for thumbnails
@@ -85,19 +85,19 @@ A true native PDF editor for Linux, built with **Qt6** and **PySide6**, using
   resample": the gain is the real one, measured on the file actually written
   (and the "light" level is lossless)
 - **True redaction**: draw a zone over the data to remove, or drag over the
-  words, and at save time the text is **removed**, not covered — what
+  words, and at save time the text is **deleted from the file**, so what
   remains can no longer be copied or searched. Form fields and notes under
   the zone go too, while redacting a word leaves the lines above and below
   untouched
-- **Fill AcroForm forms**: type on the page, with the "Form" dock in view —
-  text, including multi-line, checkboxes and dropdowns — and the values land
+- **Fill AcroForm forms**: type on the page, with the "Form" dock in view (text,
+  including multi-line, checkboxes and dropdowns), and the values land
   in the file at save time, with undo/redo
 - **Minimal text editing**: a click on a line opens an editor on the page;
   the old text is removed from the file and the new one written in the same
-  spot, with the same size, colour and — when installed — the same font.
+  spot, with the same size, colour and, when installed, the same font.
   Nearby lines stay intact even with single line spacing
 - **OCR** (_Edit → Recognize Text…_, `Ctrl+Shift+O`): a scan becomes
-  **searchable and selectable** without changing its appearance — the
+  **searchable and selectable** without changing its appearance: the
   recognised text is written under the image, invisible. You choose which
   pages and in which language, and each run is a single undo step
 - **Signing** (_File → Sign…_, `Ctrl+Shift+D`): a **PAdES** signature with
@@ -108,7 +108,7 @@ A true native PDF editor for Linux, built with **Qt6** and **PySide6**, using
 - **Password-protected PDFs**: Plico asks for the password when opening, and
   saving over the file (compressed or signed too) keeps it encrypted
   (AES-256) with the same password and permissions. A new file written with
-  “Save As” is not protected, unless you use _File → Protect with
+  "Save As" is not protected, unless you use _File → Protect with
   Password…_, which sets a password and permissions (or removes the password)
 - **Printing** (_File → Print…_, `Ctrl+P`): the document as it would be
   saved, redacted zones included, all of it or only some pages
@@ -163,7 +163,7 @@ chosen by the user. Everything derives from this list:
 - **rendering**: the worker opens the source documents read-only, on demand,
   and renders without coordinating with the model
 - **saving**: materialises the list by copying each source once and then
-  placing the pages in order in the output file — copying twice from the
+  placing the pages in order in the output file. Copying twice from the
   same source would rename or lose form fields
 
 A page's identity is always the pair `(source_id, source_index)`, never
@@ -175,7 +175,7 @@ The views **observe the model**: `PageView` and `ThumbnailBar` connect to the
 `changed` / `page_changed` signals, so an undo is reflected on both
 automatically, with no need for the window to remember to refresh them.
 
-### Rotation: two values, not one
+### Rotation: two values
 
 `base_rotation` is the PDF's original `/Rotate`, `rotation` is the offset
 chosen by the user. Rendering composes the two, saving writes the sum
@@ -200,7 +200,7 @@ Extracting pages over an open file, instead, is not allowed.
 ### Compression: where the gain really comes from
 
 "Save Compressed" (`Ctrl+Shift+C`) writes a smaller copy of the virtual
-document — so it respects deletions, reordering and rotations — and leaves
+document (so it respects deletions, reordering and rotations) and leaves
 the original PDFs untouched.
 
 | Level | What it does | Lossless? |
@@ -217,13 +217,13 @@ images counts (a 3.4 MB JPEG over 3 pages stays at 100% with "light",
 drops to 52% with "medium" and to 36% with "strong").
 
 The level says _how much_, not _what_: two extra choices sit under the
-dropdown. **"Images only"** skips file repacking — useful on a scan, where
+dropdown. **"Images only"** skips file repacking. It helps on a scan, where
 the gain is in the images, while on a text-only document it gains nothing and
 the program says so instead of writing an identical copy. **"Pages to
 resample"** leaves the images of the other pages intact, useful when heavy
 scans sit among text pages. There is one case where nothing is gained: if
 two pages share the same image, compressing only one would force the other
-to get its own copy, and the file would grow — then nothing is written and
+to get its own copy, and the file would grow, so nothing is written and
 the message explains why.
 
 The gain is not an estimate: the compressed file is really written (next to
@@ -233,12 +233,12 @@ weighs, adopting it only if it gained.
 Compression runs in a separate thread, so the window stays responsive even
 on large files.
 
-### Redaction: the text really goes away
+### Redaction: the text is deleted
 
 `Ctrl+Shift+X` (_Edit → Erase Area_) activates the tool: drag a rectangle
 over the data to remove, a plain click on a zone cancels it, `Esc` exits.
 An already drawn zone is **corrected without redrawing it**: the corners
-resize it, the centre moves it. Zones stay **editable until you save** —
+resize it, the centre moves it. Zones stay **editable until you save**:
 they are undo commands like the others (`Ctrl+Z`).
 
 The result **shows right away**, without saving and reopening. With the tool
@@ -248,14 +248,14 @@ preview**: the redactions applied to an in-memory copy of the page, by the
 same code as the save, so you also see what goes away with the words (a
 border, part of an image). Every mark is confirmed by a notice over the page,
 and the window title counts the redactions still to apply. Before writing the
-file — save, sign, compressed copy, page extraction — Plico asks for
+file (save, sign, compressed copy, page extraction), Plico asks for
 confirmation with the number of zones and the pages, because from there the
 content cannot be recovered.
 
 At save time PyMuPDF rewrites the content streams and **removes** the words
 that fall inside the zone: neither the text nor the image under the
-rectangle remains in the file. A black rectangle drawn on top — what many
-tools do — would leave the secret copyable and searchable. The **notes**
+rectangle remains in the file. A black rectangle drawn on top, as many
+tools do, would leave the secret copyable and searchable. The **notes**
 and **form fields** touched by the zone go too: a field filled with a name
 would otherwise stay in the file, value included.
 
@@ -276,7 +276,7 @@ Four things to know:
 
 - words are taken **whole** (a mark in the middle of a word would hide
   nothing), and the minimum unit is the word, not the letter;
-- a word mark — from _Erase Word_ or _Erase Selection_ — removes the text
+- a word mark (from _Erase Word_ or _Erase Selection_) removes the text
   of **its line only**: with single line spacing the letters of the lines
   above and below touch its box, and stay where they are. A **drawn** zone,
   instead, removes everything it touches, because that is what was drawn,
@@ -299,7 +299,7 @@ that is only an image (a scan), says so next to the pointer. The tool
 corrects text that is there: it does not add new text in an empty spot. The
 correction shows immediately on the page and is a command like the others
 (`Ctrl+Z`); it enters the file only at save time, where the old text is
-**removed** from the content stream — not covered — and the new one written
+**removed** from the content stream and the new one written
 in the same spot. Background, table borders and text beside it stay, as do
 the lines above and below: the old text is removed from a band around the
 line, not from its box, which with single line spacing would also touch the
@@ -313,27 +313,27 @@ font is the document's when it can be reused, otherwise the same one
 installed on the system, otherwise a look-alike (serif, sans or monospace)
 with the same style.
 
-### Forms: filling the PDF, not just reading it
+### Forms: filling in fields
 
 You fill in **on the page**: a click on a text field opens the editor where
 the field is, a checkbox is ticked where you clicked it, a radio button
 chooses the answer it represents. The **Form** dock (on the right) lists the
 fields of the page in view and stays the route for those that cannot be
-typed on the page — dropdowns, multi-line text, read-only fields. Values
+typed on the page: dropdowns, multi-line text, read-only fields. Values
 stay **editable until you save** and go through the same undo/redo as the
 rest (`Ctrl+Z`).
 
 An AcroForm field is not PDF content but an annotation with a value, and
 Plico treats it as such: field **descriptions** come from the source, the
 **values** you write live in the model, and `save.py` applies them while
-materialising the pages — before redactions, so a redaction over a field
+materialising the pages, before redactions, so a redaction over a field
 carries it away. The value drawn on the page is the model's, that is, the
 one that _will be_ in the file.
 
 A field is written **only if you touch it**: one never opened keeps the
 value it had in the source, which is not the same as emptying it. A group
-of radio buttons is **one question** — the dock shows it as a dropdown of
-answers — and you can also choose by clicking one on the page. Signatures
+of radio buttons is **one question** (the dock shows it as a dropdown of
+answers), and you can also choose by clicking one on the page. Signatures
 belong to _File → Sign…_.
 
 ### OCR: making a scan searchable
@@ -341,7 +341,7 @@ belong to _File → Sign…_.
 _Edit → Recognize Text…_ (`Ctrl+Shift+O`) reads the chosen pages with
 Tesseract and writes an **invisible text layer** under the image (render
 mode 3). The page looks identical, but the text can be selected, copied,
-searched with `Ctrl+F` — and _Erase Word_ (`Ctrl+Shift+F`) finally finds
+searched with `Ctrl+F`, and _Erase Word_ (`Ctrl+Shift+F`) finally finds
 it, which on an unmarked scan is impossible. It finds it right away, not
 only after saving: the layer enters the file at save time, but search also
 looks at the words just recognised.
@@ -349,8 +349,8 @@ looks at the words just recognised.
 Recognition costs (about half a second per A4 page at 300 dpi), so it is
 not automatic: you write the pages as in _Extract Pages_ (`3`, `4-8`,
 `1-3,5`; all of them are proposed when it opens) and choose the language, with
-the interface's and English together as the proposal. It runs in the thread pool with a cancellable progress bar —
-while it runs the window accepts no page edits on the pages it is reading —
+the interface's and English together as the proposal. It runs in the thread pool with a cancellable progress bar
+(while it runs, the window accepts no edits on the pages it is reading),
 and each run is **a single** undo step: one `Ctrl+Z` removes the layer from
 all pages at once. At the end a notice over the page says on how many pages it
 read text (or that it found none), besides the status bar.
@@ -365,10 +365,10 @@ and German, and proposes the interface language together with English. The
 Tesseract library must be present: in the Flatpak it is compiled in (see
 Flatpak), on a distribution it is the `tesseract` / `libtesseract` package.
 
-### Signing: a signed PDF, not a stamp
+### Signing: PAdES signatures
 
 _File → Sign…_ (`Ctrl+Shift+D`) signs the document with a PKCS#12
-certificate (`.p12` / `.pfx`) and produces a **PAdES** signature — the PDF
+certificate (`.p12` / `.pfx`) and produces a **PAdES** signature, the PDF
 signature profile European readers recognise. You choose whether the
 signature stays invisible or appears in a box at the bottom right with name,
 date and reason: the box is page content, so it cannot be removed without
@@ -403,8 +403,8 @@ Four things this implementation does and one it does not:
 _File → Verify Signatures…_ re-reads the signatures from the **file on
 disk** and distinguishes the cases that matter: intact and trusted; intact
 but from an unknown certificate (amber, not red: it is still a real
-signature); intact but on a document **modified after signing** — valid only
-for the signed version; **broken** signature, i.e. the content it covered
+signature); intact but on a document **modified after signing** (valid only
+for the signed version); **broken** signature, i.e. the content it covered
 changed (red, always, even if the file has later revisions); invalid
 signature or expired certificate. A module that was never signed is not
 mistaken for a signed document.
@@ -428,8 +428,8 @@ mistaken for a signed document.
 - PyMuPDF (pymupdf) ≥ 1.24.3
 - pikepdf ≥ 9 (targeted compression)
 - pyHanko ≥ 0.37 (PAdES signing; brings cryptography and validation)
-- Tesseract (library, 4 or 5) and at least one language data file for OCR —
-  the Flatpak ships both
+- Tesseract (library, 4 or 5) and at least one language data file for OCR
+  (the Flatpak ships both)
 
 ## Installation
 
@@ -680,11 +680,11 @@ same shortcut to two menu entries.
 
 ## License
 
-GPL v3 — see [LICENSE](LICENSE).
+GPL v3: see [LICENSE](LICENSE).
 
 ## About
 
-A true native PDF editor for Linux: merge, split, rotate, reorder, redact, OCR, sign, save. Qt6 + PySide6 + PyMuPDF.
+A PDF editor for Linux: merge, split, rotate, reorder, redact, OCR, sign, save. Qt6 + PySide6 + PyMuPDF.
 
 ### Topics
 

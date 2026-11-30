@@ -7,14 +7,14 @@
 
 # Plico
 
-Un verdadero editor PDF nativo para Linux, creado con **Qt6** y **PySide6**, que
+Un editor PDF para Linux, creado con **Qt6** y **PySide6**, que
 usa **PyMuPDF** para leer y renderizar PDFs y **pikepdf** (qpdf) para
 comprimirlos.
 
 > El archivo PDF no se toca hasta que guardas.
 
 <p align="center">
-  <img src="flatpak/screenshots/main.png" alt="Plico — ventana principal" width="32%" />
+  <img src="flatpak/screenshots/main.png" alt="Plico: ventana principal" width="32%" />
   <img src="flatpak/screenshots/edit.png" alt="Edición de texto" width="32%" />
   <img src="flatpak/screenshots/redact.png" alt="Redacción" width="32%" />
 </p>
@@ -44,12 +44,12 @@ comprimirlos.
   nada, porque cada página virtual sabe a qué documento fuente pertenece.
   También se puede unir una imagen (un recibo fotografiado al final de un PDF)
 - **Crear un PDF a partir de imágenes** (_Archivo → Crear desde imágenes…_,
-  `Ctrl+Shift+N`): fotos y escaneos — PNG, JPEG, TIFF, BMP, GIF — se
+  `Ctrl+Shift+N`): fotos y escaneos (PNG, JPEG, TIFF, BMP, GIF) se
   convierten en una página cada uno, en el orden elegido. Un escaneo mantiene
   su tamaño real (un A4 a 300 dpi sigue siendo un A4), una foto de teléfono
   se ajusta a un A4 orientado como ella, y los JPEG se incrustan sin recomprimirse
 - **Extraer páginas** (dividir) en un archivo nuevo con un rango como
-  `1-3,5,8` — el orden escrito se conserva, así que también sirve para
+  `1-3,5,8`. El orden escrito se conserva, así que también sirve para
   reordenar. Las comas y los espacios separan igual: `1 3` son las páginas 1
   y 3
 - **Buscar** (*Editar → Buscar…*, `Ctrl+F`): una barra bajo la página resalta
@@ -57,9 +57,9 @@ comprimirlos.
   anterior, `Esc` cierra. También encuentra las palabras recién reconocidas
   por el OCR, antes de guardar
 - **Configuración** (*Configuración → Configurar Plico…*, `Ctrl+Mayús+,`): el idioma de
-  la interfaz — automático, es decir el del sistema, o uno entre italiano,
+  la interfaz (automático, es decir el del sistema, o uno entre italiano,
   inglés, francés, alemán y español; con una lengua de sistema que Plico no
-  tiene se usa el inglés — y el icono en el área de notificación. Con el
+  tiene se usa el inglés) y el icono en el área de notificación. Con el
   icono también se puede hacer que la X reduzca Plico al área de notificación
   en lugar de cerrarlo: se sale desde *Archivo → Salir* (`Ctrl+Q`) o desde
   «Salir» en el menú del icono. El idioma cambia en el próximo inicio
@@ -75,7 +75,7 @@ comprimirlos.
   pip); con el paquete del AUR se encarga el gestor de paquetes, y el Flatpak,
   que no tiene acceso a la red, abre la página de versiones
 - **Deshacer/Rehacer** completo, respaldado por `QUndoStack`
-- **Renderizado asíncrono** en un hilo separado — la interfaz nunca se bloquea
+- **Renderizado asíncrono** en un hilo separado, así que la interfaz nunca se bloquea
 - **Renderizado perezoso**: solo se renderizan las páginas visibles, no todo
   el documento
 - **Caché de páginas con presupuesto de bytes**, LRU para miniaturas
@@ -88,21 +88,21 @@ comprimirlos.
   remuestrear»: la ganancia es la real, medida sobre el archivo realmente
   escrito (y el nivel «ligero» es sin pérdida)
 - **Redacción verdadera**: se dibuja una zona sobre los datos a eliminar, o
-  se arrastra sobre las palabras, y al guardar el texto se **elimina**, no se
-  cubre — lo que queda ya no se puede copiar ni buscar. También desaparecen
+  se arrastra sobre las palabras, y al guardar el texto se **borra del archivo**,
+  así que lo que queda ya no se puede copiar ni buscar. También desaparecen
   los campos de formulario y las notas bajo la zona, mientras que redactar
   una palabra no toca las líneas de arriba y abajo
 - **Rellenar formularios AcroForm**: se escribe sobre la página, con el panel
-  «Formulario» a la vista — texto, incluso multilínea, casillas y listas
-  desplegables — y los valores llegan al archivo al guardar, con
+  «Formulario» a la vista (texto, incluso multilínea, casillas y listas
+  desplegables), y los valores llegan al archivo al guardar, con
   deshacer/rehacer
 - **Edición mínima de texto**: un clic en una línea la abre en un editor
   sobre la página; el texto viejo se quita del archivo y el nuevo se escribe
-  en el mismo sitio, con el mismo tamaño, color y — cuando está instalado —
+  en el mismo sitio, con el mismo tamaño, color y, cuando está instalado,
   la misma fuente. Las líneas cercanas quedan intactas incluso con
   interlineado simple
 - **OCR** (_Editar → Reconocer texto…_, `Ctrl+Shift+O`): un escaneo se vuelve
-  **buscable y seleccionable** sin cambiar su aspecto — el texto reconocido
+  **buscable y seleccionable** sin cambiar su aspecto: el texto reconocido
   se escribe bajo la imagen, invisible. Se eligen qué páginas y en qué idioma,
   y cada ejecución es un solo paso de deshacer
 - **Firma** (_Archivo → Firmar…_, `Ctrl+Shift+D`): una firma **PAdES** con
@@ -168,7 +168,7 @@ elegida por el usuario. Todo deriva de esta lista:
 - **renderizado**: el worker abre los documentos fuente en solo lectura, a
   petición, y renderiza sin coordinarse con el modelo
 - **guardado**: materializa la lista copiando cada fuente una sola vez y luego
-  colocando las páginas en orden en el archivo de salida — copiar dos veces
+  colocando las páginas en orden en el archivo de salida. Copiar dos veces
   de la misma fuente renombraría o perdería los campos del formulario
 
 La identidad de una página es siempre el par `(source_id, source_index)`,
@@ -180,7 +180,7 @@ Las vistas **observan el modelo**: `PageView` y `ThumbnailBar` se conectan a
 las señales `changed` / `page_changed`, de modo que un deshacer se refleja
 automáticamente en ambas sin que la ventana tenga que recordar actualizarlas.
 
-### Rotación: dos valores, no uno
+### Rotación: dos valores
 
 `base_rotation` es el `/Rotate` original del PDF, `rotation` es el desfase
 elegido por el usuario. El renderizado compone ambos, el guardado escribe la
@@ -207,8 +207,8 @@ Extraer páginas sobre un archivo abierto, en cambio, no está permitido.
 ### Compresión: dónde se gana de verdad
 
 «Guardar comprimido» (`Ctrl+Shift+C`) escribe una copia más pequeña del
-documento virtual — por tanto respeta eliminaciones, reordenaciones y
-rotaciones — y deja intactos los PDFs de partida.
+documento virtual (por tanto respeta eliminaciones, reordenaciones y
+rotaciones) y deja intactos los PDFs de partida.
 
 | Nivel | Qué hace | ¿Sin pérdida? |
 | --- | --- | --- |
@@ -224,14 +224,14 @@ trabajo sobre las imágenes (un JPEG de 3,4 MB en 3 páginas se queda al
 100% con «ligero», baja al 52% con «medio» y al 36% con «fuerte»).
 
 El nivel dice _cuánto_, no _qué_: bajo el desplegable hay dos opciones más.
-**«Solo las imágenes»** salta la recompactación del archivo — sirve en un
+**«Solo las imágenes»** salta la recompactación del archivo. Sirve en un
 escaneo, donde la ganancia está en las imágenes, mientras que en un
 documento solo de texto no gana nada y el programa lo dice en lugar de
 escribir una copia idéntica. **«Páginas a remuestrear»** deja intactas las
 imágenes de las otras páginas, útil cuando entre escaneos pesados hay páginas
 de texto. Hay un caso en el que no se gana nada: si dos páginas comparten la
 misma imagen, comprimir solo una obligaría a la otra a tener su propia copia,
-y el archivo crecería — entonces no se escribe nada, y el mensaje lo explica.
+y el archivo crecería, así que no se escribe nada, y el mensaje lo explica.
 
 La ganancia no es una estimación: el archivo comprimido se escribe de verdad
 (junto al destino) y solo después el programa dice cuánto pesa, adoptándolo
@@ -240,13 +240,13 @@ solo si ganó.
 La compresión corre en un hilo separado, así que la ventana sigue reactiva
 incluso con archivos grandes.
 
-### Redacción: el texto se va de verdad
+### Redacción: el texto se borra
 
 `Ctrl+Shift+X` (_Editar → Borrar zona_) activa la herramienta: se arrastra
 un rectángulo sobre los datos a eliminar, un clic seco sobre una zona la
 cancela, `Esc` sale. Una zona ya dibujada se **corrige sin rehacerla**: las
 esquinas la redimensionan, el centro la mueve. Las zonas quedan
-**editables hasta que guardas** — son comandos de deshacer como los demás
+**editables hasta que guardas**: son comandos de deshacer como los demás
 (`Ctrl+Z`).
 
 El resultado **se ve enseguida**, sin guardar y volver a abrir. Con la
@@ -256,15 +256,15 @@ corregirlas; en cuanto la apagas (`Esc`) la página y su miniatura muestran la
 memoria, con el mismo código que el guardado, así que también lo que
 desaparece junto con las palabras (un borde, un trozo de imagen). Cada marca
 se confirma con un aviso sobre la página, y el título de la ventana cuenta los
-borrados que quedan por aplicar. Antes de escribir el archivo — guardado,
-firma, copia comprimida, extracción de páginas — Plico pide confirmación con
+borrados que quedan por aplicar. Antes de escribir el archivo (guardado,
+firma, copia comprimida, extracción de páginas), Plico pide confirmación con
 el número de zonas y las páginas, porque a partir de ahí el contenido no se
 recupera.
 
 Al guardar, PyMuPDF reescribe los content stream y **quita** las palabras
 que caen dentro de la zona: en el archivo no quedan ni el texto ni la imagen
-bajo el rectángulo. Un rectángulo negro dibujado encima — lo que hacen
-bastantes herramientas — dejaría el secreto copiable y buscable. Con el
+bajo el rectángulo. Un rectángulo negro dibujado encima, como hacen
+bastantes herramientas, dejaría el secreto copiable y buscable. Con el
 contenido se van también las **notas** y los **campos del formulario** que
 la zona toca: un campo rellenado con un nombre quedaría de otro modo en el
 archivo, valor incluido.
@@ -287,7 +287,7 @@ Cuatro cosas que saber:
 
 - las palabras se toman **enteras** (una marca a mitad de palabra no
   ocultaría nada), y la unidad mínima es la palabra, no la letra;
-- una marca de palabra — de _Borrar palabra_ o de _Borrar selección_ —
+- una marca de palabra (de _Borrar palabra_ o de _Borrar selección_)
   quita el texto de **su línea solo**: con interlineado simple las letras de
   las líneas de arriba y abajo tocan su recuadro, y se quedan donde están.
   Una zona **dibujada**, en cambio, elimina todo lo que toca, porque es lo
@@ -313,7 +313,7 @@ página que es solo una imagen (un escaneo), lo dice junto al puntero. La
 herramienta corrige el texto que hay: no añade texto nuevo en un hueco vacío.
 La corrección se ve enseguida en la página y es un comando como los demás
 (`Ctrl+Z`); entra en el archivo solo al guardar, donde el texto viejo se
-**quita** del content stream — no se cubre — y el nuevo se escribe en el
+**quita** del content stream y el nuevo se escribe en el
 mismo sitio. El fondo, los bordes de las tablas y el texto de al lado quedan,
 y también las líneas de arriba y abajo: el texto viejo se quita de una banda
 alrededor de la línea, no de su recuadro, que con interlineado simple tocaría
@@ -327,27 +327,27 @@ fuentes Type3. La fuente es la del documento cuando se puede reutilizar, si
 no la misma instalada en el sistema, si no una parecida (serif, sans o
 monoespaciada) con el mismo estilo.
 
-### Formularios: rellenar el PDF, no solo leerlo
+### Formularios: rellenar los campos
 
 Se rellena **sobre la página**: un clic en un campo de texto abre el editor
 donde está el campo, una casilla se marca donde la clicaste, un botón de
 opción elige la respuesta que representa. El panel **Formulario** (a la
 derecha) lista los campos de la página en vista y sigue siendo la vía para
-los que no se escriben en la página — listas desplegables, texto
+los que no se escriben en la página: listas desplegables, texto
 multilínea, campos de solo lectura. Los valores quedan **editables hasta
 que guardas** y pasan por el mismo deshacer/rehacer que el resto (`Ctrl+Z`).
 
 Un campo AcroForm no es contenido del PDF sino una anotación con un valor, y
 Plico lo trata como tal: las **descripciones** de los campos vienen de la
 fuente, los **valores** que escribes viven en el modelo, y `save.py` los
-aplica mientras materializa las páginas — antes de las redacciones, así que
+aplica mientras materializa las páginas, antes de las redacciones, así que
 una redacción sobre un campo se lo lleva. El valor dibujado en la página es
 el del modelo, es decir, el que _estará_ en el archivo.
 
 Un campo se escribe **solo si lo tocas**: uno que nunca se abrió conserva el
 valor que tenía en la fuente, que no es lo mismo que vaciarlo. Un grupo de
-botones de opción es **una sola pregunta** — el panel lo muestra como una
-lista desplegable con las respuestas — y también se puede elegir haciendo
+botones de opción es **una sola pregunta** (el panel lo muestra como una
+lista desplegable con las respuestas), y también se puede elegir haciendo
 clic en uno en la página. Las firmas pertenecen a _Archivo → Firmar…_.
 
 ### OCR: hacer buscable un escaneo
@@ -355,7 +355,7 @@ clic en uno en la página. Las firmas pertenecen a _Archivo → Firmar…_.
 _Editar → Reconocer texto…_ (`Ctrl+Shift+O`) lee las páginas elegidas con
 Tesseract y escribe bajo la imagen una **capa de texto invisible** (modo de
 renderizado 3). La página se ve idéntica, pero el texto se puede
-seleccionar, copiar, buscar con `Ctrl+F` — y _Borrar palabra_
+seleccionar, copiar, buscar con `Ctrl+F`, y _Borrar palabra_
 (`Ctrl+Shift+F`) por fin lo encuentra, cosa imposible en un escaneo sin
 marcar. Lo encuentra enseguida, no solo después de guardar: la capa entra en
 el archivo al guardar, pero la búsqueda también mira las palabras recién
@@ -365,8 +365,8 @@ El reconocimiento cuesta (alrededor de medio segundo por página A4 a 300
 dpi), por eso no es automático: se escriben las páginas como en *Extraer
 páginas* (`3`, `4-8`, `1-3,5`; al abrirse se proponen todas) y se elige el
 idioma, con el de la interfaz y el inglés juntos como propuesta. Corre en el grupo de hilos con una barra de progreso
-cancelable — mientras corre la ventana no acepta ediciones en las páginas
-que está leyendo — y cada ejecución es **un solo** paso de deshacer: un
+cancelable (mientras corre, la ventana no acepta ediciones en las páginas
+que está leyendo), y cada ejecución es **un solo** paso de deshacer: un
 `Ctrl+Z` quita la capa de todas las páginas de una vez. Al final un aviso sobre
 la página dice en cuántas páginas ha leído el texto (o que no ha encontrado
 ninguno), además de la barra de estado.
@@ -383,10 +383,10 @@ con el inglés. La biblioteca Tesseract debe estar presente: en el Flatpak
 está compilada dentro (ver Flatpak), en una distribución es el paquete
 `tesseract` / `libtesseract`.
 
-### Firma: un PDF firmado, no un sello
+### Firma: firmas PAdES
 
 _Archivo → Firmar…_ (`Ctrl+Shift+D`) firma el documento con un certificado
-PKCS#12 (`.p12` / `.pfx`) y produce una firma **PAdES** — el perfil de
+PKCS#12 (`.p12` / `.pfx`) y produce una firma **PAdES**, el perfil de
 firma PDF que los lectores europeos reconocen. Se elige si la firma queda
 invisible o aparece en un recuadro abajo a la derecha con nombre, fecha y
 motivo: el recuadro es contenido de la página, así que no se puede quitar
@@ -422,7 +422,7 @@ _Archivo → Verificar firmas…_ relee las firmas del **archivo en disco** y
 distingue los casos que importan: firma íntegra y de confianza; íntegra pero
 de un certificado desconocido (ámbar, no rojo: es igualmente una firma
 verdadera); íntegra pero sobre un documento **modificado después de firmar**
-— válida solo para la versión firmada; firma **rota**, es decir, el
+(válida solo para la versión firmada); firma **rota**, es decir, el
 contenido que cubría ha cambiado (rojo, siempre, incluso si el archivo tiene
 revisiones posteriores); firma no válida o certificado caducado. Un módulo
 que nunca se firmó no se confunde con un documento firmado.
@@ -447,8 +447,8 @@ que nunca se firmó no se confunde con un documento firmado.
 - PyMuPDF (pymupdf) ≥ 1.24.3
 - pikepdf ≥ 9 (compresión dirigida)
 - pyHanko ≥ 0.37 (firma PAdES; trae consigo criptografía y validación)
-- Tesseract (biblioteca, 4 o 5) y al menos un dato de idioma para el OCR —
-  el Flatpak trae ambos
+- Tesseract (biblioteca, 4 o 5) y al menos un dato de idioma para el OCR
+  (el Flatpak trae ambos)
 
 ## Instalación
 
@@ -700,11 +700,11 @@ menú.
 
 ## Licencia
 
-GPL v3 — ver [LICENSE](LICENSE).
+GPL v3: ver [LICENSE](LICENSE).
 
 ## About
 
-Un verdadero editor PDF nativo para Linux: unir, dividir, rotar, reordenar, censurar, OCR, firmar, guardar. Qt6 + PySide6 + PyMuPDF.
+Un editor PDF para Linux: unir, dividir, rotar, reordenar, censurar, OCR, firmar, guardar. Qt6 + PySide6 + PyMuPDF.
 
 ### Topics
 

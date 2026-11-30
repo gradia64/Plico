@@ -7,14 +7,14 @@
 
 # Plico
 
-Ein echter nativer PDF-Editor für Linux, gebaut mit **Qt6** und **PySide6**,
+Ein PDF-Editor für Linux, gebaut mit **Qt6** und **PySide6**,
 der **PyMuPDF** zum Lesen und Rendern von PDFs und **pikepdf** (qpdf) zum
 Komprimieren nutzt.
 
 > Die PDF-Datei wird erst beim Speichern angefasst.
 
 <p align="center">
-  <img src="flatpak/screenshots/main.png" alt="Plico — Hauptfenster" width="32%" />
+  <img src="flatpak/screenshots/main.png" alt="Plico: Hauptfenster" width="32%" />
   <img src="flatpak/screenshots/edit.png" alt="Textbearbeitung" width="32%" />
   <img src="flatpak/screenshots/redact.png" alt="Schwärzen" width="32%" />
 </p>
@@ -48,13 +48,13 @@ Komprimieren nutzt.
   weiß, zu welchem Quelldokument sie gehört. Man kann auch ein Bild
   zusammenführen (eine fotografierte Quittung ans Ende eines PDFs)
 - **Ein PDF aus Bildern erstellen** (_Datei → Aus Bildern erstellen…_,
-  `Ctrl+Shift+N`): Fotos und Scans — PNG, JPEG, TIFF, BMP, GIF — werden
+  `Ctrl+Shift+N`): Fotos und Scans (PNG, JPEG, TIFF, BMP, GIF) werden
   jeweils eine Seite, in der gewählten Reihenfolge. Ein Scan behält seine
   echte Größe (ein A4 mit 300 dpi bleibt ein A4), ein Handyfoto wird auf ein
   A4 in der Ausrichtung des Fotos verkleinert, und JPEGs werden ohne Neukomprimierung
   eingebettet
 - **Seiten extrahieren** (teilen) in eine neue Datei mit einem Bereich wie
-  `1-3,5,8` — die getippte Reihenfolge wird beibehalten, es dient also auch
+  `1-3,5,8`. Die getippte Reihenfolge wird beibehalten, es dient also auch
   zum Neuordnen. Kommas und Leerzeichen trennen genauso: `1 3` sind die
   Seiten 1 und 3
 - **Suchen** (*Bearbeiten → Suchen…*, `Strg+F`): ein Balken unter der Seite
@@ -62,9 +62,9 @@ Komprimieren nutzt.
   zum vorherigen, `Esc` schließt ihn. Er findet auch Wörter, die die OCR
   gerade erkannt hat, noch vor dem Speichern
 - **Einstellungen** (*Einstellungen → Plico einrichten…*, `Ctrl+Umschalt+,`):
-  die Sprache der Oberfläche — automatisch, also die des Systems, oder eine von
+  die Sprache der Oberfläche (automatisch, also die des Systems, oder eine von
   Italienisch, Englisch, Französisch, Deutsch und Spanisch; bei einer
-  Systemsprache, die Plico nicht hat, wird Englisch verwendet — und das Icon im
+  Systemsprache, die Plico nicht hat, wird Englisch verwendet) und das Icon im
   Benachrichtigungsbereich. Mit dem Icon kann das X Plico auch in den
   Benachrichtigungsbereich minimieren statt zu schließen: beendet wird über
   *Datei → Beenden* (`Ctrl+Q`) oder «Beenden» im Menü des Icons. Die Sprache
@@ -82,8 +82,8 @@ Komprimieren nutzt.
   beim AUR-Paket übernimmt das die Paketverwaltung, und das Flatpak, das keinen
   Netzzugang hat, öffnet die Seite mit den Versionen
 - **Rückgängig/Wiederholen** komplett, gestützt auf `QUndoStack`
-- **Asynchrones Rendering** in einem separaten Thread — die Oberfläche
-  blockiert nie
+- **Asynchrones Rendering** in einem separaten Thread, sodass die Oberfläche
+  nie blockiert
 - **Lazy Rendering**: es werden nur die sichtbaren Seiten gerendert, nicht
   das ganze Dokument
 - **Seitencache mit Byte-Budget**, LRU für Miniaturen
@@ -97,21 +97,21 @@ Komprimieren nutzt.
   resamplende Seiten»: der Gewinn ist der echte, gemessen an der tatsächlich
   geschriebenen Datei (und die «leichte» Stufe ist verlustfrei)
 - **Echtes Schwärzen** (auf Englisch *redaction*): man zeichnet eine Zone über die zu löschenden Daten, oder
-  zieht über die Wörter, und beim Speichern wird der Text **entfernt**, nicht
-  nur überdeckt — was übrig bleibt, lässt sich nicht mehr kopieren oder
-  suchen. Auch Formularfelder und Notizen unter der Zone verschwinden, während
+  zieht über die Wörter, und beim Speichern wird der Text **aus der Datei
+  gelöscht**, sodass sich das, was übrig bleibt, nicht mehr kopieren oder
+  suchen lässt. Auch Formularfelder und Notizen unter der Zone verschwinden, während
   das Redigieren eines Wortes die Zeilen darüber und darunter nicht anrührt
 - **AcroForm-Formulare ausfüllen**: man schreibt auf die Seite, mit dem
-  «Formular»-Dock in Sicht — Text, auch mehrzeilig, Kästchen und
-  Dropdowns — und die Werte landen beim Speichern in der Datei, mit
+  «Formular»-Dock in Sicht (Text, auch mehrzeilig, Kästchen und
+  Dropdowns), und die Werte landen beim Speichern in der Datei, mit
   Rückgängig/Wiederholen
 - **Minimale Textbearbeitung**: ein Klick auf eine Zeile öffnet einen Editor
   auf der Seite; der alte Text wird aus der Datei entfernt und der neue an
-  derselben Stelle geschrieben, mit derselben Größe, Farbe und — wenn
-  installiert — derselben Schrift. Benachbarte Zeilen bleiben intakt, auch bei
+  derselben Stelle geschrieben, mit derselben Größe, Farbe und, wenn
+  installiert, derselben Schrift. Benachbarte Zeilen bleiben intakt, auch bei
   einfachem Zeilenabstand
 - **OCR** (_Bearbeiten → Text erkennen…_, `Ctrl+Shift+O`): ein Scan wird
-  **durchsuchbar und auswählbar**, ohne sein Aussehen zu ändern — der
+  **durchsuchbar und auswählbar**, ohne sein Aussehen zu ändern: der
   erkannte Text wird unter das Bild geschrieben, unsichtbar. Man wählt, welche
   Seiten und in welcher Sprache, und jeder Durchlauf ist ein einziger
   Rückgängig-Schritt
@@ -181,8 +181,8 @@ die vom Benutzer gewählte Rotation. Alles leitet sich aus dieser Liste ab:
 - **Rendering**: der Worker öffnet die Quelldokumente schreibgeschützt, auf
   Anforderung, und rendert ohne sich mit dem Modell abzustimmen
 - **Speichern**: materialisiert die Liste, indem jede Quelle einmal kopiert
-  und dann die Seiten in Reihenfolge in die Ausgabedatei gesetzt werden —
-  zweimal aus derselben Quelle zu kopieren würde Formularfelder umbenennen
+  und dann die Seiten in Reihenfolge in die Ausgabedatei gesetzt werden.
+  Zweimal aus derselben Quelle zu kopieren würde Formularfelder umbenennen
   oder verlieren
 
 Die Identität einer Seite ist immer das Paar `(source_id, source_index)`,
@@ -196,7 +196,7 @@ verbinden sich mit den Signalen `changed` / `page_changed`, sodass ein
 Rückgängig automatisch auf beiden reflektiert wird, ohne dass das Fenster
 sich merken muss, sie zu aktualisieren.
 
-### Rotation: zwei Werte, nicht einer
+### Rotation: zwei Werte
 
 `base_rotation` ist das ursprüngliche `/Rotate` des PDF, `rotation` ist der
 vom Benutzer gewählte Versatz. Das Rendering setzt beide zusammen, das
@@ -225,8 +225,8 @@ geöffnete Datei zu extrahieren ist dagegen nicht erlaubt.
 ### Kompression: wo der Gewinn wirklich herkommt
 
 «Komprimiert speichern» (`Ctrl+Shift+C`) schreibt eine kleinere Kopie des
-virtuellen Dokuments — respektiert also Löschungen, Neuordnungen und
-Rotationen — und lässt die ursprünglichen PDFs unangetastet.
+virtuellen Dokuments (sie respektiert also Löschungen, Neuordnungen und
+Rotationen) und lässt die ursprünglichen PDFs unangetastet.
 
 | Stufe | Was sie tut | Verlustfrei? |
 | --- | --- | --- |
@@ -243,15 +243,15 @@ nichts zu geben, und nur die Arbeit an den Bildern zählt (ein JPEG von
 52 % und bei «stark» auf 36 %).
 
 Die Stufe sagt _wie viel_, nicht _was_: unter dem Dropdown gibt es zwei
-weitere Wahlen. **«Nur Bilder»** überspringt die Repackung der Datei —
-nützlich bei einem Scan, wo der Gewinn in den Bildern liegt, während bei
+weitere Wahlen. **«Nur Bilder»** überspringt die Repackung der Datei.
+Das hilft bei einem Scan, wo der Gewinn in den Bildern liegt, während bei
 einem reinen Textdokument nichts gewonnen wird und das Programm das sagt,
 statt eine identische Kopie zu schreiben. **«Zu resamplende Seiten»** lässt
 die Bilder der anderen Seiten intakt, nützlich wenn schwere Scans zwischen
 Textseiten liegen. Es gibt einen Fall, in dem nichts gewonnen wird: wenn
 sich zwei Seiten dasselbe Bild teilen, würde das Komprimieren nur einer die
-andere zwingen, eine eigene Kopie zu bekommen, und die Datei würde wachsen
-— dann wird nichts geschrieben und die Meldung erklärt warum.
+andere zwingen, eine eigene Kopie zu bekommen, und die Datei würde wachsen,
+also wird nichts geschrieben und die Meldung erklärt warum.
 
 Der Gewinn ist keine Schätzung: die komprimierte Datei wird wirklich
 geschrieben (neben dem Ziel) und erst danach sagt das Programm, wie viel sie
@@ -260,13 +260,13 @@ wiegt, und übernimmt sie nur, wenn sie gewonnen hat.
 Die Kompression läuft in einem separaten Thread, so dass das Fenster auch bei
 großen Dateien reaktionsfähig bleibt.
 
-### Schwärzen: der Text verschwindet wirklich
+### Schwärzen: der Text wird gelöscht
 
 `Ctrl+Shift+X` (_Bearbeiten → Bereich löschen_) aktiviert das Werkzeug: man
 zieht ein Rechteck über die zu löschenden Daten, ein einfacher Klick auf eine
 Zone hebt sie auf, `Esc` verlässt. Eine bereits gezeichnete Zone wird
 **korrigiert, ohne sie neu zu zeichnen**: die Ecken skalieren sie, die Mitte
-verschiebt sie. Die Zonen bleiben **bis zum Speichern bearbeitbar** — sie
+verschiebt sie. Die Zonen bleiben **bis zum Speichern bearbeitbar**: sie
 sind Rückgängig-Befehle wie die anderen (`Ctrl+Z`).
 
 Das Ergebnis **ist sofort zu sehen**, ohne zu speichern und neu zu öffnen.
@@ -277,14 +277,14 @@ Speicher angewendet, mit demselben Code wie beim Speichern, also auch das,
 was zusammen mit den Wörtern verschwindet (ein Rahmen, ein Teil eines Bildes).
 Jede Markierung wird durch einen Hinweis über der Seite bestätigt, und der
 Fenstertitel zählt die noch anzuwendenden Schwärzungen. Bevor die Datei
-geschrieben wird — Speichern, Signieren, komprimierte Kopie,
-Seitenextraktion — fragt Plico mit der Anzahl der Zonen und der Seiten nach,
+geschrieben wird (Speichern, Signieren, komprimierte Kopie,
+Seitenextraktion), fragt Plico mit der Anzahl der Zonen und der Seiten nach,
 denn von da an ist der Inhalt nicht wiederherstellbar.
 
 Beim Speichern schreibt PyMuPDF die Content Streams neu und **entfernt** die
 Wörter, die in die Zone fallen: in der Datei bleiben weder der Text noch das
-Bild unter dem Rechteck. Ein schwarzes Rechteck darüber zu zeichnen — was
-viele Werkzeuge tun — würde das Geheimnis kopierbar und suchbar lassen. Mit
+Bild unter dem Rechteck. Ein schwarzes Rechteck darüber zu zeichnen, wie es
+viele Werkzeuge tun, würde das Geheimnis kopierbar und suchbar lassen. Mit
 dem Inhalt verschwinden auch die **Notizen** und die **Formularfelder**, die
 die Zone berührt: ein mit einem Namen ausgefülltes Feld würde sonst in der
 Datei bleiben, Wert eingeschlossen.
@@ -309,7 +309,7 @@ Vier Dinge zu wissen:
 - Wörter werden **ganz** genommen (eine Markierung in der Mitte eines
   Wortes würde nichts verbergen), und die kleinste Einheit ist das Wort, nicht
   der Buchstabe;
-- eine Wortmarkierung — aus _Wort löschen_ oder _Auswahl löschen_ —
+- eine Wortmarkierung (aus _Wort löschen_ oder _Auswahl löschen_)
   entfernt den Text **nur seiner Zeile**: bei einfachem Zeilenabstand
   berühren die Buchstaben der Zeilen darüber und darunter ihren Rahmen und
   bleiben, wo sie sind. Eine **gezeichnete** Zone dagegen löscht alles, was
@@ -337,7 +337,7 @@ Zeiger. Das Werkzeug korrigiert den Text, der da ist: es fügt keinen neuen
 Text an einer leeren Stelle hinzu. Die Korrektur ist sofort auf der Seite
 sichtbar und ist ein Befehl wie die anderen (`Ctrl+Z`); sie gelangt erst
 beim Speichern in die Datei, wo der alte Text aus dem Content Stream
-**entfernt** wird — nicht überdeckt — und der neue an derselben Stelle
+**entfernt** wird und der neue an derselben Stelle
 geschrieben. Hintergrund, Tabellenränder und Text daneben bleiben, ebenso
 die Zeilen darüber und darunter: der alte Text wird aus einem Band um die
 Zeile entfernt, nicht aus ihrem Rahmen, der bei einfachem Zeilenabstand auch
@@ -352,13 +352,13 @@ Dokuments, wenn sie wiederverwendet werden kann, sonst dieselbe auf dem
 System installierte, sonst ein Doppelgänger (Serif, Sans oder
 Monospace) mit demselben Stil.
 
-### Formulare: das PDF ausfüllen, nicht nur lesen
+### Formulare: Felder ausfüllen
 
 Man füllt **auf der Seite** aus: ein Klick auf ein Textfeld öffnet den Editor
 dort, wo das Feld ist, ein Kästchen wird dort angekreuzt, wo man geklickt
 hat, ein Radiobutton wählt die Antwort, die er darstellt. Das **Formular**-Dock
 (rechts) listet die Felder der angezeigten Seite und bleibt der Weg für
-die, die sich auf der Seite nicht tippen lassen — Dropdowns, mehrzeiliger
+die, die sich auf der Seite nicht tippen lassen: Dropdowns, mehrzeiliger
 Text, schreibgeschützte Felder. Die Werte bleiben **bis zum Speichern
 bearbeitbar** und durchlaufen dieselbe Rückgängig/Wiederholen wie der Rest
 (`Ctrl+Z`).
@@ -366,15 +366,15 @@ bearbeitbar** und durchlaufen dieselbe Rückgängig/Wiederholen wie der Rest
 Ein AcroForm-Feld ist kein PDF-Inhalt, sondern eine Annotation mit einem
 Wert, und Plico behandelt es als solche: die **Beschreibungen** der Felder
 kommen aus der Quelle, die **Werte**, die man schreibt, leben im Modell, und
-`save.py` wendet sie beim Materialisieren der Seiten an — vor den
+`save.py` wendet sie beim Materialisieren der Seiten an, vor den
 Schwärzungen, so dass eine Schwärzung über einem Feld es mitnimmt. Der auf der
 Seite gezeichnete Wert ist der des Modells, also der, der _in der_ Datei sein
 wird.
 
 Ein Feld wird **nur geschrieben, wenn man es anfasst**: ein nie geöffnetes
 behält den Wert, den es in der Quelle hatte, was nicht dasselbe ist wie es zu
-leeren. Eine Gruppe von Radiobuttons ist **eine Frage** — das Dock zeigt sie
-als Dropdown mit den Antworten — und man kann auch wählen, indem man in der
+leeren. Eine Gruppe von Radiobuttons ist **eine Frage** (das Dock zeigt sie
+als Dropdown mit den Antworten), und man kann auch wählen, indem man in der
 Seite auf einen klickt. Signaturen gehören zu _Datei → Signieren…_.
 
 ### OCR: einen Scan durchsuchbar machen
@@ -382,7 +382,7 @@ Seite auf einen klickt. Signaturen gehören zu _Datei → Signieren…_.
 _Bearbeiten → Text erkennen…_ (`Ctrl+Shift+O`) liest die gewählten Seiten mit
 Tesseract und schreibt unter das Bild eine **unsichtbare Textschicht**
 (Rendermodus 3). Die Seite sieht identisch aus, aber der Text lässt sich
-auswählen, kopieren, mit `Ctrl+F` suchen — und _Wort löschen_
+auswählen, kopieren, mit `Ctrl+F` suchen, und _Wort löschen_
 (`Ctrl+Shift+F`) findet ihn endlich, was auf einem unmarkierten Scan
 unmöglich ist. Er findet ihn sofort, nicht erst nach dem Speichern: die
 Schicht gelangt beim Speichern in die Datei, aber die Suche schaut auch auf
@@ -392,8 +392,9 @@ Die Erkennung kostet (etwa eine halbe Sekunde pro A4-Seite bei 300 dpi), daher
 ist sie nicht automatisch: man gibt die Seiten wie bei *Seiten extrahieren*
 an (`3`, `4-8`, `1-3,5`; beim Öffnen sind alle vorgeschlagen) und wählt die
 Sprache, mit der Sprache der Oberfläche und Englisch zusammen als Vorschlag. Sie läuft im Thread-Pool mit
-einem abbrechbaren Fortschrittsbalken — während sie läuft, nimmt das Fenster
-keine Seitenbearbeitungen an den Seiten an, die sie liest — und jeder
+einem abbrechbaren Fortschrittsbalken
+(während sie läuft, nimmt das Fenster keine Bearbeitungen an den Seiten an, die sie liest),
+und jeder
 Durchlauf ist **ein einziger** Rückgängig-Schritt: ein `Ctrl+Z` entfernt die
 Schicht von allen Seiten auf einmal. Am Ende sagt ein Hinweis über der Seite,
 auf wie vielen Seiten er den Text gelesen hat (oder dass er keinen gefunden
@@ -411,10 +412,10 @@ Oberflächensprache zusammen mit Englisch vor. Die Tesseract-Bibliothek muss
 vorhanden sein: im Flatpak ist sie eingebaut (siehe Flatpak), auf einer
 Distribution ist es das Paket `tesseract` / `libtesseract`.
 
-### Signieren: ein signiertes PDF, kein Stempel
+### Signieren: PAdES-Signaturen
 
 _Datei → Signieren…_ (`Ctrl+Shift+D`) signiert das Dokument mit einem
-PKCS#12-Zertifikat (`.p12` / `.pfx`) und erzeugt eine **PAdES**-Signatur —
+PKCS#12-Zertifikat (`.p12` / `.pfx`) und erzeugt eine **PAdES**-Signatur,
 das PDF-Signaturprofil, das europäische Leser erkennen. Man wählt, ob die
 Signatur unsichtbar bleibt oder in einem Rahmen unten rechts mit Name, Datum
 und Grund erscheint: der Rahmen ist Seiteninhalt, also kann man ihn nicht
@@ -452,8 +453,8 @@ _Datei → Signaturen prüfen…_ liest die Signaturen aus der **Datei auf der
 Festplatte** neu und unterscheidet die Fälle, die zählen: Signatur intakt und
 vertrauenswürdig; intakt aber von einem unbekannten Zertifikat (amber, nicht
 rot: es ist trotzdem eine echte Signatur); intakt aber auf einem Dokument,
-das **nach der Signatur geändert** wurde — gültig nur für die signierte
-Version; **gebrochene** Signatur, das heißt der Inhalt, den sie abdeckte, hat
+das **nach der Signatur geändert** wurde (gültig nur für die signierte
+Version); **gebrochene** Signatur, das heißt der Inhalt, den sie abdeckte, hat
 sich geändert (rot, immer, auch wenn die Datei spätere Revisionen hat);
 ungültige Signatur oder abgelaufenes Zertifikat. Ein Modul, das nie signiert
 wurde, wird nicht mit einem signierten Dokument verwechselt.
@@ -477,8 +478,8 @@ wurde, wird nicht mit einem signierten Dokument verwechselt.
 - PyMuPDF (pymupdf) ≥ 1.24.3
 - pikepdf ≥ 9 (gezielte Kompression)
 - pyHanko ≥ 0.37 (PAdES-Signatur; bringt Kryptographie und Validierung mit)
-- Tesseract (Bibliothek, 4 oder 5) und mindestens eine Sprachdatei für OCR —
-  das Flatpak bringt beides mit
+- Tesseract (Bibliothek, 4 oder 5) und mindestens eine Sprachdatei für OCR
+  (das Flatpak bringt beides mit)
 
 ## Installation
 
@@ -738,11 +739,11 @@ Menüeinträge gibt.
 
 ## Lizenz
 
-GPL v3 — siehe [LICENSE](LICENSE).
+GPL v3: siehe [LICENSE](LICENSE).
 
 ## About
 
-Ein echter nativer PDF-Editor für Linux: zusammenführen, teilen, drehen, neu anordnen, schwärzen, OCR, signieren, speichern. Qt6 + PySide6 + PyMuPDF.
+Ein PDF-Editor für Linux: zusammenführen, teilen, drehen, neu anordnen, schwärzen, OCR, signieren, speichern. Qt6 + PySide6 + PyMuPDF.
 
 ### Topics
 

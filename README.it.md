@@ -7,14 +7,14 @@
 
 # Plico
 
-Un vero editor PDF nativo per Linux, costruito con **Qt6** e **PySide6**, con
+Un editor PDF per Linux, costruito con **Qt6** e **PySide6**, con
 **PyMuPDF** per leggere e renderizzare i PDF e **pikepdf** (qpdf) per
 comprimerli.
 
 > Il file PDF non si tocca mai finché non salvi.
 
 <p align="center">
-  <img src="flatpak/screenshots/main.png" alt="Plico — finestra principale" width="32%" />
+  <img src="flatpak/screenshots/main.png" alt="Plico: finestra principale" width="32%" />
   <img src="flatpak/screenshots/edit.png" alt="Modifica del testo" width="32%" />
   <img src="flatpak/screenshots/redact.png" alt="Redazione" width="32%" />
 </p>
@@ -45,21 +45,21 @@ comprimerli.
   sorgente appartiene. Si può unire anche un'immagine (una ricevuta
   fotografata in coda a un PDF)
 - **Creare un PDF da immagini** (*File → Crea da immagini…*, `Ctrl+Shift+N`):
-  foto e scansioni — PNG, JPEG, TIFF, BMP, GIF — diventano una pagina
+  foto e scansioni (PNG, JPEG, TIFF, BMP, GIF) diventano una pagina
   ciascuna, nell'ordine scelto. Una scansione mantiene il suo formato reale
   (un A4 a 300 dpi resta un A4), una foto da telefono viene ridotta a un A4
   orientato come lei, e i JPEG entrano senza essere ricompressi
 - **Estrarre pagine** (dividere) in un nuovo file con una selezione tipo
-  `1-3,5,8` — l'ordine digitato è conservato, quindi vale anche come riordino.
+  `1-3,5,8`. L'ordine digitato è conservato, quindi vale anche come riordino.
   Virgole e spazi separano allo stesso modo: `1 3` sono le pagine 1 e 3
 - **Trovare** (*Modifica → Trova…*, `Ctrl+F`): una barra sotto la pagina
   evidenzia tutte le occorrenze, `Invio`/`F3` passa alla successiva,
   `Maiusc+F3` alla precedente, `Esc` chiude. Trova anche le parole appena
   riconosciute dall'OCR, prima di salvare
 - **Impostazioni** (*Impostazioni → Configura Plico…*, `Ctrl+Maiusc+,`): la
-  lingua dell'interfaccia — automatica, cioè quella del sistema, oppure una
+  lingua dell'interfaccia (automatica, cioè quella del sistema, oppure una
   fra italiano, inglese, francese, tedesco e spagnolo; con una lingua di
-  sistema che Plico non ha si usa l'inglese — e l'icona nell'area di notifica.
+  sistema che Plico non ha si usa l'inglese) e l'icona nell'area di notifica.
   Con l'icona si può anche far sì che la X riduca Plico nell'area di notifica
   invece di chiuderlo: si esce da *File → Esci* (`Ctrl+Q`) o da «Esci» nel
   menu dell'icona. La lingua cambia al prossimo avvio
@@ -75,7 +75,7 @@ comprimerli.
   con il pacchetto dell'AUR se ne occupa il gestore dei pacchetti, e il
   Flatpak, che non ha accesso alla rete, apre la pagina delle versioni
 - **Undo/Redo** completo grazie a `QUndoStack`
-- **Rendering asincrono** in un thread separato — l'UI non si blocca mai
+- **Rendering asincrono** in un thread separato, quindi l'UI non si blocca mai
 - **Rendering lazy**: si renderizzano solo le pagine visibili, non l'intero
   documento
 - **Cache** a budget di byte per le pagine, LRU per le miniature
@@ -89,18 +89,18 @@ comprimerli.
   livello "leggera" è senza perdita)
 - **Cancellazione vera** (in inglese *redaction*): si disegna una zona sui dati
   da eliminare, oppure si trascina sulle parole, e al salvataggio il testo
-  viene **rimosso**, non coperto — quel che resta non è più copiabile né
+  viene **eliminato dal file**, così quel che resta non è più copiabile né
   ricercabile. Se ne vanno anche i campi del modulo e le note sotto la zona,
   mentre cancellare una parola non tocca le righe sopra e sotto
 - **Compilare i form AcroForm**: si scrive dentro la pagina, il dock «Modulo»
-  in vista — testo, anche multiriga, caselle e tendine — e i valori finiscono
+  in vista (testo, anche multiriga, caselle e tendine), e i valori finiscono
   nel file al salvataggio, con undo/redo
 - **Modifica minima del testo**: un clic su una riga la apre in un editor
   sulla pagina; il testo vecchio viene tolto dal file e quello nuovo scritto
-  nello stesso punto, con lo stesso corpo, colore e — quando è installato — lo
+  nello stesso punto, con lo stesso corpo, colore e, quando è installato, lo
   stesso font. Le righe vicine restano intatte anche con l'interlinea singola
 - **OCR** (*Modifica → Riconosci testo…*, `Ctrl+Shift+O`): una scansione
-  diventa **cercabile e selezionabile** senza cambiare aspetto — il testo
+  diventa **cercabile e selezionabile** senza cambiare aspetto: il testo
   riconosciuto viene scritto sotto l'immagine, invisibile. Si sceglie quali
   pagine e in che lingua, e ogni giro è un solo passo di undo
 - **Firmare** (*File → Firma…*, `Ctrl+Shift+D`): una firma **PAdES** con il
@@ -166,7 +166,7 @@ rotazione scelta dall'utente. Tutto deriva da questa lista:
 - **rendering**: il worker apre in sola lettura i documenti sorgente,
   su richiesta, e renderizza senza coordinarsi col modello
 - **salvataggio**: materializza la lista copiando ciascuna sorgente una volta
-  sola e mettendo poi le pagine in ordine nel file d'uscita — copiare due volte
+  sola e mettendo poi le pagine in ordine nel file d'uscita. Copiare due volte
   dalla stessa sorgente rinomina o perde i campi dei moduli
 
 L'identità di una pagina è sempre la coppia `(source_id, source_index)`, mai
@@ -178,7 +178,7 @@ Le viste **osservano il modello**: `PageView` e `ThumbnailBar` si collegano ai
 segnali `changed` / `page_changed`, così un undo si riflette automaticamente su
 entrambe senza che la finestra debba ricordarsi di aggiornarle.
 
-### Rotazione: due valori, non uno
+### Rotazione: due valori
 
 `base_rotation` è la `/Rotate` originale del PDF, `rotation` è l'offset scelto
 dall'utente. Il rendering compone le due, il salvataggio scrive la somma
@@ -204,7 +204,7 @@ Estrarre pagine sopra un file aperto, invece, non è permesso.
 ### Compressione: dove si guadagna davvero
 
 "Salva compresso" (`Ctrl+Shift+C`) scrive una copia più piccola del documento
-virtuale — quindi rispetta eliminazioni, riordini e rotazioni — e lascia
+virtuale (quindi rispetta eliminazioni, riordini e rotazioni) e lascia
 intatti i PDF di partenza.
 
 | Livello | Cosa fa | Senza perdita? |
@@ -221,14 +221,14 @@ il lavoro sulle immagini (un JPEG da 3,4 MB su 3 pagine resta al 100% con
 "leggera", scende al 52% con "media" e al 36% con "forte").
 
 Il livello dice *quanto*, non *cosa*: sotto la tendina ci sono due scelte in
-più. **«Solo le immagini»** salta la ricompattazione del file — serve su una
+più. **«Solo le immagini»** salta la ricompattazione del file. Serve su una
 scansione, dove il guadagno sta nelle immagini, mentre su un documento di solo
 testo non guadagna niente e il programma lo dice invece di scrivere una copia
 identica. **«Pagine da ricampionare»** lascia intatte le immagini delle altre
 pagine, utile quando in mezzo a scansioni pesanti ci sono pagine di testo. C'è
 un caso in cui non si guadagna nulla: se due pagine si dividono la stessa
 immagine, comprimerne una sola obbliga l'altra ad averne una copia per conto
-suo, e il file crescerebbe — allora non viene scritto niente, e il messaggio lo
+suo, e il file crescerebbe, quindi non viene scritto niente, e il messaggio lo
 spiega.
 
 Il guadagno non è una stima: il file compresso viene scritto davvero (accanto
@@ -238,12 +238,12 @@ se ha guadagnato.
 La compressione gira in un thread separato, quindi la finestra resta reattiva
 anche sui file grandi.
 
-### Cancella zona: il testo se ne va davvero
+### Cancella zona: il testo viene eliminato
 
 `Ctrl+Shift+X` (*Modifica → Cancella zona*) attiva lo strumento: si trascina un rettangolo sui dati da
 eliminare, un clic secco su una zona la annulla, `Esc` esce. Una zona già
 disegnata si **corregge senza rifarla**: gli angoli la ridimensionano, il
-centro la sposta. Le zone restano **modificabili finché non salvi** — sono
+centro la sposta. Le zone restano **modificabili finché non salvi**: sono
 comandi undo come gli altri (`Ctrl+Z`).
 
 Il risultato **si vede subito**, senza salvare e riaprire. Con lo strumento
@@ -253,14 +253,14 @@ le cancellazioni applicate a una copia della pagina in memoria, con lo stesso
 codice del salvataggio, quindi anche quello che sparisce insieme alle parole
 (un bordo, un pezzo di immagine). Ogni segno è confermato da un avviso sopra la
 pagina, e il titolo della finestra conta le cancellazioni ancora da applicare.
-Prima di scrivere il file — salvataggio, firma, copia compressa, estrazione di
-pagine — Plico chiede conferma con il numero di zone e le pagine, perché da lì
+Prima di scrivere il file (salvataggio, firma, copia compressa, estrazione di
+pagine), Plico chiede conferma con il numero di zone e le pagine, perché da lì
 il contenuto non si recupera più.
 
 Al salvataggio PyMuPDF riscrive i content stream e **toglie** le parole che
 ricadono nella zona: nel file non restano né il testo né l'immagine sotto il
-rettangolo. Un rettangolo nero disegnato sopra — quello che fanno parecchi
-strumenti — lascerebbe il segreto copiabile e ricercabile. Con il contenuto se
+rettangolo. Un rettangolo nero disegnato sopra, come fanno parecchi
+strumenti, lascerebbe il segreto copiabile e ricercabile. Con il contenuto se
 ne vanno anche le **note** e i **campi del modulo** che la zona tocca: un campo
 compilato con un nome resterebbe altrimenti nel file, valore compreso.
 
@@ -282,7 +282,7 @@ Quattro cose da sapere:
 
 - le parole si prendono **intere** (un segno a metà parola non nasconderebbe
   niente), e l'unità minima è la parola, non la lettera;
-- un segno fatto di parole — da *Cancella parola* o da *Cancella selezione* —
+- un segno fatto di parole (da *Cancella parola* o da *Cancella selezione*)
   toglie il testo della **sua riga soltanto**: con l'interlinea singola le
   lettere delle righe sopra e sotto toccano il suo riquadro, e restano dove
   sono. Una zona **disegnata** invece cancella tutto ciò che tocca, perché è
@@ -307,7 +307,7 @@ pagina che è solo un'immagine (una scansione), lo dice accanto al puntatore.
 Lo strumento corregge il testo che c'è: non aggiunge testo nuovo in un punto
 vuoto. La correzione si vede subito sulla pagina ed è un comando come gli
 altri (`Ctrl+Z`); nel file entra solo al salvataggio, dove il testo vecchio
-viene **rimosso** dal content stream — non coperto — e quello nuovo scritto
+viene **rimosso** dal content stream e quello nuovo scritto
 nello stesso punto. Sfondo, bordi delle tabelle e testo accanto restano, e
 così le righe sopra e sotto: il testo vecchio si toglie da una fascia attorno
 alla riga, non dal suo riquadro, che con l'interlinea singola toccherebbe
@@ -321,27 +321,27 @@ stato. Non si modificano il testo verticale e i font Type3. Il font è quello
 del documento quando si può riusare, altrimenti lo stesso installato sul
 sistema, altrimenti un sosia (serif, sans o monospazio) con lo stesso stile.
 
-### Form: compilare il PDF, non solo leggerlo
+### Form: compilare i campi
 
 Si compila **sulla pagina**: un clic su un campo di testo apre l'editor dove
 sta il campo, una casella si spunta dove l'hai cliccata, un pulsante radio
 sceglie la risposta che rappresenta. Il dock **Modulo** (a destra) elenca i
 campi della pagina in vista e resta la strada per quelli che sulla pagina non
-si scrivono — tendine, testo multiriga, campi in sola lettura. I valori restano
+si scrivono: tendine, testo multiriga, campi in sola lettura. I valori restano
 **modificabili finché non salvi** e passano per gli stessi undo/redo del resto
 (`Ctrl+Z`).
 
 Un campo AcroForm non è contenuto del PDF, ma un'annotazione con un valore, e
 Plico lo tratta come tale: la **descrizione** dei campi arriva dalla sorgente,
 i **valori** che scrivi vivono nel modello, e `save.py` li applica mentre
-materializza le pagine — prima delle redazioni, così una redazione sopra un
+materializza le pagine, prima delle redazioni, così una redazione sopra un
 campo se lo porta via. Il valore disegnato sulla pagina è quello del modello,
 cioè quello che *sarà* nel file.
 
 Un campo viene scritto **solo se lo tocchi**: uno mai aperto conserva il valore
 che aveva nella sorgente, che non è la stessa cosa di svuotarlo. Un gruppo di
-pulsanti radio è **una domanda sola** — il dock lo mostra come una tendina con
-le risposte — e si sceglie anche cliccandone uno sulla pagina. Le firme
+pulsanti radio è **una domanda sola** (il dock lo mostra come una tendina con
+le risposte), e si sceglie anche cliccandone uno sulla pagina. Le firme
 appartengono a *File → Firma…*.
 
 ### OCR: rendere cercabile una scansione
@@ -349,7 +349,7 @@ appartengono a *File → Firma…*.
 *Modifica → Riconosci testo…* (`Ctrl+Shift+O`) legge le pagine scelte con
 Tesseract e scrive sotto l'immagine uno **strato di testo invisibile**
 (modalità di render 3). La pagina si vede identica, ma il testo si può
-selezionare, copiare, cercare con `Ctrl+F` — e la *Cancella parola*
+selezionare, copiare, cercare con `Ctrl+F`, e la *Cancella parola*
 (`Ctrl+Shift+F`) finalmente lo trova, cosa che su una scansione non marcata è
 impossibile. Lo trova subito, non solo dopo aver salvato: lo strato entra nel
 file al salvataggio, ma la ricerca guarda anche le parole appena riconosciute.
@@ -358,8 +358,8 @@ Il riconoscimento costa (circa mezzo secondo per pagina A4 a 300 dpi), per
 questo non è automatico: si scrivono le pagine come in *Estrai pagine* (`3`,
 `4-8`, `1-3,5`; all'apertura sono proposte tutte) e si sceglie la lingua, con
 quella dell'interfaccia e l'inglese insieme come proposta. Gira nel thread pool con una barra di avanzamento
-annullabile — finché gira, la finestra non accetta modifiche alle pagine che
-sta leggendo — e ogni giro è **un solo** passo di undo: un `Ctrl+Z` toglie lo
+annullabile (finché gira, la finestra non accetta modifiche alle pagine che
+sta leggendo), e ogni giro è **un solo** passo di undo: un `Ctrl+Z` toglie lo
 strato di tutte le pagine in una volta. Alla fine un avviso sopra la pagina
 dice su quante pagine ha letto il testo (o che non ne ha trovato), oltre alla
 barra di stato.
@@ -376,10 +376,10 @@ insieme all'inglese. La libreria Tesseract deve essere presente: nel Flatpak è 
 dentro (§ Flatpak), su una distribuzione è il pacchetto `tesseract` /
 `libtesseract`.
 
-### Firma: un PDF firmato, non un timbro
+### Firma: firme PAdES
 
 *File → Firma…* (`Ctrl+Shift+D`) firma il documento con un certificato
-PKCS#12 (`.p12` / `.pfx`) e produce una firma **PAdES** — il profilo di firma
+PKCS#12 (`.p12` / `.pfx`) e produce una firma **PAdES**, il profilo di firma
 PDF che i lettori europei riconoscono. Si sceglie se la firma resta invisibile
 o se compare in un riquadro in basso a destra con nome, data e motivo: il
 riquadro è contenuto della pagina, quindi non si può togliere senza rompere la
@@ -413,7 +413,7 @@ Quattro cose che questa implementazione fa e una che non fa:
 *File → Verifica le firme…* rilegge le firme dal file **su disco** e distingue
 i casi che contano: firma integra e attendibile; integra ma di un certificato
 sconosciuto (ambra, non rosso: è comunque una firma vera); integra ma su un
-documento **modificato dopo la firma** — vale solo per la versione firmata;
+documento **modificato dopo la firma** (vale solo per la versione firmata);
 firma **rotta**, cioè il contenuto che copriva è cambiato (rosso, sempre, anche
 se il file ha revisioni successive); firma non valida o certificato scaduto.
 Un modulo che non è mai stato firmato non viene scambiato per un documento
@@ -439,8 +439,8 @@ firmato.
 - PyMuPDF (pymupdf) ≥ 1.24.3
 - pikepdf ≥ 9 (compressione mirata)
 - pyHanko ≥ 0.37 (firma PAdES; porta con sé crittografia e validazione)
-- Tesseract (libreria, 4 o 5) e almeno un dato di lingua per l'OCR — il
-  Flatpak li porta entrambi
+- Tesseract (libreria, 4 o 5) e almeno un dato di lingua per l'OCR
+  (il Flatpak li porta entrambi)
 
 ## Installazione
 
@@ -689,11 +689,11 @@ scorciatoia a due voci di un menu.
 
 ## Licenza
 
-GPL v3 — vedi [LICENSE](LICENSE).
+GPL v3: vedi [LICENSE](LICENSE).
 
 ## About
 
-Un vero editor PDF nativo per Linux: unisci, dividi, ruota, riordina, oscura, OCR, firma, salva. Qt6 + PySide6 + PyMuPDF.
+Un editor PDF per Linux: unisci, dividi, ruota, riordina, oscura, OCR, firma, salva. Qt6 + PySide6 + PyMuPDF.
 
 ### Topics
 
