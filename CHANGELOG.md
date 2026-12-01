@@ -6,6 +6,8 @@ versioni il [Semantic Versioning](https://semver.org/lang/it/).
 
 ## [Non rilasciato]
 
+## [0.2.3] — 2026-12-01
+
 ### Aggiunto
 
 - **Aspetto** in *Impostazioni*: *Sistema* segue i colori del desktop, anche
@@ -333,7 +335,8 @@ La prima versione.
 - Annulla/ripristina per ogni modifica, rendering asincrono, integrazione
   desktop KDE, interfaccia in cinque lingue, pacchetto Flatpak.
 
-[Non rilasciato]: https://github.com/gradia64/Plico/compare/v0.2.2...HEAD
+[Non rilasciato]: https://github.com/gradia64/Plico/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/gradia64/Plico/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/gradia64/Plico/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/gradia64/Plico/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/gradia64/Plico/compare/v0.1.8...v0.2.0
