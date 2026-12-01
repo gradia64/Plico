@@ -62,8 +62,8 @@ Un éditeur PDF pour Linux, construit avec **Qt6** et
 - **Paramètres** (*Configuration → Configurer Plico…*, `Ctrl+Maj+,`) : la langue
   de l'interface (automatique, c'est-à-dire celle du système, ou l'une parmi
   italien, anglais, français, allemand et espagnol ; avec une langue du
-  système que Plico n'a pas, on utilise l'anglais) et l'icône dans la zone de
-  notification. Avec l'icône, on peut aussi faire que le X réduise Plico dans
+  système que Plico n'a pas, on utilise l'anglais), l'apparence (système, clair ou
+  sombre, qui change aussitôt) et l'icône dans la zone de notification. Avec l'icône, on peut aussi faire que le X réduise Plico dans
   la zone de notification au lieu de le fermer : on quitte depuis
   *Fichier → Quitter* (`Ctrl+Q`) ou depuis « Quitter » dans le menu de
   l'icône. La langue change au prochain démarrage

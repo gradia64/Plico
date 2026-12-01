@@ -59,7 +59,8 @@ comprimerli.
 - **Impostazioni** (*Impostazioni → Configura Plico…*, `Ctrl+Maiusc+,`): la
   lingua dell'interfaccia (automatica, cioè quella del sistema, oppure una
   fra italiano, inglese, francese, tedesco e spagnolo; con una lingua di
-  sistema che Plico non ha si usa l'inglese) e l'icona nell'area di notifica.
+  sistema che Plico non ha si usa l'inglese), l'aspetto (sistema, chiaro o scuro, che cambia subito) e
+  l'icona nell'area di notifica.
   Con l'icona si può anche far sì che la X riduca Plico nell'area di notifica
   invece di chiuderlo: si esce da *File → Esci* (`Ctrl+Q`) o da «Esci» nel
   menu dell'icona. La lingua cambia al prossimo avvio

@@ -64,7 +64,8 @@ Komprimieren nutzt.
 - **Einstellungen** (*Einstellungen → Plico einrichten…*, `Ctrl+Umschalt+,`):
   die Sprache der Oberfläche (automatisch, also die des Systems, oder eine von
   Italienisch, Englisch, Französisch, Deutsch und Spanisch; bei einer
-  Systemsprache, die Plico nicht hat, wird Englisch verwendet) und das Icon im
+  Systemsprache, die Plico nicht hat, wird Englisch verwendet), das Erscheinungsbild (System,
+  hell oder dunkel, das sofort wechselt) und das Icon im
   Benachrichtigungsbereich. Mit dem Icon kann das X Plico auch in den
   Benachrichtigungsbereich minimieren statt zu schließen: beendet wird über
   *Datei → Beenden* (`Ctrl+Q`) oder «Beenden» im Menü des Icons. Die Sprache

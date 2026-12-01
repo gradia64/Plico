@@ -49,6 +49,7 @@ from PySide6.QtWidgets import (
 )
 
 from . import __version__, preferences, updates
+from .appearance import apply_appearance
 from .model import (
     IMAGE_SUFFIXES,
     AddAnnotation,
@@ -2882,13 +2883,14 @@ class MainWindow(QMainWindow):
             tray_icon=preferences.flag(s, preferences.TRAY_ICON),
             close_to_tray=preferences.flag(s, preferences.CLOSE_TO_TRAY),
             check_updates=self._automatic_updates(),
+            appearance=preferences.appearance(s),
         )
 
     def _close_to_tray(self) -> bool:
         return preferences.flag(self._settings(), preferences.CLOSE_TO_TRAY)
 
     def _open_settings(self) -> None:
-        """Impostazioni: language, tray and updates, saved and applied on OK."""
+        """Impostazioni: language, appearance, tray and updates, saved and applied on OK."""
         before = self._choices()
         dialog = SettingsDialog(before, self, self._update_source)
         if dialog.exec() != QDialog.DialogCode.Accepted:
@@ -2898,10 +2900,14 @@ class MainWindow(QMainWindow):
         s.setValue(preferences.LANGUAGE, after.language)
         s.setValue(preferences.TRAY_ICON, after.tray_icon)
         s.setValue(preferences.CLOSE_TO_TRAY, after.close_to_tray)
+        s.setValue(preferences.APPEARANCE, after.appearance)
         if updates.automatic_allowed(self._update_source):
             s.setValue(preferences.CHECK_UPDATES, after.check_updates)
         s.sync()
         self._sync_tray()
+        if after.appearance != before.appearance:
+            # Unlike the language, colours change in place: no restart.
+            apply_appearance(after.appearance)
         # Just turned on: the first check now, not in an hour.
         self._maybe_check_updates()
         if after.language != before.language:

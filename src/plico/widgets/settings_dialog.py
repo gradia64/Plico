@@ -1,4 +1,4 @@
-"""«Impostazioni»: the language, the icon in the notification area, updates.
+"""«Impostazioni»: the language, the appearance, the icon in the notification area, updates.
 
 Few choices on purpose, the same ones OllaDesk offers in the same words, so
 that the two applications of the same author behave alike: a language follows
@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import i18n, preferences, updates
+from .. import appearance, i18n, preferences, updates
 
 
 @dataclass(frozen=True)
@@ -36,6 +36,7 @@ class Choices:
     tray_icon: bool
     close_to_tray: bool
     check_updates: bool = False
+    appearance: str = preferences.AUTOMATIC
 
 
 class SettingsDialog(QDialog):
@@ -69,6 +70,24 @@ class SettingsDialog(QDialog):
         language_form = QFormLayout(language_box)
         language_form.addRow(self.tr("Lingua dell'interfaccia:"), self._language)
         language_form.addRow(language_note)
+
+        self._appearance = QComboBox()
+        names = {
+            preferences.AUTOMATIC: self.tr("Sistema"),
+            appearance.LIGHT: self.tr("Chiaro"),
+            appearance.DARK: self.tr("Scuro"),
+        }
+        for code in appearance.CHOICES:
+            self._appearance.addItem(names[code], code)
+        self._appearance.setCurrentIndex(
+            max(0, self._appearance.findData(appearance.normalized(current.appearance)))
+        )
+        self._appearance.setToolTip(
+            self.tr("«Sistema» segue i colori del desktop, anche quando cambiano")
+        )
+        appearance_box = QGroupBox(self.tr("Aspetto"))
+        appearance_form = QFormLayout(appearance_box)
+        appearance_form.addRow(self.tr("Tema:"), self._appearance)
 
         self._tray_icon = QCheckBox(self.tr("Mostra l'icona nell'area di notifica"))
         self._tray_icon.setChecked(current.tray_icon)
@@ -135,6 +154,7 @@ class SettingsDialog(QDialog):
 
         layout = QVBoxLayout(self)
         layout.addWidget(language_box)
+        layout.addWidget(appearance_box)
         layout.addWidget(tray_box)
         layout.addWidget(updates_box)
         layout.addWidget(buttons)
@@ -147,4 +167,5 @@ class SettingsDialog(QDialog):
             tray_icon=tray_icon,
             close_to_tray=tray_icon and self._close_to_tray.isChecked(),
             check_updates=self._check_updates.isEnabled() and self._check_updates.isChecked(),
+            appearance=str(self._appearance.currentData() or preferences.AUTOMATIC),
         )

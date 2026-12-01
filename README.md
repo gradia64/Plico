@@ -56,7 +56,8 @@ A PDF editor for Linux, built with **Qt6** and **PySide6**, using
 - **Settings** (_Settings → Configure Plico…_, `Ctrl+Shift+,`): the interface
   language (automatic, that is the system's, or one of Italian, English,
   French, German and Spanish; a system language Plico does not have gets
-  English) and the icon in the notification area. With the icon, the X can
+  English), the appearance (system, light or dark, which changes at once) and
+  the icon in the notification area. With the icon, the X can
   also minimize Plico to the notification area instead of closing it: you
   quit from _File → Quit_ (`Ctrl+Q`) or from "Quit" in the icon's menu. The
   language changes at the next start

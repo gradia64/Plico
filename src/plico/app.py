@@ -8,6 +8,7 @@ from PySide6.QtCore import QCoreApplication, QLocale, QTranslator, QUrl
 from PySide6.QtWidgets import QApplication
 
 from . import preferences
+from .appearance import apply_appearance
 from .i18n import LANGUAGES, chosen_locale, install_qt_translator, install_translators
 from .main_window import MainWindow, application_icon
 from .model import is_image
@@ -88,12 +89,15 @@ def main() -> int:
     QApplication.setApplicationDisplayName("Plico")
     QApplication.setDesktopFileName(APP_ID)
 
-    language = preferences.language(preferences.store())
+    stored = preferences.store()
+    language = preferences.language(stored)
     # Before the QApplication: the platform theme reads it while it starts.
     language_environment(language, os.environ)
     app = QApplication.instance() or QApplication(sys.argv)
     # Before the first window: the strings are read while it is built.
     apply_language(app, language)
+    # Before the first window, so it never shows in the other colours.
+    apply_appearance(preferences.appearance(stored))
     # The window's own icon, where the desktop does not find the .desktop
     # file: an AppImage nobody integrated, for one.
     QApplication.setWindowIcon(application_icon())

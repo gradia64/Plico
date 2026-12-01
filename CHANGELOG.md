@@ -6,6 +6,13 @@ versioni il [Semantic Versioning](https://semver.org/lang/it/).
 
 ## [Non rilasciato]
 
+### Aggiunto
+
+- **Aspetto** in *Impostazioni*: *Sistema* segue i colori del desktop, anche
+  quando cambiano; *Chiaro* e *Scuro* li fissano. Cambia subito, senza
+  riavviare, e su Plasma anche barra dei menu, barra degli strumenti e icone
+  seguono la scelta.
+
 ## [0.2.2] — 2026-11-28
 
 ### Aggiunto

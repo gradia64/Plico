@@ -12,10 +12,11 @@ from pathlib import Path
 
 import pytest
 from PySide6.QtCore import QLocale
-from PySide6.QtGui import QIcon
+from PySide6.QtGui import QIcon, QPalette
 from PySide6.QtWidgets import QApplication, QDialog, QMessageBox, QSystemTrayIcon
 
 from plico import i18n, preferences
+from plico.appearance import apply_appearance
 from plico.main_window import MainWindow, application_icon
 from plico.widgets.settings_dialog import Choices, SettingsDialog
 
@@ -359,3 +360,63 @@ def test_the_tray_is_tried_again_when_the_desktop_is_late(window, monkeypatch, q
         assert mw._tray is not None
     finally:
         qapp.setQuitOnLastWindowClosed(before)
+
+
+# -- the appearance --------------------------------------------------------- #
+
+
+@pytest.fixture
+def system_colours(qapp):
+    """Every appearance test leaves the platform theme's palette behind."""
+    yield
+    apply_appearance(preferences.AUTOMATIC)
+
+
+def _window_lightness() -> int:
+    return QApplication.palette().color(QPalette.ColorRole.Window).lightness()
+
+
+def test_the_dialog_offers_system_light_and_dark(qapp):
+    dialog = SettingsDialog(Choices(preferences.AUTOMATIC, False, False, appearance="dark"))
+    combo = dialog._appearance
+    assert [combo.itemData(i) for i in range(combo.count())] == ["auto", "light", "dark"]
+    assert dialog.choices().appearance == "dark"
+    combo.setCurrentIndex(0)
+    assert dialog.choices().appearance == preferences.AUTOMATIC
+
+
+def test_an_unknown_stored_appearance_reads_as_system():
+    store = MainWindow._settings(None)  # type: ignore[arg-type]
+    store.setValue(preferences.APPEARANCE, "viola")
+    assert preferences.appearance(store) == preferences.AUTOMATIC
+    store.setValue(preferences.APPEARANCE, "dark")
+    assert preferences.appearance(store) == "dark"
+    store.remove(preferences.APPEARANCE)
+
+
+def test_dark_and_light_change_the_colours_and_system_gives_them_back(qapp, system_colours):
+    system = QApplication.palette().color(QPalette.ColorRole.Window)
+    apply_appearance("dark")
+    assert _window_lightness() < 60, "dark: a dark window"
+    assert QApplication.palette().color(QPalette.ColorRole.Text).lightness() > 200
+    apply_appearance("light")
+    assert _window_lightness() > 200, "light: a light window"
+    apply_appearance(preferences.AUTOMATIC)
+    assert QApplication.palette().color(QPalette.ColorRole.Window) == system
+
+
+def test_ok_applies_the_appearance_at_once_and_saves_it(
+    window, qapp, monkeypatch, system_colours
+):
+    mw = window()
+    chosen = Choices(preferences.AUTOMATIC, False, False, appearance="dark")
+    monkeypatch.setattr(SettingsDialog, "exec", lambda self: QDialog.DialogCode.Accepted)
+    monkeypatch.setattr(SettingsDialog, "choices", lambda self: chosen)
+    informed: list[str] = []
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: informed.append(a[1]))
+    mw._open_settings()
+    assert mw._choices().appearance == "dark"
+    qapp.processEvents()
+    assert _window_lightness() < 60
+    assert mw.palette().color(QPalette.ColorRole.Window).lightness() < 60
+    assert informed == [], "no restart needed for the colours"

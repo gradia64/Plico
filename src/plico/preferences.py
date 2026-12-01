@@ -10,6 +10,8 @@ from PySide6.QtCore import QSettings
 
 #: "auto" for the system's language, or one of :data:`plico.i18n.LANGUAGES`.
 LANGUAGE = "interfaccia/lingua"
+#: "auto" to follow the desktop, "light" or "dark" (:mod:`plico.appearance`).
+APPEARANCE = "interfaccia/aspetto"
 #: Whether an icon sits in the notification area (the tray).
 TRAY_ICON = "tray/icona"
 #: Whether the window's X hides it in the tray instead of quitting.
@@ -49,3 +51,9 @@ def language(settings: QSettings) -> str:
     """The language chosen in the dialog, or :data:`AUTOMATIC`."""
     value = settings.value(LANGUAGE, AUTOMATIC)
     return value if isinstance(value, str) and value else AUTOMATIC
+
+
+def appearance(settings: QSettings) -> str:
+    """The appearance chosen in the dialog: ``auto``, ``light`` or ``dark``."""
+    value = settings.value(APPEARANCE, AUTOMATIC)
+    return value if value in (AUTOMATIC, "light", "dark") else AUTOMATIC
