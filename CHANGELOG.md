@@ -6,6 +6,15 @@ versioni il [Semantic Versioning](https://semver.org/lang/it/).
 
 ## [Non rilasciato]
 
+### Sicurezza
+
+- Salvando un PDF protetto aperto con la password del proprietario, quella
+  password diventava la password di apertura, la vecchia password di apertura
+  non apriva più il file e nessuno restava proprietario. Ora la password del
+  proprietario resta tale, con gli stessi limiti, e Plico chiede una volta la
+  password di apertura per lasciarla valida; se si lascia vuoto, il file
+  salvato si apre solo con la password del proprietario.
+
 ## [0.2.4] — 2026-12-14
 
 ### Aggiunto

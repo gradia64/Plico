@@ -115,6 +115,8 @@ from .model.save import (
     print_forbidden,
     printable_copy,
     unknown_owner_sources,
+    unknown_user_sources,
+    user_password_matches,
 )
 from .model.sign import SigningError, keep_root, kept_root_intact
 from .printing import print_pdf
@@ -1578,6 +1580,40 @@ class MainWindow(QMainWindow):
                     "lascia vuoto per usarne una nuova."
                 ).format(name)
             self._doc_model.owner_passwords[source] = password
+        return self._ask_user_passwords(path)
+
+    def _ask_user_passwords(self, path: str) -> bool:
+        """Ask for the user password of the sources opened as their owner.
+
+        Saving over such a file keeps its owner password and permissions, but
+        the password that opens it can stay valid only if the user types it;
+        left empty, the owner password opens the saved file. Asked once per
+        file and session. Returns False when the user cancels the write.
+        """
+        for source in unknown_user_sources(self._doc_model, path):
+            name = os.path.basename(source)
+            label = self.tr(
+                "«{0}» è aperto con la password del proprietario.\n\nSe conosci "
+                "la password di apertura scrivila: resterà valida anche sul file "
+                "salvato. Altrimenti lascia vuoto: il file salvato si aprirà solo "
+                "con la password del proprietario."
+            ).format(name)
+            while True:
+                password, accepted = QInputDialog.getText(
+                    self,
+                    self.tr("Password di apertura"),
+                    label,
+                    QLineEdit.EchoMode.Password,
+                )
+                if not accepted:
+                    return False
+                if not password or user_password_matches(source, password):
+                    break
+                label = self.tr(
+                    "Password di apertura errata per «{0}».\n\nRiprova, oppure "
+                    "lascia vuoto."
+                ).format(name)
+            self._doc_model.user_passwords[source] = password
         return True
 
     def _confirm_protection_loss(self, path: str) -> bool:

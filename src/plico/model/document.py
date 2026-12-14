@@ -388,6 +388,10 @@ class DocumentModel(QObject):
         # know it), or chosen in "Proteggi con password". Same lifetime as
         # ``passwords``.
         self.owner_passwords: dict[str, str] = {}
+        # path -> user password, for the files opened with their OWNER
+        # password: the one that opens them, which the user typed when saving
+        # over one ("" when they did not know it). Same lifetime.
+        self.user_passwords: dict[str, str] = {}
 
     @property
     def page_sizes(self) -> list[tuple[float, float]]:
@@ -467,6 +471,7 @@ class DocumentModel(QObject):
             self.passwords.pop(path, None)
             if not encrypted:
                 self.owner_passwords.pop(path, None)
+            self.user_passwords.pop(path, None)
         return items
 
     def open(self, path: str, password: str | None = None) -> None:
@@ -724,6 +729,7 @@ class DocumentModel(QObject):
         self.sources.clear()
         self.passwords.clear()
         self.owner_passwords.clear()
+        self.user_passwords.clear()
         self.outline.clear()
         self.path = None
         self.changed.emit()
