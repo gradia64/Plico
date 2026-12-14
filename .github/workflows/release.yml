@@ -12,8 +12,9 @@
 #   gh attestation verify <file> -R gradia64/Plico
 #   Così la CI non ha nessun segreto da custodire.
 #
-# Allegati: Plico-X.Y.Z-{x86_64,aarch64}.AppImage, plico_X.Y.Z_amd64.deb (lo
-# stesso albero dell'AppImage x86_64 in /opt/plico),
+# Allegati: Plico-X.Y.Z-{x86_64,aarch64}.AppImage, plico_X.Y.Z_amd64.deb e
+# plico-X.Y.Z-1.x86_64.rpm (lo stesso albero dell'AppImage x86_64 in
+# /opt/plico),
 # plico-X.Y.Z-1-any.pkg.tar.zst (Arch), SHA256SUMS. Il PKGBUILD costruito e
 # provato qui (artefatto «arch») lo pubblica sull'AUR il maintainer, dalla sua
 # macchina, con scripts/aur-release.sh: la chiave SSH dell'AUR vale per tutti i
@@ -95,7 +96,7 @@ jobs:
         run: scripts/release-notes.sh "$TAG" > /dev/null
 
   appimage:
-    name: AppImage e .deb
+    name: AppImage, .deb e .rpm
     needs: verify
     # sui tag dopo verify; a mano senza (verify lì è saltato)
     if: >-
@@ -145,8 +146,18 @@ jobs:
       - name: Collaudo del .deb
         run: packaging/deb/smoke-test.sh dist/plico_*_amd64.deb
 
+      # di nuovo lo stesso albero, per Fedora e openSUSE: build in un
+      # container Fedora, rpmlint senza errori
+      - name: Pacchetto .rpm
+        run: scripts/build-rpm.sh
+
+      # installazione con dnf o zypper, librerie, avvio e rimozione in Fedora
+      # 42 e 43, openSUSE Tumbleweed e Leap 16
+      - name: Collaudo dell'rpm
+        run: packaging/rpm/smoke-test.sh dist/plico-*.x86_64.rpm
+
       - name: SHA-256
-        run: sha256sum dist/*.AppImage dist/*.deb | tee -a "$GITHUB_STEP_SUMMARY"
+        run: sha256sum dist/*.AppImage dist/*.deb dist/*.rpm | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -159,6 +170,13 @@ jobs:
         with:
           name: deb
           path: dist/*.deb
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rpm
+          path: dist/*.rpm
+          if-no-files-found: error
           retention-days: 14
 
   test-aarch64:
@@ -257,6 +275,11 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
+          name: rpm
+          path: dist/
+
+      - uses: actions/download-artifact@v8
+        with:
           name: arch
           path: arch/
 
@@ -264,7 +287,7 @@ jobs:
         run: |
           cp arch/dist/*.pkg.tar.zst dist/
           cd dist
-          sha256sum Plico-* plico_*.deb plico-*.pkg.tar.zst > SHA256SUMS
+          sha256sum Plico-* plico_*.deb plico-*.x86_64.rpm plico-*.pkg.tar.zst > SHA256SUMS
           cat SHA256SUMS | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/attest-build-provenance@v4
@@ -272,6 +295,7 @@ jobs:
           subject-path: |
             dist/Plico-*
             dist/plico_*.deb
+            dist/plico-*.x86_64.rpm
             dist/plico-*.pkg.tar.zst
 
       - name: Allega alla release

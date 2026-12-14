@@ -76,7 +76,7 @@ Un éditeur PDF pour Linux, construit avec **Qt6** et
   signale la nouvelle version par un avis au-dessus de la page et l'entrée
   *Aide → Télécharger Plico…*. Elle est **désactivée** tant qu'on ne l'active
   pas : sans elle, Plico ne se connecte à rien. Elle sert là où rien ne met
-  Plico à jour (AppImage, `.deb`, pip) ; avec le paquet de l'AUR s'en occupe le
+  Plico à jour (AppImage, `.deb`, `.rpm`, pip) ; avec le paquet de l'AUR s'en occupe le
   gestionnaire de paquets
 - **Annuler/Refaire** complet, grâce à `QUndoStack`
 - **Rendu asynchrone** dans un thread séparé, donc l'interface ne se bloque jamais
@@ -392,8 +392,8 @@ dans le PDF ne sont pas réécrits : une page moitié texte et moitié scan ne
 se retrouve pas avec le texte doublé.
 
 Les données de langue (`*.traineddata`) vont dans
-`~/.local/share/plico/tessdata/`, sans root ; l'AppImage et le `.deb`
-apportent déjà l'italien, l'anglais, l'espagnol, le français et l'allemand,
+`~/.local/share/plico/tessdata/`, sans root ; l'AppImage, le `.deb` et le
+`.rpm` apportent déjà l'italien, l'anglais, l'espagnol, le français et l'allemand,
 et proposent la langue de l'interface avec l'anglais. La bibliothèque
 Tesseract doit être présente : sur une distribution c'est le paquet
 `tesseract` / `libtesseract`.
@@ -465,7 +465,7 @@ pris pour un document signé.
 - pikepdf ≥ 9 (compression ciblée)
 - pyHanko ≥ 0.37 (signature PAdES ; apporte cryptographie et validation)
 - Tesseract (bibliothèque, 4 ou 5) et au moins un fichier de données de
-  langue pour l'OCR (l'AppImage et le `.deb` apportent les données de langue)
+  langue pour l'OCR (l'AppImage, le `.deb` et le `.rpm` apportent les données de langue)
 
 ## Installation
 
@@ -487,6 +487,12 @@ paquets pour Linux x86_64, construits depuis le tag signé :
   l'AppImage, installé dans `/opt/plico` avec le menu et l'icône ;
   `sudo apt install ./plico_X.Y.Z_amd64.deb`. Mêmes exigences que l'AppImage ;
   ne se met pas à jour tout seul.
+- **Fedora et openSUSE** (`plico-X.Y.Z-1.x86_64.rpm`) : encore le même
+  contenu, dans `/opt/plico` ; `sudo dnf install ./plico-X.Y.Z-1.x86_64.rpm`
+  sur Fedora, `sudo zypper install --allow-unsigned-rpm
+  ./plico-X.Y.Z-1.x86_64.rpm` sur openSUSE Tumbleweed et Leap 16 (le fichier
+  se vérifie avec `SHA256SUMS` et l'attestation ci-dessous, pas avec une
+  signature rpm). Ne se met pas à jour tout seul.
 - **Arch Linux** : le paquet `plico` de l'AUR (`paru -S plico`, ou un autre
   helper) se construit depuis le tag signé, que `makepkg` vérifie avec la clé
   de release ; le paquet déjà construit est aussi parmi les fichiers joints de
@@ -519,7 +525,7 @@ fichier `.desktop` demande de toute façon des chemins (`Exec=plico %F`).
 
 Une release est un tag `vX.Y.Z` signé : à partir de là,
 `.github/workflows/release.yml` vérifie la signature et la version, construit
-et teste l'AppImage, le `.deb` et le paquet Arch, et les
+et teste l'AppImage, le `.deb`, le `.rpm` et le paquet Arch, et les
 joint à la release sur GitHub avec `SHA256SUMS` et une attestation de
 provenance. Avant le tag il vérifie que :
 

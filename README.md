@@ -69,7 +69,7 @@ A PDF editor for Linux, built with **Qt6** and **PySide6**, using
   automatic check, at most once a day, which reports a new version with a
   notice above the page and the _Help → Download Plico…_ entry. It is **off**
   until you switch it on: without it, Plico connects to nothing. It is for
-  where nothing updates Plico (AppImage, `.deb`, pip); with the AUR package
+  where nothing updates Plico (AppImage, `.deb`, `.rpm`, pip); with the AUR package
   the package manager handles it
 - **Undo/Redo** in full, backed by `QUndoStack`
 - **Asynchronous rendering** in a separate thread, so the UI never blocks
@@ -360,7 +360,7 @@ scan searchable adds not a byte. Words already in the PDF are not rewritten:
 a page half text and half scan does not end up with doubled text.
 
 Language data (`*.traineddata`) goes in `~/.local/share/plico/tessdata/`,
-no root needed; the AppImage and the `.deb` already ship Italian, English,
+no root needed; the AppImage, the `.deb` and the `.rpm` already ship Italian, English,
 Spanish, French and German, and propose the interface language together
 with English. The Tesseract library must be present: on a distribution it is
 the `tesseract` / `libtesseract` package.
@@ -429,7 +429,7 @@ mistaken for a signed document.
 - pikepdf ≥ 9 (targeted compression)
 - pyHanko ≥ 0.37 (PAdES signing; brings cryptography and validation)
 - Tesseract (library, 4 or 5) and at least one language data file for OCR
-  (the AppImage and the `.deb` ship the language data)
+  (the AppImage, the `.deb` and the `.rpm` ship the language data)
 
 ## Installation
 
@@ -451,6 +451,12 @@ for Linux x86_64, built from the signed tag:
   AppImage, installed in `/opt/plico` with the menu entry and icon;
   `sudo apt install ./plico_X.Y.Z_amd64.deb`. Same requirements as the
   AppImage; it does not update itself.
+- **Fedora and openSUSE** (`plico-X.Y.Z-1.x86_64.rpm`): the same contents
+  again, in `/opt/plico`; `sudo dnf install ./plico-X.Y.Z-1.x86_64.rpm` on
+  Fedora, `sudo zypper install --allow-unsigned-rpm
+  ./plico-X.Y.Z-1.x86_64.rpm` on openSUSE Tumbleweed and Leap 16 (the file
+  is checked with `SHA256SUMS` and the attestation below, not with an rpm
+  signature). It does not update itself.
 - **Arch Linux**: the `plico` package on the AUR (`paru -S plico`, or another
   helper) is built from the signed tag, which `makepkg` verifies with the
   release key; the built package is also attached to the release
@@ -482,7 +488,7 @@ file still expects paths (`Exec=plico %F`).
 
 A release is a signed `vX.Y.Z` tag: from there `.github/workflows/release.yml`
 verifies the signature and the version, builds and tests the AppImage, the
-`.deb` and the Arch package, and attaches them to the GitHub release with
+`.deb`, the `.rpm` and the Arch package, and attaches them to the GitHub release with
 `SHA256SUMS` and a provenance attestation. Before tagging, check that:
 
 - the version is the same in `pyproject.toml`, in `src/plico/__init__.py` and
