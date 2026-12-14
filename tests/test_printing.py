@@ -125,6 +125,39 @@ def test_the_window_prints_the_pages_chosen(window, qapp, tmp_path, monkeypatch)
     assert "2" in window._status.text()
 
 
+def test_the_current_page_is_the_one_selected(window, qapp, tmp_path, monkeypatch) -> None:
+    # It used to be page 1 whatever the user was looking at (reported by a
+    # review): the window read a counter that nothing ever moved.
+    printsupport = pytest.importorskip("PySide6.QtPrintSupport")
+    from plico import main_window
+
+    source = str(tmp_path / "documento.pdf")
+    out = str(tmp_path / "stampa.pdf")
+    _document(source)
+    assert window.open_path(source)
+    window._thumb_bar.set_current_row(2)
+    asked = []
+    real = main_window.printable_copy
+
+    def spy(model, pages=None):
+        asked.append(pages)
+        return real(model, pages)
+
+    def accept(dialog):
+        printer = dialog.printer()
+        printer.setOutputFormat(printsupport.QPrinter.OutputFormat.PdfFormat)
+        printer.setOutputFileName(out)
+        printer.setPrintRange(printsupport.QPrinter.PrintRange.CurrentPage)
+        return QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(main_window, "printable_copy", spy)
+    monkeypatch.setattr(printsupport.QPrintDialog, "exec", accept)
+    window._print_document()
+    assert asked == [[2]]
+    with pymupdf.open(out) as printed:
+        assert len(printed) == 1
+
+
 def _no_print(path: str) -> None:
     import pikepdf
 

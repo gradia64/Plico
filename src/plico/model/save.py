@@ -431,43 +431,68 @@ def _protection(model: DocumentModel, target: str) -> Protection | None:
     The output is rebuilt from pages, and a rebuilt document carries no
     ``/Encrypt``: saving over a password-protected file wrote it back in the
     clear, with no word to the user (reported by a pentest). The password the
-    user typed to open it is the one the session knows; the owner password is
-    never known, so it becomes the owner password too -- the only way to keep
-    the content protected, and the permissions are carried over as they were
-    read. A *new* file written with "save as" stays a new, plain file: what is
-    protected is the file the user is replacing.
+    user typed to open it is the one the session knows, and the permissions
+    are carried over as they were read. A *new* file written with "save as"
+    stays a new, plain file: what is protected is the file the user is
+    replacing. Only a file still encrypted on disk counts: a password
+    remembered for one the user has since saved without a password brought
+    the old password back at the next save (reported by a review).
 
-    A file with only an owner password (an empty user password) opens without
-    asking, so no password is known for it, but it is encrypted all the same
-    and its permissions are the point of it: it used to be written back in the
-    clear (reported by a review). It gets an empty user password again, and
-    as owner password the one the user gave when asked (see
-    :func:`owner_only_sources`), or a random one -- an empty owner password
-    would open it with every permission.
+    The owner password is the one the user chose ("Proteggi con password") or
+    typed when asked (see :func:`unknown_owner_sources`). When it is not
+    known, a file that restricts nothing gets the user password as owner
+    password, as before, while one that restricts printing, copying or
+    editing gets a random one: with the user password as owner password,
+    whoever opens the file could lift the restrictions (reported by a review).
+    A file with only an owner password (an empty user password) gets an empty
+    user password again: it used to be written back in the clear.
     """
     for source in model.sources_at(target):
         password = model.passwords.get(source)
         with open_for_reading(source, password) as doc:
-            if password:
-                return Protection(password, password, doc.permissions)
-            if is_encrypted(doc):
-                owner = model.owner_passwords.get(source) or secrets.token_urlsafe(32)
-                return Protection("", owner, doc.permissions)
+            if not is_encrypted(doc):
+                continue
+            owner = model.owner_passwords.get(source)
+            if not owner:
+                if password and not restricts(doc.permissions):
+                    owner = password
+                else:
+                    owner = secrets.token_urlsafe(32)
+            return Protection(password or "", owner, doc.permissions)
     return None
 
 
-def owner_only_sources(model: DocumentModel, target: str) -> list[str]:
-    """The sources at *target* protected by an owner password only.
+# Printing (low and high quality), copying and the four kinds of editing: the
+# permissions "Proteggi con password" lets the user take away.
+_ALL_ALLOWED = (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 8) | (1 << 10) | (1 << 11)
 
-    The ones whose owner password the window has not asked for yet: writing
-    over them keeps their restrictions, and the owner password the user
-    knows can stay valid only if they type it.
+
+def restricts(permissions: int) -> bool:
+    """Whether /P *permissions* take away printing, copying or editing."""
+    return permissions & _ALL_ALLOWED != _ALL_ALLOWED
+
+
+def unknown_owner_sources(model: DocumentModel, target: str) -> list[str]:
+    """The encrypted sources at *target* whose owner password is not known.
+
+    A file with only an owner password, and one opened with its user password
+    that restricts something: writing over them keeps the restrictions, and
+    the owner password the user knows can stay valid only if they type it.
+    The ones the window has already asked for are left out.
     """
     found = []
     for source in model.sources_at(target):
-        if model.passwords.get(source) or source in model.owner_passwords:
+        if source in model.owner_passwords:
             continue
-        if file_is_encrypted(source):
+        password = model.passwords.get(source)
+        if password:
+            try:
+                with open_for_reading(source, password) as doc:
+                    if is_encrypted(doc) and restricts(doc.permissions):
+                        found.append(source)
+            except Exception:  # noqa: BLE001, S110 -- unreadable now: the save will say why
+                pass
+        elif file_is_encrypted(source):
             found.append(source)
     return found
 
@@ -684,7 +709,19 @@ def save_as(
     :func:`_write_atomically`, as is *protection*.
     """
     assert model.sources, "No document open"
-    _write_atomically(model, os.path.abspath(out_path), None, protection=protection)
+    target = os.path.abspath(out_path)
+    _write_atomically(model, target, None, protection=protection)
+    # What the session knows about the file now on disk: the next automatic
+    # save must keep the protection the user chose, or its absence.
+    if isinstance(protection, Protection):
+        if protection.password:
+            model.passwords[target] = protection.password
+        else:
+            model.passwords.pop(target, None)
+        model.owner_passwords[target] = protection.owner
+    elif protection is None:
+        model.passwords.pop(target, None)
+        model.owner_passwords.pop(target, None)
 
 
 @dataclass

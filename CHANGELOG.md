@@ -14,13 +14,42 @@ versioni il [Semantic Versioning](https://semver.org/lang/it/).
   `sudo zypper install --allow-unsigned-rpm ./plico-X.Y.Z-1.x86_64.rpm` su
   openSUSE Tumbleweed e Leap 16.
 
+### Sicurezza
+
+- Salvando un PDF protetto aperto con la password di apertura, quella
+  password diventava anche la password del proprietario: chi poteva aprire il
+  file poteva anche togliere i limiti su stampa, copia e modifica, e la
+  password del proprietario scelta in *Proteggi con password* smetteva di
+  funzionare. Ora quella scelta resta valida per tutta la sessione; se non è
+  nota e il file ha dei limiti, Plico la chiede una volta, come già faceva
+  per i file con la sola password del proprietario, e se si lascia vuoto ne
+  crea una che nessuno conosce.
+- Il testo di una nota del PDF, nel suggerimento che compare passandoci sopra
+  col mouse, veniva interpretato come HTML. Ora si legge così com'è scritto.
+- Un'annotazione con centinaia di migliaia di punti o un indice con centinaia
+  di migliaia di voci tenevano ferma l'apertura per secondi. L'annotazione
+  troppo grande ora resta com'è, senza poterla modificare, e l'indice si legge
+  solo fino al limite di 20 000 voci.
+
+### Corretto
+
+- *Stampa → Pagina corrente* stampava sempre la prima pagina. Ora stampa
+  quella selezionata.
+- Dopo *Proteggi con password → Nessuna password* il salvataggio successivo
+  rimetteva la vecchia password. Ora il file resta senza.
+- La firma falliva su un documento con un campo chiamato «Firma» che non
+  compare in nessuna pagina. Ora il campo della firma prende un altro nome.
+- Allargare un tratto perfettamente orizzontale o verticale lo spostava sul
+  bordo del riquadro. Ora resta al suo posto, e un riquadro trascinato vicino
+  al bordo della pagina non ne esce più.
+
 ### Rimosso
 
 - **Il pacchetto Flatpak.** Le release non allegano più il bundle
   `Plico-X.Y.Z-x86_64.flatpak`: Plico non può andare su Flathub, la cui
   politica sull'IA generativa esclude manifest scritti con l'IA, e un bundle
   fuori da Flathub non si aggiorna da solo. Chi lo usa passi all'AppImage, al
-  `.deb` o al pacchetto dell'AUR (prima `flatpak uninstall
+  `.deb`, all'`.rpm` o al pacchetto dell'AUR (prima `flatpak uninstall
   io.github.gradia64.plico`). L'ultimo bundle resta allegato alla 0.2.3.
 
 ## [0.2.3] — 2026-12-01

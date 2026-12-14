@@ -117,3 +117,71 @@ def test_the_window_protects_the_file_and_keeps_it_protected(
     assert window._save_to(path)
     with pymupdf.open(path) as doc:
         assert doc.needs_pass
+
+
+def test_no_password_lasts_past_the_next_save(window, qapp, tmp_path, monkeypatch) -> None:
+    # The re-opening after "Nessuna password" remembered the old password,
+    # and the next Ctrl+S encrypted the file with it again (reported by a
+    # review).
+    path = str(tmp_path / "documento.pdf")
+    _plain(path)
+    assert window.open_path(path)
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **k: (path, ""))
+
+    def protect(dialog):
+        dialog._password.setText("segreta")
+        dialog._repeat.setText("segreta")
+        return QDialog.DialogCode.Accepted
+
+    def remove(dialog):
+        dialog._none.setChecked(True)
+        return QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(ProtectDialog, "exec", protect)
+    window._protect_file()
+    monkeypatch.setattr(ProtectDialog, "exec", remove)
+    window._protect_file()
+    with pymupdf.open(path) as doc:
+        assert not doc.needs_pass
+    assert path not in window._doc_model.passwords
+    assert window._save_to(path)
+    with pymupdf.open(path) as doc:
+        assert not doc.needs_pass and SECRET in doc[0].get_text()
+
+
+def test_the_owner_password_chosen_survives_the_next_save(qapp, tmp_path) -> None:
+    # The automatic protection made the user password the owner password
+    # too: whoever could open the file could lift its restrictions, and the
+    # owner password chosen stopped working (reported by a review).
+    path = str(tmp_path / "protetto.pdf")
+    _plain(path)
+    model = DocumentModel()
+    model.open(path)
+    save_as(model, path, Protection.chosen("utente", "titolare", allow_print=False))
+    model.open(path, "utente")
+    save_as(model, path)
+    with pikepdf.open(path, password="titolare") as pdf:
+        assert pdf.owner_password_matched
+    with pikepdf.open(path, password="utente") as pdf:
+        assert not pdf.owner_password_matched and not pdf.allow.print_lowres
+
+
+def test_an_unknown_owner_password_does_not_become_the_user_s(qapp, tmp_path) -> None:
+    from plico.model.save import unknown_owner_sources
+
+    path = str(tmp_path / "protetto.pdf")
+    _plain(path)
+    model = DocumentModel()
+    model.open(path)
+    save_as(model, path, Protection.chosen("utente", "titolare", allow_print=False))
+    fresh = DocumentModel()  # another session: the owner password is not known
+    fresh.open(path, "utente")
+    assert unknown_owner_sources(fresh, path) == [path]
+    save_as(fresh, path)
+    with pikepdf.open(path, password="utente") as pdf:
+        assert not pdf.owner_password_matched and not pdf.allow.print_lowres
+    # A file that restricts nothing needs no owner password of its own.
+    save_as(model, path, Protection.chosen("utente"))
+    fresh = DocumentModel()
+    fresh.open(path, "utente")
+    assert unknown_owner_sources(fresh, path) == []

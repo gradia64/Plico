@@ -61,6 +61,11 @@ MAX_NOTE_TEXT = 10_000
 # shown as it is, its annotations not editable -- the file is untrusted, and
 # every one of them is a box to test under each click.
 MAX_FILE_ANNOTATIONS = 1000
+# Numbers in the coordinate arrays of one annotation of the file, at most: a
+# 4.8 MB file with one highlight of 200 000 quads held the opening for 8 s
+# (reported by a review). Past this the annotation is shown, not editable.
+# Plico's own strokes stay well below (MAX_INK_POINTS pairs).
+MAX_FILE_ANNOTATION_NUMBERS = 20_000
 # Not annotations to the reader: a link is the text it sits on, a widget a
 # form field (the form panel's), a popup the window of a note, which goes
 # when its note goes.
@@ -107,6 +112,11 @@ class Annotation:
 
         The bounds have the pen's margin around the points: the points go
         into *box* less that margin, which the new bounds add back.
+
+        A straight horizontal or vertical stroke has nothing to stretch the
+        other way: it stays where it is on that axis. It used to jump to the
+        edge of *box*, with bounds that were not the box dragged (reported
+        by a review).
         """
         pad = INK_WIDTH * 2
         xs = [x for x, _ in self.points]
@@ -114,12 +124,14 @@ class Annotation:
         x0, y0 = min(xs), min(ys)
         old_w, old_h = max(xs) - x0, max(ys) - y0
         new_w, new_h = max(0.0, box.width - 2 * pad), max(0.0, box.height - 2 * pad)
-        sx = new_w / old_w if old_w else 1.0
-        sy = new_h / old_h if old_h else 1.0
+
+        def place(value: float, start: float, old: float, new: float, edge: float) -> float:
+            return round(edge + pad + (value - start) * new / old, 2) if old else value
+
         return replace(
             self,
             points=tuple(
-                (round(box.x0 + pad + (x - x0) * sx, 2), round(box.y0 + pad + (y - y0) * sy, 2))
+                (place(x, x0, old_w, new_w, box.x0), place(y, y0, old_h, new_h, box.y0))
                 for x, y in self.points
             ),
         )
@@ -348,11 +360,27 @@ def read_file_annotations(page: pymupdf.Page) -> list[FileAnnotation]:
 
 def _describe_safely(index: int, annot: pymupdf.Annot) -> FileAnnotation | None:
     """Like :func:`_describe`; a malformed annotation is left alone, not a
-    reason to refuse the file."""
+    reason to refuse the file. So is one too big to go through."""
     try:
+        if _too_big(annot):
+            return None
         return _describe(index, annot)
     except Exception:  # noqa: BLE001
         return None
+
+
+def _too_big(annot: pymupdf.Annot) -> bool:
+    """Whether a coordinate array of *annot* exceeds MAX_FILE_ANNOTATION_NUMBERS.
+
+    Counted on the raw value, before PyMuPDF turns it into Python points
+    (``vertices`` alone took 3.6 s on the file of the review).
+    """
+    document = annot.parent.parent
+    for key in ("QuadPoints", "InkList", "Vertices"):
+        kind, value = document.xref_get_key(annot.xref, key)
+        if kind == "array" and value.count(" ") >= MAX_FILE_ANNOTATION_NUMBERS:
+            return True
+    return False
 
 
 def _describe(index: int, annot: pymupdf.Annot) -> FileAnnotation:

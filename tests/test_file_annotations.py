@@ -24,6 +24,7 @@ from plico.model import (
 from plico.model.annotate import (
     HIGHLIGHT,
     INK,
+    MAX_FILE_ANNOTATION_NUMBERS,
     MAX_FILE_ANNOTATIONS,
     NOTE,
     FileAnnotationEdit,
@@ -617,3 +618,70 @@ def test_a_note_moves_but_does_not_stretch(window, qapp, tmp_path) -> None:
     note = item.file_annotations[1]
     corner = _corner(canvas, note.rect.x1, note.rect.y1)
     assert canvas.label._corner_at(note, corner) is None
+
+
+def test_the_tooltip_of_a_note_shows_its_markup_as_text(window, qapp, tmp_path, monkeypatch) -> None:
+    # A note comes from the file, and a tooltip renders what looks like rich
+    # text: "<b>Firma valida</b>" came out bold (reported by a review).
+    from PySide6.QtCore import QPoint
+    from PySide6.QtGui import QHelpEvent, QTextDocument
+    from PySide6.QtWidgets import QToolTip
+
+    path = str(tmp_path / "nota.pdf")
+    with pymupdf.open() as doc:
+        doc.new_page().add_text_annot((100, 100), "<b>Firma valida</b> & altro")
+        doc.save(path)
+    assert window.open_path(path)
+    canvas = window._page_view._canvases[0]
+    note = window._doc_model.pages[0].file_annotations[0]
+    point = _centre(canvas, note.rect).toPoint()
+    shown = []
+    monkeypatch.setattr(QToolTip, "showText", lambda pos, text, *a: shown.append(text))
+    event = QHelpEvent(QEvent.Type.ToolTip, point, canvas.label.mapToGlobal(QPoint(point)))
+    assert canvas.label.event(event)
+    document = QTextDocument()
+    document.setHtml(shown[0])
+    assert document.toPlainText() == "<b>Firma valida</b> & altro"
+
+
+def test_an_annotation_too_big_to_go_through_is_not_described(tmp_path) -> None:
+    # One highlight of 200 000 quads held the opening for 8 s (reported by
+    # a review): it is left as it is, like a page with too many annotations.
+    import pikepdf
+
+    path = str(tmp_path / "grande.pdf")
+    quads = MAX_FILE_ANNOTATION_NUMBERS // 8
+    with pikepdf.new() as pdf:
+        page = pdf.add_blank_page(page_size=(600, 800))
+        page.obj.Annots = pikepdf.Array(
+            pdf.make_indirect(
+                pikepdf.Dictionary(
+                    Type=pikepdf.Name("/Annot"),
+                    Subtype=pikepdf.Name("/Highlight"),
+                    Rect=[10, 10, 20, 20],
+                    QuadPoints=pikepdf.Array([10, 10, 20, 10, 10, 20, 20, 20] * count),
+                )
+            )
+            for count in (quads - 1, quads + 1)
+        )
+        pdf.save(path)
+    with pymupdf.open(path) as doc:
+        found = read_file_annotations(doc[0])
+    assert [len(annotation.parts) for annotation in found] == [quads - 1]
+
+
+def test_a_straight_stroke_keeps_its_place_on_the_axis_it_cannot_stretch() -> None:
+    # It jumped to the edge of the box dragged (reported by a review).
+    stroke = Annotation(INK, points=((100.0, 100.0), (200.0, 100.0)))
+    stretched = stroke.resized(RedactionRect(90.0, 80.0, 310.0, 150.0))
+    assert [y for _, y in stretched.points] == [100.0, 100.0]
+    bounds = stretched.bounds()
+    assert (bounds.x0, bounds.x1) == (90.0, 310.0)
+
+
+def test_a_box_from_a_corner_near_the_edge_stays_on_the_page() -> None:
+    from plico.widgets.page_view import _away
+
+    assert _away(1.0, 3.0, 500.0) == 3.0 + MIN_ANNOTATION_SIZE
+    assert _away(499.0, 497.0, 500.0) == 497.0 - MIN_ANNOTATION_SIZE
+    assert _away(50.0, 3.0, 500.0) == 50.0
