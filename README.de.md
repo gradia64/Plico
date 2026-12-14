@@ -14,14 +14,14 @@ Komprimieren nutzt.
 > Die PDF-Datei wird erst beim Speichern angefasst.
 
 <p align="center">
-  <img src="flatpak/screenshots/main.png" alt="Plico: Hauptfenster" width="32%" />
-  <img src="flatpak/screenshots/edit.png" alt="Textbearbeitung" width="32%" />
-  <img src="flatpak/screenshots/redact.png" alt="Schwärzen" width="32%" />
+  <img src="data/screenshots/main.png" alt="Plico: Hauptfenster" width="32%" />
+  <img src="data/screenshots/edit.png" alt="Textbearbeitung" width="32%" />
+  <img src="data/screenshots/redact.png" alt="Schwärzen" width="32%" />
 </p>
 <p align="center">
-  <img src="flatpak/screenshots/form.png" alt="Formular ausfüllen" width="32%" />
-  <img src="flatpak/screenshots/search.png" alt="Suche im Dokument" width="32%" />
-  <img src="flatpak/screenshots/annotate.png" alt="Anmerkungen" width="32%" />
+  <img src="data/screenshots/form.png" alt="Formular ausfüllen" width="32%" />
+  <img src="data/screenshots/search.png" alt="Suche im Dokument" width="32%" />
+  <img src="data/screenshots/annotate.png" alt="Anmerkungen" width="32%" />
 </p>
 
 ## Funktionen
@@ -80,8 +80,7 @@ Komprimieren nutzt.
   dem Eintrag *Hilfe → Plico herunterladen…* meldet. Sie ist **aus**, bis man
   sie einschaltet: ohne sie verbindet sich Plico mit nichts. Sie ist für die
   Fälle gedacht, in denen nichts Plico aktualisiert (AppImage, `.deb`, pip);
-  beim AUR-Paket übernimmt das die Paketverwaltung, und das Flatpak, das keinen
-  Netzzugang hat, öffnet die Seite mit den Versionen
+  beim AUR-Paket übernimmt das die Paketverwaltung
 - **Rückgängig/Wiederholen** komplett, gestützt auf `QUndoStack`
 - **Asynchrones Rendering** in einem separaten Thread, sodass die Oberfläche
   nie blockiert
@@ -407,11 +406,11 @@ bereits enthielt, werden nicht neu geschrieben: eine Seite, halb Text und
 halb Scan, endet nicht mit doppeltem Text.
 
 Sprachdaten (`*.traineddata`) kommen in
-`~/.local/share/plico/tessdata/`, ohne root; das Flatpak bringt bereits
-Italienisch, Englisch, Spanisch, Französisch und Deutsch mit und schlägt die
-Oberflächensprache zusammen mit Englisch vor. Die Tesseract-Bibliothek muss
-vorhanden sein: im Flatpak ist sie eingebaut (siehe Flatpak), auf einer
-Distribution ist es das Paket `tesseract` / `libtesseract`.
+`~/.local/share/plico/tessdata/`, ohne root; AppImage und `.deb` bringen
+bereits Italienisch, Englisch, Spanisch, Französisch und Deutsch mit und
+schlagen die Oberflächensprache zusammen mit Englisch vor. Die
+Tesseract-Bibliothek muss vorhanden sein: auf einer Distribution ist es das
+Paket `tesseract` / `libtesseract`.
 
 ### Signieren: PAdES-Signaturen
 
@@ -480,7 +479,7 @@ wurde, wird nicht mit einem signierten Dokument verwechselt.
 - pikepdf ≥ 9 (gezielte Kompression)
 - pyHanko ≥ 0.37 (PAdES-Signatur; bringt Kryptographie und Validierung mit)
 - Tesseract (Bibliothek, 4 oder 5) und mindestens eine Sprachdatei für OCR
-  (das Flatpak bringt beides mit)
+  (AppImage und `.deb` bringen die Sprachdaten mit)
 
 ## Installation
 
@@ -502,10 +501,6 @@ Pakete für Linux x86_64, gebaut vom signierten Tag:
   AppImage, installiert in `/opt/plico` mit Menüeintrag und Icon;
   `sudo apt install ./plico_X.Y.Z_amd64.deb`. Dieselben Voraussetzungen wie
   das AppImage; aktualisiert sich nicht selbst.
-- **Flatpak** (`Plico-X.Y.Z-x86_64.flatpak`): `flatpak install --user
-  Plico-X.Y.Z-x86_64.flatpak` lädt die KDE-Runtime von Flathub, die es
-  braucht. Aktualisiert sich nicht selbst: die neue Version wird genauso
-  installiert.
 - **Arch Linux**: das Paket `plico` aus dem AUR (`paru -S plico` oder ein
   anderer Helper) wird vom signierten Tag gebaut, den `makepkg` mit dem
   Release-Schlüssel prüft; das bereits gebaute Paket ist auch bei den
@@ -534,105 +529,18 @@ plico ricevuta.jpg a.pdf         # erstellt ein Dokument aus dem Foto und führt
 Er akzeptiert auch `file:///…`-URLs, die manche Launcher übergeben. Die
 `.desktop`-Datei erwartet trotzdem Pfade (`Exec=plico %F`).
 
-## Flatpak
-
-Das Packaging liegt in `flatpak/` und ist dafür gedacht, auf Flathub
-veröffentlicht zu werden.
-
-| Datei | Rolle |
-| --- | --- |
-| `io.github.gradia64.plico.json` | Anwendungsmanifest |
-| `python3-pymupdf.json` | Modul für PyMuPDF, mit Wheel und fixiertem `sha256` |
-| `python3-pikepdf.json` | Modul für pikepdf, mit Wheel und fixiertem `sha256` |
-| `python3-pyhanko.json` | Modul für pyHanko und seine Abhängigkeiten, immer aus Wheels |
-| `io.github.gradia64.plico.desktop` | Launcher (registriert `application/pdf`, empfängt Pfade mit `%F`) |
-| `io.github.gradia64.plico.metainfo.xml` | AppStream-Metadaten |
-| `io.github.gradia64.plico.svg` | Icon |
-
-Acht nicht offensichtliche Entscheidungen:
-
-- **`base: io.qt.PySide.BaseApp`** statt PySide6 mit pip zu installieren. Die
-  BaseApp von Flathub enthält PySide6 bereits kompiliert und auf das Qt von
-  `org.kde.Platform` abgestimmt, so dass das Bundle Qt nicht dupliziert und
-  nicht die Version des Runtimes überschreibt riskiert. Deshalb verwendet die
-  Installation der Anwendung `--no-deps`: PySide6 kommt aus dem Runtime,
-  PyMuPDF aus seinem Modul, und pip soll nicht einmal versuchen, PySide6
-  von PyPI herunterzuladen.
-- **PyMuPDF aus einem `manylinux`-Wheel** (`cp310-abi3`, gültig für jedes
-  Python ≥ 3.10, also auch für das 3.13 des Runtimes) und nicht aus den
-  Quellen: MuPDF im Manifest zu kompilieren würde `swig` und mehrere Minuten
-  Build erfordern.
-- **pikepdf aus einem `cp313`-Wheel** (dem Interpreter der BaseApp, der nicht
-  der des Venvs ist) **mit `--no-deps` installiert**: pikepdf deklariert
-  `Pillow`, `lxml` und `packaging`, aber `open()` und `save()` importieren
-  sie nicht, und `packaging` ist schon in der BaseApp. Wenn die Bild-APIs
-  oder PDF/A-Unterstützung gebraucht würden, müssten auch deren Wheels
-  hinzugefügt werden.
-- **pyHanko aus Wheels, in einem einzigen Modul**
-  (`python3-pyhanko.json`): pyHanko zieht `cryptography`, `asn1crypto`,
-  `aiohttp`, `lxml` und ein Dutzend weitere Abhängigkeiten nach sich, alle
-  reines Python oder mit `manylinux`-Wheel für das 3.13 der BaseApp, so dass
-  sie mit `--no-index --no-deps` in einem Rutsch installiert werden. Es sind
-  die zwanzig im Modul aufgelisteten Dateien, jede mit ihrem `sha256`: die
-  digitale Signatur ist der Teil des Programms, in dem «ungefähr diese
-  Version» keine akzeptable Antwort ist.
-- **Die Übersetzungen werden während des Builds kompiliert**: `lrelease`
-  existiert nur im SDK von Qt, nicht im Runtime, und die `.qm`-Dateien sind
-  die einzigen, die zur Laufzeit nötig sind. Das Modul `plico` installiert
-  die `.ts` mit dem Paket und kompiliert sie dann nach
-  `/app/share/plico/translations`, so dass der Compiler nicht im Bundle landet.
-- **`cleanup-commands: /app/cleanup-BaseApp.sh`**, von der BaseApp
-  verlangt.
-- **Kein Zugriff auf die Home** (kein `--filesystem`): jede Datei läuft über
-  den Dateiauswahldialog des Portals (`org.freedesktop.portal.FileChooser`),
-  den Qt innerhalb von Flatpak selbst nutzt. Plico sieht das Dokument als
-  `/run/user/<uid>/doc/<id>/name.pdf` und liest und schreibt dort, inklusive
-  atomarem Speichern (das Temporäre im selben Ordner und `os.replace`
-  funktionieren auch im Document-Portal); um in den Dialogen einen Pfad
-  vorzuschlagen, nutzt es stattdessen den echten, den das Portal im
-  erweiterten Attribut `user.document-portal.host-path` bereitstellt. Der
-  Launcher nutzt `%F`, so dass ein Doppelklick bereits als im Portal
-  exportierter Pfad ankommt.
-- **`--talk-name=org.kde.StatusNotifierWatcher`**, die einzige D-Bus-Berechtigung:
-  ohne sie existiert der Benachrichtigungsbereich in der Sandbox nicht und das
-  Icon der Einstellungen erscheint nie (getestet unter Plasma). Qt registriert
-  das Icon unter seinem eindeutigen Bus-Namen, daher müssen keine weiteren
-  Namen besessen werden. Das Icon ist optional und standardmäßig aus.
-
-Bauen und für den eigenen Benutzer installieren:
-
-```bash
-# einmal: Builder, SDK und BaseApp
-flatpak remote-add --user --if-not-exists flathub \
-    https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user -y flathub org.flatpak.Builder//stable \
-    org.kde.Sdk//6.11 io.qt.PySide.BaseApp//6.11
-
-# build + install. Der Cache liegt AUSSERHALB des Projekts: build-dir/ und
-# .flatpak-builder/ im Baum werden von globalen Suchen gefunden und enthalten
-# Kopien der Quellen.
-flatpak run org.flatpak.Builder --force-clean --user --install \
-    --install-deps-from=flathub \
-    --state-dir="$HOME/.cache/plico-flatpak/state" \
-    "$HOME/.cache/plico-flatpak/build" \
-    flatpak/io.github.gradia64.plico.json
-
-flatpak run io.github.gradia64.plico
-```
-
-Die **Screenshots** des Stores liegen in `flatpak/screenshots/` und werden von
-`tools/screenshots.py` aus der echten App erzeugt; im Metainfo zeigen sie auf
-das Tag des letzten Releases, und jedes Release setzt sie auf sein neues Tag.
-
-### Veröffentlichen
+## Veröffentlichen
 
 Ein Release ist ein signiertes Tag `vX.Y.Z`: von dort prüft
 `.github/workflows/release.yml` Signatur und Version, baut und testet AppImage,
-`.deb`, Flatpak-Bundle und Arch-Paket und hängt sie mit `SHA256SUMS` und einem
+`.deb` und Arch-Paket und hängt sie mit `SHA256SUMS` und einem
 Herkunftsnachweis an das Release auf GitHub. Vor dem Tag prüft es, dass:
 
 - die Version in `pyproject.toml`, in `src/plico/__init__.py` und im letzten
-  `<release>` der Metainfo dieselbe ist, mit den Screenshots am Tag fixiert;
+  `<release>` der Metainfo dieselbe ist, mit den Screenshots am Tag fixiert
+  (`tools/release_check.py` lehnt ein Tag ab, das sie vergisst). Die
+  Screenshots liegen in `data/screenshots/` und werden von
+  `tools/screenshots.py` aus der echten App erzeugt;
 - die Notizen in `packaging/release-notes/X.Y.Z.md` liegen (Abschnitte `## …`
   und der Link «Full Changelog»): sie sind die Beschreibung des Releases;
 - in `CHANGELOG.md` die Einträge unter «Non rilasciato» unter die neue Version
@@ -674,8 +582,9 @@ gh workflow run release.yml --ref main
 scripts/aur-release.sh v0.1.6
 ```
 
-Plico ist nicht auf Flathub: seine Richtlinie zu generativer KI schließt
-Manifeste aus, die mit KI-Unterstützung geschrieben wurden.
+Plico ist nicht auf Flathub und hat nach 0.2.3 kein Flatpak mehr: die
+Richtlinie von Flathub zu generativer KI schließt Manifeste aus, die mit
+KI-Unterstützung geschrieben wurden.
 ## Entwicklung
 
 ```bash
@@ -690,17 +599,13 @@ mypy src/plico
 # Start
 plico            # oder: python -m plico.app
 
-# Screenshots für den Store (flatpak/screenshots), auf Englisch oder in einer anderen Sprache
+# Screenshots für den Store (data/screenshots), auf Englisch oder in einer anderen Sprache
 QT_QPA_PLATFORM=offscreen python tools/screenshots.py [it|es|fr|de]
 ```
 
 Die **CI** (GitHub Actions, `.github/workflows/`) macht dasselbe bei jedem
 Push und Pull Request: `ci.yml` führt Tests, `ruff` und `mypy` auf Python
-3.11 bis 3.14 aus und validiert Metainfo, `.desktop` und Manifest;
-`flatpak.yml`, auf `main` und auf Anforderung vom Actions-Tab, baut das echte
-Flatpak, übergibt es dem Linter von Flathub (`flatpak-builder-lint`) und
-lässt das Paket `plico.flatpak` unter den Artefakten der Run, installierbar
-mit `flatpak install --user plico.flatpak`.
+3.11 bis 3.14 aus und validiert Metainfo und `.desktop`.
 
 ### Plico übersetzen
 

@@ -14,12 +14,7 @@ Only some packages need it. Where Plico came from decides (:func:`channel`):
 - **pip** and a **checkout** are updated by whoever installed them, and are
   told nothing either;
 - the **AUR** package (``/usr/share/plico``) is updated by pacman and the AUR
-  helper, so a daily check would only repeat what they already say;
-- the **Flatpak bundle** has no ``--repo-url``, so ``flatpak update`` never
-  updates it -- but its sandbox has no network, on purpose (a PDF editor that
-  can reach the network can leak what a malicious file reads), and a check is
-  not worth widening it. There the command opens the releases page, through
-  the portal, and the version is compared by eye.
+  helper, so a daily check would only repeat what they already say.
 """
 
 from __future__ import annotations
@@ -64,7 +59,6 @@ class Channel(Enum):
 
     APPIMAGE = "appimage"
     DEB = "deb"
-    FLATPAK = "flatpak"
     SYSTEM = "system"
     PYTHON = "python"
 
@@ -72,7 +66,6 @@ class Channel(Enum):
 def channel(
     environ: Mapping[str, str] | None = None,
     package: Path | None = None,
-    flatpak_info: Path = Path("/.flatpak-info"),
 ) -> Channel:
     """Where this Plico came from: the environment first, then where it lives.
 
@@ -84,8 +77,6 @@ def channel(
         package = Path(__file__).resolve().parent
     if env.get("APPIMAGE"):
         return Channel.APPIMAGE
-    if flatpak_info.exists():
-        return Channel.FLATPAK
     if package.is_relative_to("/opt/plico"):
         return Channel.DEB
     if package.is_relative_to("/usr/share/plico"):
@@ -96,11 +87,6 @@ def channel(
 def automatic_allowed(source: Channel) -> bool:
     """Whether the daily check makes sense here: nothing else updates Plico."""
     return source in (Channel.APPIMAGE, Channel.DEB, Channel.PYTHON)
-
-
-def can_fetch(source: Channel) -> bool:
-    """Whether Plico can ask GitHub at all: the Flatpak sandbox has no network."""
-    return source is not Channel.FLATPAK
 
 
 def parse_version(text: str) -> tuple[int, ...] | None:

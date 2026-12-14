@@ -13,7 +13,7 @@ from .i18n import LANGUAGES, chosen_locale, install_qt_translator, install_trans
 from .main_window import MainWindow, application_icon
 from .model import is_image
 
-#: The application id: the name of the .desktop file, of the Flatpak and of the
+#: The application id: the name of the .desktop file, of the icon and of the
 #: AppStream component. Told to Qt so that Wayland matches the window to its
 #: launcher -- without it the compositor sees «plico», finds no plico.desktop,
 #: and the dock shows a generic icon for the running window.
@@ -59,7 +59,7 @@ def language_environment(language: str, environment: MutableMapping[str, str]) -
     On Plasma the standard buttons -- «Chiudi», «Annulla», «Salva» -- are drawn
     by the KDE platform theme with KDE's catalogs, and those follow LANGUAGE,
     not Qt's translators: a German Plico on an Italian system had German
-    menus and Italian buttons (measured in the Flatpak). The variable must be
+    menus and Italian buttons (measured on Plasma 6). The variable must be
     set before the QApplication exists, because the theme is loaded with it.
     "Automatic" leaves the environment alone.
     """

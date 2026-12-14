@@ -2,7 +2,7 @@
 
     QT_QPA_PLATFORM=offscreen python tools/screenshots.py [lang]
 
-Writes ``flatpak/screenshots/*.png``. The documents are built here, so the
+Writes ``data/screenshots/*.png``. The documents are built here, so the
 pictures can be made again for every release and in any language Plico speaks
 (English by default, the store's language). The window is the real MainWindow
 driven through the same commands the user's clicks push; only the window
@@ -26,7 +26,7 @@ from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import QApplication
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "flatpak" / "screenshots"
+OUT = ROOT / "data" / "screenshots"
 SIZE = (1280, 800)
 
 REPORT = """

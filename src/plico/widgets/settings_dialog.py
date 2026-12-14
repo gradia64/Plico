@@ -132,16 +132,10 @@ class SettingsDialog(QDialog):
         else:
             self._check_updates.setChecked(False)
             self._check_updates.setEnabled(False)
-            if source is updates.Channel.FLATPAK:
-                note = self.tr(
-                    "Questo pacchetto Flatpak non ha accesso alla rete: «Aiuto → "
-                    "Cerca aggiornamenti…» apre la pagina delle versioni."
-                )
-            else:
-                note = self.tr(
-                    "Plico è installato dal gestore dei pacchetti del sistema, che lo "
-                    "tiene aggiornato."
-                )
+            note = self.tr(
+                "Plico è installato dal gestore dei pacchetti del sistema, che lo "
+                "tiene aggiornato."
+            )
         updates_note = QLabel(note)
         updates_note.setWordWrap(True)
         updates_layout.addWidget(updates_note)

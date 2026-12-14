@@ -1,9 +1,8 @@
 """The handbook: one HTML page per language, read in a window of Plico.
 
 The pages live inside the package (``plico/help/<code>/index.html``) and are
-shown by a QTextBrowser, not by the system's browser: inside the Flatpak a
-file under /app is not visible to the host, and the handbook must work
-offline anyway. One page per language, with the same section ids in all of
+shown by a QTextBrowser, not by the system's browser, so the handbook works
+offline and looks the same in every package. One page per language, with the same section ids in all of
 them, so that a link or a test can point at «redact» in any language.
 
 The language is the interface's -- the one chosen in «Impostazioni», or the

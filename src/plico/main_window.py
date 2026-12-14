@@ -147,33 +147,16 @@ def application_icon(package: Path | None = None) -> QIcon:
     # Qt looks for theme icons only under $XDG_DATA_DIRS. The AppImage carries
     # its icon in <mount>/usr/share/icons, next to <mount>/usr/share/plico/plico,
     # and the runtime does not add that to the variable; a checkout run with
-    # ``python -m plico.app`` has the SVG in flatpak/.
+    # ``python -m plico.app`` has the SVG in data/.
     for source in (
         package.parents[1] / "icons" / "hicolor" / "scalable" / "apps" / f"{name}.svg",
-        package.parents[1] / "flatpak" / f"{name}.svg",
+        package.parents[1] / "data" / f"{name}.svg",
     ):
         if icon.isNull() and source.is_file():
             icon = QIcon(str(source))
     if icon.isNull():
         icon = QIcon.fromTheme("application-pdf")
     return icon
-
-
-def _host_path(path: str) -> str:
-    """The path *path* has outside the Flatpak sandbox, when it has another.
-
-    Without ``--filesystem=home`` every file comes in through the document
-    portal and is seen as ``/run/user/<uid>/doc/<id>/name``: fine to read and
-    to write, useless as a place to propose in a file dialog, which runs
-    outside the sandbox and would open on a directory holding one file. The
-    portal records the real path in an extended attribute; anywhere else
-    (no portal, an old portal, a plain filesystem) the path is already the
-    real one.
-    """
-    try:
-        return os.fsdecode(os.getxattr(path, "user.document-portal.host-path"))
-    except (OSError, AttributeError):
-        return path
 
 
 class MainWindow(QMainWindow):
@@ -1210,7 +1193,7 @@ class MainWindow(QMainWindow):
         self._save_target = None
         first = paths[0]
         self._save_suggestion = os.path.join(
-            os.path.dirname(_host_path(first)), os.path.splitext(os.path.basename(first))[0] + ".pdf"
+            os.path.dirname(first), os.path.splitext(os.path.basename(first))[0] + ".pdf"
         )
         # Nothing of this exists on disk except a temporary: closing now
         # would lose it, so the document starts out as unsaved.
@@ -1872,7 +1855,7 @@ class MainWindow(QMainWindow):
     def _proposal_origin(self) -> str:
         """The path the save dialogs start from, as the user knows it."""
         if self._save_target:
-            return _host_path(self._save_target)
+            return self._save_target
         return self._save_suggestion or ""
 
     def _proposed_signed_path(self) -> str:
@@ -2981,31 +2964,10 @@ class MainWindow(QMainWindow):
 
     def _check_updates(self) -> None:
         """Aiuto → Cerca aggiornamenti…: one request, because the user asked."""
-        if not updates.can_fetch(self._update_source):
-            self._offer_releases_page()
-            return
         if self._update_checker.is_running():
             return
         self._status.setText(self.tr("Ricerca di una nuova versione…"))
         self._start_update_check(manual=True)
-
-    def _offer_releases_page(self) -> None:
-        """The Flatpak has no network: the page, and the version to compare with."""
-        box = QMessageBox(self)
-        box.setIcon(QMessageBox.Icon.Information)
-        box.setWindowTitle(self.tr("Cerca aggiornamenti"))
-        box.setText(
-            self.tr(
-                "Questo è Plico {0}. Il pacchetto Flatpak non ha accesso alla rete, "
-                "quindi Plico non può chiedere da sé se c'è una versione più recente: "
-                "la pagina delle versioni lo dice."
-            ).format(__version__)
-        )
-        page = box.addButton(self.tr("Apri la pagina"), QMessageBox.ButtonRole.AcceptRole)
-        box.addButton(QMessageBox.StandardButton.Close)
-        box.exec()
-        if box.clickedButton() is page:
-            QDesktopServices.openUrl(QUrl(updates.RELEASES_PAGE))
 
     def _on_update_answer(self, release: updates.Release, manual: bool) -> None:
         s = self._settings()

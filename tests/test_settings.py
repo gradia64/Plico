@@ -167,7 +167,7 @@ def test_the_appimage_finds_its_own_icon(qapp, tmp_path, monkeypatch):
 
     apps = share / "icons" / "hicolor" / "scalable" / "apps"
     apps.mkdir(parents=True)
-    svg = Path(__file__).resolve().parents[1] / "flatpak" / "io.github.gradia64.plico.svg"
+    svg = Path(__file__).resolve().parents[1] / "data" / "io.github.gradia64.plico.svg"
     shutil.copy(svg, apps)
     assert not application_icon(package).pixmap(64, 64).isNull()
 

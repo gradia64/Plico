@@ -44,9 +44,8 @@ DEFAULT_DPI = 300
 INVISIBLE = 3
 
 # Where a distribution puts the language data of Tesseract. Plico's own copy
-# (and the Flatpak build's) is added in front of these, see tessdata_dir().
+# is added in front of these, see tessdata_dir().
 _TESSDATA_DIRS = (
-    "/app/share/tessdata",
     "/usr/share/tesseract-ocr/5/tessdata",
     "/usr/share/tesseract-ocr/4.00/tessdata",
     "/usr/local/share/tessdata",
@@ -69,8 +68,7 @@ _TESSERACT = {
 def user_tessdata_dir() -> str:
     """Where Plico's own language data belongs, honouring ``$XDG_DATA_HOME``.
 
-    The place to point a user at: it needs no root, and the Flatpak build has
-    no way to write anywhere else either.
+    The place to point a user at: it needs no root.
     """
     base = os.environ.get("XDG_DATA_HOME") or "~/.local/share"
     return os.path.expanduser(os.path.join(base, "plico", "tessdata"))

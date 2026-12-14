@@ -6,6 +6,15 @@ versioni il [Semantic Versioning](https://semver.org/lang/it/).
 
 ## [Non rilasciato]
 
+### Rimosso
+
+- **Il pacchetto Flatpak.** Le release non allegano più il bundle
+  `Plico-X.Y.Z-x86_64.flatpak`: Plico non può andare su Flathub, la cui
+  politica sull'IA generativa esclude manifest scritti con l'IA, e un bundle
+  fuori da Flathub non si aggiorna da solo. Chi lo usa passi all'AppImage, al
+  `.deb` o al pacchetto dell'AUR (prima `flatpak uninstall
+  io.github.gradia64.plico`). L'ultimo bundle resta allegato alla 0.2.3.
+
 ## [0.2.3] — 2026-12-01
 
 ### Aggiunto
