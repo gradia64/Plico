@@ -4,9 +4,9 @@ The strings the user reads are Italian in the source, so Plico runs in Italian
 even with nothing loaded: a catalog is what turns it into another language, and
 an empty catalog changes nothing. The `.ts` files a translator edits live in
 ``translations/`` next to this package; ``lrelease`` turns them into the `.qm`
-files loaded here. That tool lives only in the Qt *build* environment, so the
-Flatpak manifest compiles the catalogs while it builds (§11) and a plain
-``pip install`` ships the sources, for whoever wants to compile one.
+files loaded here. That tool lives only in the Qt *build* environment, so each
+package build compiles the catalogs and a plain ``pip install`` ships the
+sources, for whoever wants to compile one.
 """
 
 import os
@@ -17,8 +17,6 @@ from PySide6.QtCore import QCoreApplication, QLibraryInfo, QLocale, QTranslator
 #: Where to look before the usual places: a translator points it at a
 #: directory to try a catalog without installing anything.
 ENV_DIR = "PLICO_TRANSLATIONS"
-
-FLATPAK_DIR = Path("/app/share/plico/translations")
 
 #: Next to this file, which is where a checkout keeps them and where a
 #: translator working on the sources compiles them.
@@ -55,7 +53,7 @@ def chosen_locale(language: str | None) -> QLocale | None:
 
 def catalog_dirs() -> list[Path]:
     """Every place a compiled catalog may be, most specific first."""
-    directories = [PACKAGE_DIR, FLATPAK_DIR]
+    directories = [PACKAGE_DIR]
     override = os.environ.get(ENV_DIR)
     if override:
         directories.insert(0, Path(override))
@@ -129,7 +127,7 @@ def install_qt_translator(
     «Save», «Cancel», the file dialog: their text comes from Qt, in English,
     and without its catalog an Italian user read «Discard» under an Italian
     question. Qt ships the catalogs (``qtbase_it.qm`` …) where QLibraryInfo
-    says; in the Flatpak that is the runtime's copy.
+    says.
     """
     locale = QLocale.system() if locale is None else locale
     if locale.language() == QLocale.Language.C:

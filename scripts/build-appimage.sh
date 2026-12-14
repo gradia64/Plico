@@ -246,7 +246,7 @@ done
 install -m 644 packaging/common/launcher.py "$SHARE/launcher.py"
 install -m 755 packaging/appimage/AppRun "$APPDIR/AppRun"
 
-# --- dati di lingua dell'OCR (tessdata_fast, gli stessi del Flatpak) -----------
+# --- dati di lingua dell'OCR (tessdata_fast) ----------------------------------
 # Tesseract è dentro MuPDF (libmupdf della wheel): non serve libtesseract,
 # servono i dati, che l'AppRun indica con PLICO_TESSDATA
 TESSDATA_COMMIT="87416418657359cb625c412a48b6e1d6d41c29bd"
@@ -331,10 +331,10 @@ done
 rm -rf "$XCB_TMP"
 
 # --- integrazione desktop -----------------------------------------------------
-install -D -m 644 "flatpak/$APP_ID.desktop" "$APPDIR/usr/share/applications/$APP_ID.desktop"
-install -D -m 644 "flatpak/$APP_ID.svg" \
+install -D -m 644 "data/$APP_ID.desktop" "$APPDIR/usr/share/applications/$APP_ID.desktop"
+install -D -m 644 "data/$APP_ID.svg" \
     "$APPDIR/usr/share/icons/hicolor/scalable/apps/$APP_ID.svg"
-install -D -m 644 "flatpak/$APP_ID.metainfo.xml" "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml"
+install -D -m 644 "data/$APP_ID.metainfo.xml" "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml"
 # appimagetool (e AppImageHub) cercano ancora il vecchio nome .appdata.xml
 ln -s "$APP_ID.metainfo.xml" "$APPDIR/usr/share/metainfo/$APP_ID.appdata.xml"
 ln -s "usr/share/applications/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"

@@ -412,156 +412,156 @@ El archivo no se recompacta: solo cambian las imágenes.</translation>
 </context><context>
     <name>MainWindow</name>
     <message>
-        <location filename="../main_window.py" line="3034" />
-        <location filename="../main_window.py" line="3019" />
-        <location filename="../main_window.py" line="2536" />
-        <location filename="../main_window.py" line="2434" />
-        <location filename="../main_window.py" line="2396" />
-        <location filename="../main_window.py" line="2392" />
-        <location filename="../main_window.py" line="708" />
-        <location filename="../main_window.py" line="262" />
+        <location filename="../main_window.py" line="2996" />
+        <location filename="../main_window.py" line="2981" />
+        <location filename="../main_window.py" line="2519" />
+        <location filename="../main_window.py" line="2417" />
+        <location filename="../main_window.py" line="2379" />
+        <location filename="../main_window.py" line="2375" />
+        <location filename="../main_window.py" line="691" />
+        <location filename="../main_window.py" line="245" />
         <source>Pronto</source>
         <translation>Listo</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="314" />
+        <location filename="../main_window.py" line="297" />
         <source>Miniature</source>
         <translation>Miniaturas</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="325" />
+        <location filename="../main_window.py" line="308" />
         <source>Segnalibri</source>
         <translation>Marcadores</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="333" />
+        <location filename="../main_window.py" line="316" />
         <source>Storico azioni</source>
         <translation>Historial</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="348" />
+        <location filename="../main_window.py" line="331" />
         <source>Modulo</source>
         <translation>Formulario</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="424" />
+        <location filename="../main_window.py" line="407" />
         <source>&amp;File</source>
         <translation>&amp;Archivo</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="427" />
+        <location filename="../main_window.py" line="410" />
         <source>A&amp;pri…</source>
         <translation>&amp;Abrir…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="431" />
+        <location filename="../main_window.py" line="414" />
         <source>C&amp;rea da immagini…</source>
         <translation>C&amp;rear desde imágenes…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="438" />
+        <location filename="../main_window.py" line="421" />
         <source>&amp;Salva</source>
         <translation>&amp;Guardar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="442" />
+        <location filename="../main_window.py" line="425" />
         <source>Salva con &amp;nome…</source>
         <translation>Guardar &amp;como…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="450" />
+        <location filename="../main_window.py" line="433" />
         <source>&amp;Unisci PDF…</source>
         <translation>&amp;Unir PDF…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="458" />
+        <location filename="../main_window.py" line="441" />
         <source>Es&amp;trai pagine…</source>
         <translation>E&amp;xtraer páginas…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="466" />
+        <location filename="../main_window.py" line="449" />
         <source>Salva c&amp;ompresso…</source>
         <translation>Guardar com&amp;primido…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="474" />
+        <location filename="../main_window.py" line="457" />
         <source>Prote&amp;ggi con password…</source>
         <translation>Pro&amp;teger con contraseña…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="480" />
+        <location filename="../main_window.py" line="463" />
         <source>&amp;Firma…</source>
         <translation>&amp;Firmar…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="488" />
+        <location filename="../main_window.py" line="471" />
         <source>&amp;Verifica le firme…</source>
         <translation>&amp;Verificar firmas…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="496" />
+        <location filename="../main_window.py" line="479" />
         <source>St&amp;ampa…</source>
         <translation>&amp;Imprimir…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="502" />
+        <location filename="../main_window.py" line="485" />
         <source>&amp;Chiudi</source>
         <translation>C&amp;errar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="509" />
+        <location filename="../main_window.py" line="492" />
         <source>&amp;Esci</source>
         <translation>&amp;Salir</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="510" />
+        <location filename="../main_window.py" line="493" />
         <source>&amp;Modifica</source>
         <translation>&amp;Editar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2673" />
-        <location filename="../main_window.py" line="1727" />
-        <location filename="../main_window.py" line="512" />
+        <location filename="../main_window.py" line="2656" />
+        <location filename="../main_window.py" line="1710" />
+        <location filename="../main_window.py" line="495" />
         <source>Annulla</source>
         <translation>Deshacer</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="517" />
+        <location filename="../main_window.py" line="500" />
         <source>Ripeti</source>
         <translation>Rehacer</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="524" />
+        <location filename="../main_window.py" line="507" />
         <source>&amp;Trova…</source>
         <translation>&amp;Buscar…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="540" />
+        <location filename="../main_window.py" line="523" />
         <source>Elimina pagina</source>
         <translation>Eliminar página</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="544" />
+        <location filename="../main_window.py" line="527" />
         <source>&amp;Duplica pagina</source>
         <translation>&amp;Duplicar página</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="548" />
+        <location filename="../main_window.py" line="531" />
         <source>Inserisci pagina &amp;vuota</source>
         <translation>Insertar página en blan&amp;co</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="552" />
+        <location filename="../main_window.py" line="535" />
         <source>Ritaglia mar&amp;gini…</source>
         <translation>Recortar már&amp;genes…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="558" />
+        <location filename="../main_window.py" line="541" />
         <source>Cancella &amp;zona</source>
         <translation>Borrar &amp;zona</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="565" />
+        <location filename="../main_window.py" line="548" />
         <source>Trascina un rettangolo sul contenuto da eliminare: testo e immagini
 sotto di esso spariscono dal file, non vengono solo coperti.
 Un clic su una zona la ripristina. Diventa definitivo solo al salvataggio.</source>
@@ -570,12 +570,12 @@ que hay debajo desaparecen del archivo, no solo se tapan.
 Un clic sobre una zona la restaura. Es definitivo solo al guardar.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="574" />
+        <location filename="../main_window.py" line="557" />
         <source>Cancella &amp;selezione</source>
         <translation>Borrar &amp;selección</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="583" />
+        <location filename="../main_window.py" line="566" />
         <source>Trascina sulle parole da eliminare: la selezione si allarga ai
 confini delle parole, così nessuna resta tagliata a metà.
 Un clic su una zona la ripristina. Diventa definitivo solo al salvataggio.</source>
@@ -584,17 +584,17 @@ límites de las palabras, así ninguna queda cortada por la mitad.
 Un clic sobre una zona la restaura. Es definitivo solo al guardar.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="593" />
+        <location filename="../main_window.py" line="576" />
         <source>Cancella &amp;parola…</source>
         <translation>Borrar &amp;palabra…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="603" />
+        <location filename="../main_window.py" line="586" />
         <source>&amp;Modifica testo</source>
         <translation>&amp;Editar texto</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="609" />
+        <location filename="../main_window.py" line="592" />
         <source>Corregge il testo già presente nel PDF: clic su una riga,
 Invio conferma, Esc annulla. Il testo nuovo entra nel file
 solo al salvataggio.</source>
@@ -603,328 +603,328 @@ Intro confirma, Esc cancela. El texto nuevo entra en el archivo
 solo al guardar.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="620" />
+        <location filename="../main_window.py" line="603" />
         <source>&amp;Riconosci testo…</source>
         <translation>&amp;Reconocer texto…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="623" />
+        <location filename="../main_window.py" line="606" />
         <source>Legge il testo delle pagine scansionate e lo rende selezionabile,
 cercabile e cancellabile: resta invisibile e non si stampa.</source>
         <translation>Lee el texto de las páginas escaneadas y lo hace seleccionable,
 buscable y borrable: queda invisible y no se imprime.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="641" />
+        <location filename="../main_window.py" line="624" />
         <source>&amp;Visualizza</source>
         <translation>&amp;Ver</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="644" />
+        <location filename="../main_window.py" line="627" />
         <source>Adatta alla &amp;larghezza</source>
         <translation>Ajustar al &amp;ancho</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="652" />
+        <location filename="../main_window.py" line="635" />
         <source>Zoom a&amp;vanti</source>
         <translation>Am&amp;pliar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="657" />
+        <location filename="../main_window.py" line="640" />
         <source>Zoom &amp;indietro</source>
         <translation>&amp;Reducir</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="663" />
+        <location filename="../main_window.py" line="646" />
         <source>&amp;Segnalibri</source>
         <translation>&amp;Marcadores</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="668" />
+        <location filename="../main_window.py" line="651" />
         <source>A&amp;nnota</source>
         <translation>A&amp;notar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="670" />
+        <location filename="../main_window.py" line="653" />
         <source>Un clic su un'annotazione la toglie. Entra nel file al salvataggio.</source>
         <translation>Un clic en una anotación la quita. Entra en el archivo al guardar.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="672" />
+        <location filename="../main_window.py" line="655" />
         <source>&amp;Evidenzia</source>
         <translation>&amp;Resaltar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="673" />
+        <location filename="../main_window.py" line="656" />
         <source>Trascina sulle parole da evidenziare.</source>
         <translation>Arrastra sobre las palabras que quieres resaltar.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="674" />
+        <location filename="../main_window.py" line="657" />
         <source>&amp;Sottolinea</source>
         <translation>&amp;Subrayar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="675" />
+        <location filename="../main_window.py" line="658" />
         <source>Trascina sulle parole da sottolineare.</source>
         <translation>Arrastra sobre las palabras que quieres subrayar.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="676" />
+        <location filename="../main_window.py" line="659" />
         <source>&amp;Barra</source>
         <translation>&amp;Tachar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="677" />
+        <location filename="../main_window.py" line="660" />
         <source>Trascina sulle parole da barrare.</source>
         <translation>Arrastra sobre las palabras que quieres tachar.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="678" />
+        <location filename="../main_window.py" line="661" />
         <source>&amp;Nota</source>
         <translation>&amp;Nota</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="679" />
+        <location filename="../main_window.py" line="662" />
         <source>Clic sulla pagina per aggiungere una nota.</source>
         <translation>Haz clic en la página para añadir una nota.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="680" />
+        <location filename="../main_window.py" line="663" />
         <source>&amp;Disegno a mano libera</source>
         <translation>&amp;Dibujo a mano alzada</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="681" />
+        <location filename="../main_window.py" line="664" />
         <source>Trascina per disegnare sulla pagina.</source>
         <translation>Arrastra para dibujar en la página.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2665" />
-        <location filename="../main_window.py" line="2606" />
-        <location filename="../main_window.py" line="2517" />
-        <location filename="../main_window.py" line="2363" />
-        <location filename="../main_window.py" line="2341" />
-        <location filename="../main_window.py" line="2171" />
-        <location filename="../main_window.py" line="2156" />
-        <location filename="../main_window.py" line="1980" />
-        <location filename="../main_window.py" line="1903" />
-        <location filename="../main_window.py" line="1896" />
-        <location filename="../main_window.py" line="1778" />
-        <location filename="../main_window.py" line="1672" />
-        <location filename="../main_window.py" line="1636" />
-        <location filename="../main_window.py" line="1263" />
-        <location filename="../main_window.py" line="1254" />
-        <location filename="../main_window.py" line="1141" />
-        <location filename="../main_window.py" line="1079" />
-        <location filename="../main_window.py" line="703" />
+        <location filename="../main_window.py" line="2648" />
+        <location filename="../main_window.py" line="2589" />
+        <location filename="../main_window.py" line="2500" />
+        <location filename="../main_window.py" line="2346" />
+        <location filename="../main_window.py" line="2324" />
+        <location filename="../main_window.py" line="2154" />
+        <location filename="../main_window.py" line="2139" />
+        <location filename="../main_window.py" line="1963" />
+        <location filename="../main_window.py" line="1886" />
+        <location filename="../main_window.py" line="1879" />
+        <location filename="../main_window.py" line="1761" />
+        <location filename="../main_window.py" line="1655" />
+        <location filename="../main_window.py" line="1619" />
+        <location filename="../main_window.py" line="1246" />
+        <location filename="../main_window.py" line="1237" />
+        <location filename="../main_window.py" line="1124" />
+        <location filename="../main_window.py" line="1062" />
+        <location filename="../main_window.py" line="686" />
         <source>Attenzione</source>
         <translation>Atención</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2665" />
-        <location filename="../main_window.py" line="2606" />
-        <location filename="../main_window.py" line="2517" />
-        <location filename="../main_window.py" line="2443" />
-        <location filename="../main_window.py" line="2363" />
-        <location filename="../main_window.py" line="2341" />
-        <location filename="../main_window.py" line="2252" />
-        <location filename="../main_window.py" line="2156" />
-        <location filename="../main_window.py" line="1980" />
-        <location filename="../main_window.py" line="1896" />
-        <location filename="../main_window.py" line="1778" />
-        <location filename="../main_window.py" line="1672" />
-        <location filename="../main_window.py" line="1636" />
-        <location filename="../main_window.py" line="1263" />
-        <location filename="../main_window.py" line="1254" />
-        <location filename="../main_window.py" line="1079" />
-        <location filename="../main_window.py" line="703" />
+        <location filename="../main_window.py" line="2648" />
+        <location filename="../main_window.py" line="2589" />
+        <location filename="../main_window.py" line="2500" />
+        <location filename="../main_window.py" line="2426" />
+        <location filename="../main_window.py" line="2346" />
+        <location filename="../main_window.py" line="2324" />
+        <location filename="../main_window.py" line="2235" />
+        <location filename="../main_window.py" line="2139" />
+        <location filename="../main_window.py" line="1963" />
+        <location filename="../main_window.py" line="1879" />
+        <location filename="../main_window.py" line="1761" />
+        <location filename="../main_window.py" line="1655" />
+        <location filename="../main_window.py" line="1619" />
+        <location filename="../main_window.py" line="1246" />
+        <location filename="../main_window.py" line="1237" />
+        <location filename="../main_window.py" line="1062" />
+        <location filename="../main_window.py" line="686" />
         <source>Nessun documento aperto.</source>
         <translation>No hay ningún documento abierto.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="809" />
+        <location filename="../main_window.py" line="792" />
         <source>&amp;Impostazioni</source>
         <translation>&amp;Configuración</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="811" />
+        <location filename="../main_window.py" line="794" />
         <source>&amp;Configura Plico…</source>
         <translation>&amp;Configurar Plico…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="815" />
+        <location filename="../main_window.py" line="798" />
         <source>&amp;Aiuto</source>
         <translation>A&amp;yuda</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="816" />
+        <location filename="../main_window.py" line="799" />
         <source>&amp;Guida di Plico</source>
         <translation>&amp;Manual de Plico</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="821" />
+        <location filename="../main_window.py" line="804" />
         <source>Cerca &amp;aggiornamenti…</source>
         <translation>&amp;Buscar actualizaciones…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3083" />
-        <location filename="../main_window.py" line="826" />
+        <location filename="../main_window.py" line="3045" />
+        <location filename="../main_window.py" line="809" />
         <source>&amp;Scarica Plico {0}…</source>
         <translation>&amp;Descargar Plico {0}…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="832" />
+        <location filename="../main_window.py" line="815" />
         <source>&amp;Informazioni su Plico</source>
         <translation>A&amp;cerca de Plico</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="839" />
+        <location filename="../main_window.py" line="822" />
         <source>Strumenti</source>
         <translation>Herramientas</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="846" />
+        <location filename="../main_window.py" line="829" />
         <source>Ruota a destra</source>
         <translation>Girar a la derecha</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="851" />
+        <location filename="../main_window.py" line="834" />
         <source>Ruota a destra 90°</source>
         <translation>Girar 90° a la derecha</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="855" />
+        <location filename="../main_window.py" line="838" />
         <source>Ruota a sinistra</source>
         <translation>Girar a la izquierda</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="860" />
+        <location filename="../main_window.py" line="843" />
         <source>Ruota a sinistra 90°</source>
         <translation>Girar 90° a la izquierda</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="886" />
+        <location filename="../main_window.py" line="869" />
         <source>Apri PDF</source>
         <translation>Abrir PDF</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2178" />
-        <location filename="../main_window.py" line="1991" />
-        <location filename="../main_window.py" line="1821" />
-        <location filename="../main_window.py" line="1649" />
-        <location filename="../main_window.py" line="1269" />
-        <location filename="../main_window.py" line="888" />
+        <location filename="../main_window.py" line="2161" />
+        <location filename="../main_window.py" line="1974" />
+        <location filename="../main_window.py" line="1804" />
+        <location filename="../main_window.py" line="1632" />
+        <location filename="../main_window.py" line="1252" />
+        <location filename="../main_window.py" line="871" />
         <source>File PDF (*.pdf)</source>
         <translation>Archivos PDF (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2313" />
-        <location filename="../main_window.py" line="2193" />
-        <location filename="../main_window.py" line="2138" />
-        <location filename="../main_window.py" line="2091" />
-        <location filename="../main_window.py" line="1858" />
-        <location filename="../main_window.py" line="1749" />
-        <location filename="../main_window.py" line="1322" />
-        <location filename="../main_window.py" line="1241" />
-        <location filename="../main_window.py" line="1132" />
-        <location filename="../main_window.py" line="928" />
+        <location filename="../main_window.py" line="2296" />
+        <location filename="../main_window.py" line="2176" />
+        <location filename="../main_window.py" line="2121" />
+        <location filename="../main_window.py" line="2074" />
+        <location filename="../main_window.py" line="1841" />
+        <location filename="../main_window.py" line="1732" />
+        <location filename="../main_window.py" line="1305" />
+        <location filename="../main_window.py" line="1224" />
+        <location filename="../main_window.py" line="1115" />
+        <location filename="../main_window.py" line="911" />
         <source>Errore</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="929" />
+        <location filename="../main_window.py" line="912" />
         <source>Impossibile aprire:
 {0}</source>
         <translation>No se puede abrir:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="938" />
+        <location filename="../main_window.py" line="921" />
         <source>Password errata per «{0}».</source>
         <translation>Contraseña incorrecta para «{0}».</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="940" />
+        <location filename="../main_window.py" line="923" />
         <source>«{0}» è protetto da una password.</source>
         <translation>«{0}» está protegido con contraseña.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="943" />
+        <location filename="../main_window.py" line="926" />
         <source>Documento protetto</source>
         <translation>Documento protegido</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1014" />
+        <location filename="../main_window.py" line="997" />
         <source>Aperto: {0}</source>
         <translation>Abierto: {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1067" />
+        <location filename="../main_window.py" line="1050" />
         <source>Documento chiuso.</source>
         <translation>Documento cerrado.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1085" />
+        <location filename="../main_window.py" line="1068" />
         <source>Unisci PDF</source>
         <translation>Unir PDF</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1087" />
+        <location filename="../main_window.py" line="1070" />
         <source>PDF e immagini ({0});;File PDF (*.pdf);;Immagini ({1})</source>
         <translation>PDF e imágenes ({0});;Archivos PDF (*.pdf);;Imágenes ({1})</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1133" />
+        <location filename="../main_window.py" line="1116" />
         <source>Impossibile unire:
 {0}</source>
         <translation>No se puede unir:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1142" />
+        <location filename="../main_window.py" line="1125" />
         <source>Il documento scelto non contiene pagine.</source>
         <translation>El documento elegido no contiene páginas.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1173" />
+        <location filename="../main_window.py" line="1156" />
         <source>Unite {0} pagine da: {1}</source>
         <translation>Unidas {0} páginas de: {1}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1192" />
+        <location filename="../main_window.py" line="1175" />
         <source>Crea PDF da immagini</source>
         <translation>Crear PDF desde imágenes</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1194" />
+        <location filename="../main_window.py" line="1177" />
         <source>Immagini ({0})</source>
         <translation>Imágenes ({0})</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1220" />
+        <location filename="../main_window.py" line="1203" />
         <source>Creato da {0} immagini, {1} pagine: salvalo con Ctrl+S per tenerlo.</source>
         <translation>Creado a partir de {0} imágenes, {1} páginas: guárdelo con Ctrl+S para conservarlo.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1242" />
+        <location filename="../main_window.py" line="1225" />
         <source>Impossibile creare il PDF:
 {0}</source>
         <translation>No se puede crear el PDF:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1267" />
+        <location filename="../main_window.py" line="1250" />
         <source>Salva con nome</source>
         <translation>Guardar como</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1301" />
+        <location filename="../main_window.py" line="1284" />
         <source>Il documento è firmato</source>
         <translation>El documento está firmado</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1302" />
+        <location filename="../main_window.py" line="1285" />
         <source>Salvare «{0}» così com'è toglie la firma: il file nuovo non è firmato.
 
 Continuare?</source>
@@ -933,93 +933,93 @@ Continuare?</source>
 ¿Continuar?</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1322" />
+        <location filename="../main_window.py" line="1305" />
         <source>Impossibile salvare:
 {0}</source>
         <translation>No se puede guardar:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1333" />
+        <location filename="../main_window.py" line="1316" />
         <source>Salvato: {0}</source>
         <translation>Guardado: {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1405" />
+        <location filename="../main_window.py" line="1388" />
         <source>Il contenuto di una zona, a pagina {0}, verrà eliminato definitivamente dal file.</source>
         <translation>El contenido de una zona, en la página {0}, se eliminará definitivamente del archivo.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1409" />
+        <location filename="../main_window.py" line="1392" />
         <source>Il contenuto di {0} zone, a pagina {1}, verrà eliminato definitivamente dal file.</source>
         <translation>El contenido de {0} zonas, en la página {1}, se eliminará definitivamente del archivo.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1413" />
+        <location filename="../main_window.py" line="1396" />
         <source>Il contenuto di {0} zone, alle pagine {1}, verrà eliminato definitivamente dal file.</source>
         <translation>El contenido de {0} zonas, en las páginas {1}, se eliminará definitivamente del archivo.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1420" />
+        <location filename="../main_window.py" line="1403" />
         <source>Testo, immagini e grafica sotto le zone non si potranno più recuperare da quel file. Il documento aperto resta modificabile.</source>
         <translation>El texto, las imágenes y los gráficos bajo las zonas ya no se podrán recuperar de ese archivo. El documento abierto sigue siendo editable.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1425" />
+        <location filename="../main_window.py" line="1408" />
         <source>Titolo, autore e segnalibri del documento non verranno copiati: potrebbero contenere il testo eliminato.</source>
         <translation>El título, el autor y los marcadores del documento no se copiarán: podrían contener el texto eliminado.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1436" />
+        <location filename="../main_window.py" line="1419" />
         <source>Cancellazione definitiva</source>
         <translation>Eliminación definitiva</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1438" />
+        <location filename="../main_window.py" line="1421" />
         <source>Elimina e salva</source>
         <translation>Eliminar y guardar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1500" />
-        <location filename="../main_window.py" line="1458" />
+        <location filename="../main_window.py" line="1483" />
+        <location filename="../main_window.py" line="1441" />
         <source>Senza titolo</source>
         <translation>Sin título</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1465" />
+        <location filename="../main_window.py" line="1448" />
         <source> — firmato</source>
         <translation> — firmado</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1473" />
+        <location filename="../main_window.py" line="1456" />
         <source> — una cancellazione da applicare</source>
         <translation> — una eliminación pendiente</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1475" />
+        <location filename="../main_window.py" line="1458" />
         <source> — {0} cancellazioni da applicare</source>
         <translation> — {0} eliminaciones pendientes</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1910" />
-        <location filename="../main_window.py" line="1503" />
+        <location filename="../main_window.py" line="1893" />
+        <location filename="../main_window.py" line="1486" />
         <source>Modifiche non salvate</source>
         <translation>Cambios sin guardar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1504" />
+        <location filename="../main_window.py" line="1487" />
         <source>«{0}» ha modifiche non salvate.
 Vuoi salvarle?</source>
         <translation>«{0}» tiene cambios sin guardar.
 ¿Quiere guardarlos?</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1550" />
+        <location filename="../main_window.py" line="1533" />
         <source>Salvato e riaperto: {0}. Le modifiche ora sono nel file e non si possono più annullare.</source>
         <translation>Guardado y reabierto: {0}. Los cambios ya están en el archivo y no se pueden deshacer.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1580" />
+        <location filename="../main_window.py" line="1563" />
         <source>«{0}» limita stampa, copia o modifica con una password del proprietario.
 
 Se la conosci scrivila: resterà valida anche sul file salvato. Altrimenti lascia vuoto: i limiti restano, con una password del proprietario nuova che nessuno conosce.</source>
@@ -1028,12 +1028,12 @@ Se la conosci scrivila: resterà valida anche sul file salvato. Altrimenti lasci
 Si la conoce, escríbala: seguirá siendo válida en el archivo guardado. Si no, déjelo vacío: las restricciones se mantienen, con una contraseña de propietario nueva que nadie conoce.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1589" />
+        <location filename="../main_window.py" line="1572" />
         <source>Password del proprietario</source>
         <translation>Contraseña de propietario</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1597" />
+        <location filename="../main_window.py" line="1580" />
         <source>Password del proprietario errata per «{0}».
 
 Riprova, oppure lascia vuoto per usarne una nuova.</source>
@@ -1042,12 +1042,12 @@ Riprova, oppure lascia vuoto per usarne una nuova.</source>
 Inténtelo de nuevo o déjelo vacío para usar una nueva.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1618" />
+        <location filename="../main_window.py" line="1601" />
         <source>File protetto</source>
         <translation>Archivo protegido</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1619" />
+        <location filename="../main_window.py" line="1602" />
         <source>«{0}» è protetto da una password. Il file che lo sostituisce non avrà password né restrizioni.
 
 Sostituirlo lo stesso?</source>
@@ -1056,29 +1056,29 @@ Sostituirlo lo stesso?</source>
 ¿Sustituirlo de todos modos?</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1647" />
+        <location filename="../main_window.py" line="1630" />
         <source>Proteggi con password</source>
         <translation>Proteger con contraseña</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1656" />
+        <location filename="../main_window.py" line="1639" />
         <source>Salvato senza password: {0}</source>
         <translation>Guardado sin contraseña: {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1658" />
+        <location filename="../main_window.py" line="1641" />
         <source>Salvato con password: {0}</source>
         <translation>Guardado con contraseña: {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1729" />
-        <location filename="../main_window.py" line="1696" />
-        <location filename="../main_window.py" line="1681" />
+        <location filename="../main_window.py" line="1712" />
+        <location filename="../main_window.py" line="1679" />
+        <location filename="../main_window.py" line="1664" />
         <source>Stampa</source>
         <translation>Imprimir</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1682" />
+        <location filename="../main_window.py" line="1665" />
         <source>«{0}» chiede di non essere stampato: chi l'ha creato ha tolto il permesso di stampa.
 
 Stampare lo stesso?</source>
@@ -1087,34 +1087,34 @@ Stampare lo stesso?</source>
 ¿Imprimir de todos modos?</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1697" />
+        <location filename="../main_window.py" line="1680" />
         <source>La stampa non è disponibile: manca il modulo QtPrintSupport di PySide6 (su Debian e Ubuntu, il pacchetto python3-pyside6.qtprintsupport).</source>
         <translation>La impresión no está disponible: falta el módulo QtPrintSupport de PySide6 (en Debian y Ubuntu, el paquete python3-pyside6.qtprintsupport).</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1727" />
+        <location filename="../main_window.py" line="1710" />
         <source>Stampa in corso…</source>
         <translation>Imprimiendo…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1749" />
+        <location filename="../main_window.py" line="1732" />
         <source>Impossibile stampare:
 {0}</source>
         <translation>No se puede imprimir:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1758" />
+        <location filename="../main_window.py" line="1741" />
         <source>Stampa annullata.</source>
         <translation>Impresión cancelada.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1760" />
+        <location filename="../main_window.py" line="1743" />
         <source>Stampa inviata: {0} pagine.</source>
         <translation>Enviado a la impresora: {0} páginas.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1791" />
+        <location filename="../main_window.py" line="1774" />
         <source>«{0}» è già firmato.
 
 Una seconda firma si aggiunge alla prima, non la sostituisce: vuoi continuare?</source>
@@ -1123,7 +1123,7 @@ Una seconda firma si aggiunge alla prima, non la sostituisce: vuoi continuare?</
 Una segunda firma se añade a la primera, no la sustituye: ¿quiere continuar?</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1796" />
+        <location filename="../main_window.py" line="1779" />
         <source>«{0}» è firmato, ma ha modifiche non salvate.
 
 Per firmarle il file va riscritto, e la firma che porta ora verrà tolta: resterà solo la nuova. Vuoi continuare?</source>
@@ -1132,34 +1132,34 @@ Per firmarle il file va riscritto, e la firma che porta ora verrà tolta: rester
 Para firmarlos hay que reescribir el archivo, y se eliminará la firma que tiene ahora: solo quedará la nueva. ¿Quiere continuar?</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1803" />
+        <location filename="../main_window.py" line="1786" />
         <source>Documento già firmato</source>
         <translation>Documento ya firmado</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1819" />
+        <location filename="../main_window.py" line="1802" />
         <source>Salva e firma</source>
         <translation>Guardar y firmar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1858" />
+        <location filename="../main_window.py" line="1841" />
         <source>Impossibile firmare:
 {0}</source>
         <translation>No se puede firmar:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1870" />
+        <location filename="../main_window.py" line="1853" />
         <source>Documento firmato: {0}</source>
         <translation>Documento firmado: {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1904" />
+        <location filename="../main_window.py" line="1887" />
         <source>Questo documento non ha ancora un file: salvalo prima di verificarlo.</source>
         <translation>Este documento aún no tiene archivo: guárdelo antes de verificarlo.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1911" />
+        <location filename="../main_window.py" line="1894" />
         <source>Il file «{0}» non contiene ancora le modifiche non salvate.
 
 Verificare lo stesso la copia che sta su disco?</source>
@@ -1168,37 +1168,37 @@ Verificare lo stesso la copia che sta su disco?</source>
 ¿Verificar de todos modos la copia que está en el disco?</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2106" />
-        <location filename="../main_window.py" line="2078" />
-        <location filename="../main_window.py" line="2021" />
-        <location filename="../main_window.py" line="1989" />
+        <location filename="../main_window.py" line="2089" />
+        <location filename="../main_window.py" line="2061" />
+        <location filename="../main_window.py" line="2004" />
+        <location filename="../main_window.py" line="1972" />
         <source>Salva compresso</source>
         <translation>Guardar comprimido</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2022" />
+        <location filename="../main_window.py" line="2005" />
         <source>Compressione in corso…</source>
         <translation>Comprimiendo…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2075" />
+        <location filename="../main_window.py" line="2058" />
         <source>Nessuna compressione: {0}</source>
         <translation>Sin compresión: {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2092" />
+        <location filename="../main_window.py" line="2075" />
         <source>Impossibile salvare il file compresso:
 {0}</source>
         <translation>No se puede guardar el archivo comprimido:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2102" />
+        <location filename="../main_window.py" line="2085" />
         <source>Compresso: {0}</source>
         <translation>Comprimido: {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2107" />
+        <location filename="../main_window.py" line="2090" />
         <source>Scritto:
 {0}
 
@@ -1213,289 +1213,282 @@ Después: {2}
 Ahorrado: {3} ({4}%)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2120" />
+        <location filename="../main_window.py" line="2103" />
         <source>Questo file non aveva niente da guadagnare: è rimasto di {0}.</source>
         <translation>Este archivo no tenía nada que ganar: sigue ocupando {0}.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2127" />
+        <location filename="../main_window.py" line="2110" />
         <source>Il peso sta nelle immagini delle pagine che non hai scelto: prova con tutte le pagine.</source>
         <translation>El peso está en las imágenes de las páginas que no ha elegido: pruebe con todas las páginas.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2139" />
+        <location filename="../main_window.py" line="2122" />
         <source>Impossibile comprimere:
 {0}</source>
         <translation>No se puede comprimir:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2176" />
-        <location filename="../main_window.py" line="2161" />
+        <location filename="../main_window.py" line="2159" />
+        <location filename="../main_window.py" line="2144" />
         <source>Estrai pagine</source>
         <translation>Extraer páginas</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2162" />
+        <location filename="../main_window.py" line="2145" />
         <source>Pagine da estrarre (es. 1-3,5,8):</source>
         <translation>Páginas que extraer (p. ej. 1-3,5,8):</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2189" />
+        <location filename="../main_window.py" line="2172" />
         <source>Estratte {0} pagine in: {1}</source>
         <translation>Extraídas {0} páginas en: {1}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2194" />
+        <location filename="../main_window.py" line="2177" />
         <source>Impossibile estrarre:
 {0}</source>
         <translation>No se puede extraer:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2281" />
+        <location filename="../main_window.py" line="2264" />
         <source>Ritaglio fatto: il contenuto fuori resta nel file, nascosto.</source>
         <translation>Recortado: el contenido de fuera sigue en el archivo, oculto.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2313" />
+        <location filename="../main_window.py" line="2296" />
         <source>Impossibile creare la pagina:
 {0}</source>
         <translation>No se puede crear la página:
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2354" />
+        <location filename="../main_window.py" line="2337" />
         <source>Cancella zona: trascina un rettangolo sul contenuto da eliminare; un clic su una zona la ripristina.</source>
         <translation>Borrar zona: arrastre un rectángulo sobre el contenido que eliminar; un clic sobre una zona la restaura.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2376" />
+        <location filename="../main_window.py" line="2359" />
         <source>Cancella selezione: trascina sulle parole da eliminare; le zone restano modificabili finché non salvi. Un clic su una zona la ripristina.</source>
         <translation>Borrar selección: arrastre sobre las palabras que eliminar; las zonas siguen siendo editables hasta que guarde. Un clic sobre una zona la restaura.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2399" />
+        <location filename="../main_window.py" line="2382" />
         <source>Anteprima: la pagina è come verrà salvata. Una cancellazione da applicare.</source>
         <translation>Vista previa: la página se ve como se guardará. Una eliminación pendiente.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2401" />
+        <location filename="../main_window.py" line="2384" />
         <source>Anteprima: la pagina è come verrà salvata. {0} cancellazioni da applicare.</source>
         <translation>Vista previa: la página se ve como se guardará. {0} eliminaciones pendientes.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2530" />
+        <location filename="../main_window.py" line="2513" />
         <source>Modifica testo: clic su una riga del documento per correggerla; Invio conferma, Esc annulla.</source>
         <translation>Editar texto: clic en una línea del documento para corregirla; Intro confirma, Esc cancela.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2548" />
+        <location filename="../main_window.py" line="2531" />
         <source>Zona segnata a pagina {0}: il contenuto sarà eliminato al salvataggio. Esc per vedere l'anteprima.</source>
         <translation>Zona marcada en la página {0}: su contenido se eliminará al guardar. Pulse Esc para ver la vista previa.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2576" />
+        <location filename="../main_window.py" line="2559" />
         <source>Cancella la selezione su pagina {0}</source>
         <translation>Borrar la selección en la página {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2584" />
+        <location filename="../main_window.py" line="2567" />
         <source>{0} parole segnate a pagina {1}: saranno eliminate al salvataggio. Esc per vedere l'anteprima.</source>
         <translation>{0} palabras marcadas en la página {1}: se eliminarán al guardar. Pulse Esc para ver la vista previa.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2589" />
+        <location filename="../main_window.py" line="2572" />
         <source>Una parola segnata a pagina {0}: sarà eliminata al salvataggio. Esc per vedere l'anteprima.</source>
         <translation>Una palabra marcada en la página {0}: se eliminará al guardar. Pulse Esc para ver la vista previa.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2610" />
+        <location filename="../main_window.py" line="2593" />
         <source>Cancella parola</source>
         <translation>Borrar palabra</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2611" />
+        <location filename="../main_window.py" line="2594" />
         <source>Parola da eliminare in tutte le pagine:</source>
         <translation>Palabra que eliminar en todas las páginas:</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2617" />
+        <location filename="../main_window.py" line="2600" />
         <source>Nessuna occorrenza di «{0}».</source>
         <translation>Ninguna aparición de «{0}».</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2620" />
+        <location filename="../main_window.py" line="2603" />
         <source>Cancella «{0}»</source>
         <translation>Borrar «{0}»</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2634" />
+        <location filename="../main_window.py" line="2617" />
         <source>Un'occorrenza di «{0}» segnata a pagina {1}: sarà eliminata al salvataggio. La pagina ne mostra già l'anteprima.</source>
         <translation>Una aparición de «{0}» marcada en la página {1}: se eliminará al guardar. La página ya muestra la vista previa.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2640" />
+        <location filename="../main_window.py" line="2623" />
         <source>{0} occorrenze di «{1}» segnate a pagina {2}: saranno eliminate al salvataggio. La pagina ne mostra già l'anteprima.</source>
         <translation>{0} apariciones de «{1}» marcadas en la página {2}: se eliminarán al guardar. La página ya muestra la vista previa.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2645" />
+        <location filename="../main_window.py" line="2628" />
         <source>{0} occorrenze di «{1}» segnate su {2} pagine: saranno eliminate al salvataggio. La pagina ne mostra già l'anteprima.</source>
         <translation>{0} apariciones de «{1}» marcadas en {2} páginas: se eliminarán al guardar. La página ya muestra la vista previa.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2673" />
+        <location filename="../main_window.py" line="2656" />
         <source>Riconoscimento del testo…</source>
         <translation>Reconociendo el texto…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2675" />
+        <location filename="../main_window.py" line="2658" />
         <source>Riconosci testo</source>
         <translation>Reconocer texto</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2697" />
+        <location filename="../main_window.py" line="2680" />
         <source>Riconoscimento fallito</source>
         <translation>Reconocimiento fallido</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2711" />
+        <location filename="../main_window.py" line="2694" />
         <source>Riconoscimento interrotto: nessun testo letto.</source>
         <translation>Reconocimiento interrumpido: no se ha leído ningún texto.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2713" />
+        <location filename="../main_window.py" line="2696" />
         <source>Nessun testo riconosciuto nelle pagine scelte.</source>
         <translation>No se ha reconocido texto en las páginas elegidas.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2719" />
+        <location filename="../main_window.py" line="2702" />
         <source>Riconosci testo su una pagina</source>
         <translation>Reconocer texto en una página</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2721" />
+        <location filename="../main_window.py" line="2704" />
         <source>Riconosci testo su {0} pagine</source>
         <translation>Reconocer texto en {0} páginas</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2728" />
+        <location filename="../main_window.py" line="2711" />
         <source>Riconosciuto testo su una pagina.</source>
         <translation>Texto reconocido en una página.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2730" />
+        <location filename="../main_window.py" line="2713" />
         <source>Riconosciuto testo su {0} pagine.</source>
         <translation>Texto reconocido en {0} páginas.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2733" />
+        <location filename="../main_window.py" line="2716" />
         <source>Una pagina senza testo.</source>
         <translation>Una página sin texto.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2735" />
+        <location filename="../main_window.py" line="2718" />
         <source>{0} pagine senza testo.</source>
         <translation>{0} páginas sin texto.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2737" />
+        <location filename="../main_window.py" line="2720" />
         <source>Riconoscimento interrotto. </source>
         <translation>Reconocimiento interrumpido. </translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2784" />
+        <location filename="../main_window.py" line="2767" />
         <source>Campo «{0}» aggiornato.</source>
         <translation>Campo «{0}» actualizado.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2918" />
+        <location filename="../main_window.py" line="2901" />
         <source>Lingua</source>
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2919" />
+        <location filename="../main_window.py" line="2902" />
         <source>La nuova lingua sarà usata al prossimo avvio di Plico.</source>
         <translation>El nuevo idioma se usará la próxima vez que se inicie Plico.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2932" />
+        <location filename="../main_window.py" line="2915" />
         <source>Informazioni su Plico</source>
         <translation>Acerca de Plico</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2937" />
+        <location filename="../main_window.py" line="2920" />
         <source>&lt;h3&gt;Plico {0}&lt;/h3&gt;&lt;p&gt;Un vero editor PDF nativo per Linux.&lt;/p&gt;&lt;p&gt;Licenza GPL-3.0 o successiva.&lt;br&gt;&lt;a href="https://github.com/gradia64/Plico"&gt;github.com/gradia64/Plico&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Plico {0}&lt;/h3&gt;&lt;p&gt;Un verdadero editor de PDF nativo para Linux.&lt;/p&gt;&lt;p&gt;Licencia GPL-3.0 o posterior.&lt;br&gt;&lt;a href="https://github.com/gradia64/Plico"&gt;github.com/gradia64/Plico&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2989" />
+        <location filename="../main_window.py" line="2969" />
         <source>Ricerca di una nuova versione…</source>
         <translation>Buscando una versión nueva…</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3045" />
-        <location filename="../main_window.py" line="3037" />
-        <location filename="../main_window.py" line="2996" />
-        <source>Cerca aggiornamenti</source>
-        <translation>Buscar actualizaciones</translation>
-    </message>
-    <message>
-        <location filename="../main_window.py" line="2998" />
-        <source>Questo è Plico {0}. Il pacchetto Flatpak non ha accesso alla rete, quindi Plico non può chiedere da sé se c'è una versione più recente: la pagina delle versioni lo dice.</source>
-        <translation>Esta es la versión {0} de Plico. El paquete Flatpak no tiene acceso a la red, así que Plico no puede preguntar por sí mismo si hay una versión más reciente: la página de versiones lo indica.</translation>
-    </message>
-    <message>
-        <location filename="../main_window.py" line="3056" />
-        <location filename="../main_window.py" line="3004" />
-        <source>Apri la pagina</source>
-        <translation>Abrir la página</translation>
-    </message>
-    <message>
-        <location filename="../main_window.py" line="3025" />
+        <location filename="../main_window.py" line="2987" />
         <source>È disponibile Plico {0}: Aiuto → Scarica Plico {0}.</source>
         <translation>Plico {0} está disponible: Ayuda → Descargar Plico {0}.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3038" />
+        <location filename="../main_window.py" line="3007" />
+        <location filename="../main_window.py" line="2999" />
+        <source>Cerca aggiornamenti</source>
+        <translation>Buscar actualizaciones</translation>
+    </message>
+    <message>
+        <location filename="../main_window.py" line="3000" />
         <source>Non è stato possibile controllare gli aggiornamenti.
 {0}</source>
         <translation>No se han podido buscar actualizaciones.
 {0}</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3049" />
+        <location filename="../main_window.py" line="3011" />
         <source>È disponibile Plico {0} (questo è {1}). Il gestore dei pacchetti del sistema lo installerà con il prossimo aggiornamento.</source>
         <translation>Plico {0} está disponible (esta es la {1}). El gestor de paquetes del sistema la instalará en la próxima actualización.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3054" />
+        <location filename="../main_window.py" line="3016" />
         <source>È disponibile Plico {0} (questo è {1}).</source>
         <translation>Plico {0} está disponible (esta es la {1}).</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3058" />
+        <location filename="../main_window.py" line="3018" />
+        <source>Apri la pagina</source>
+        <translation>Abrir la página</translation>
+    </message>
+    <message>
+        <location filename="../main_window.py" line="3020" />
         <source>Plico {0} è la versione più recente.</source>
         <translation>Plico {0} es la versión más reciente.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3064" />
+        <location filename="../main_window.py" line="3026" />
         <source>Controlla una volta al giorno</source>
         <translation>Comprobar una vez al día</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3117" />
+        <location filename="../main_window.py" line="3079" />
         <source>Plico — clic per mostrare o nascondere, «Esci» dal menu per chiudere</source>
         <translation>Plico — clic para mostrar u ocultar, «Salir» en el menú para cerrar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3120" />
+        <location filename="../main_window.py" line="3082" />
         <source>Mostra / nascondi</source>
         <translation>Mostrar / ocultar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="3124" />
+        <location filename="../main_window.py" line="3086" />
         <source>Esci</source>
         <translation>Salir</translation>
     </message>
@@ -1524,19 +1517,19 @@ Ahorrado: {3} ({4}%)</translation>
 </context><context>
     <name>Ocr</name>
     <message>
-        <location filename="../model/ocr.py" line="191" />
+        <location filename="../model/ocr.py" line="189" />
         <source>Manca il dato di lingua di Tesseract (un file .traineddata).
 Si possono installare i pacchetti tesseract-ocr-ita e tesseract-ocr-eng, oppure copiare i file in {0}.</source>
         <translation>Faltan los datos de idioma de Tesseract (un archivo .traineddata).
 Puede instalar los paquetes tesseract-ocr-spa y tesseract-ocr-eng, o copiar los archivos en {0}.</translation>
     </message>
     <message>
-        <location filename="../model/ocr.py" line="208" />
+        <location filename="../model/ocr.py" line="206" />
         <source>Tesseract non è utilizzabile: {0}</source>
         <translation>Tesseract no se puede usar: {0}</translation>
     </message>
     <message>
-        <location filename="../model/ocr.py" line="221" />
+        <location filename="../model/ocr.py" line="219" />
         <source>Manca il dato di lingua di Tesseract.</source>
         <translation>Faltan los datos de idioma de Tesseract.</translation>
     </message>
@@ -1942,12 +1935,7 @@ Entra en el archivo solo al guardar, como cualquier otro cambio.</translation>
         <translation>Plico pregunta a GitHub el número de la última versión y no envía nada más. Mientras la casilla esté vacía, no se conecta a nada.</translation>
     </message>
     <message>
-        <location filename="../widgets/settings_dialog.py" line="136" />
-        <source>Questo pacchetto Flatpak non ha accesso alla rete: «Aiuto → Cerca aggiornamenti…» apre la pagina delle versioni.</source>
-        <translation>Este paquete Flatpak no tiene acceso a la red: «Ayuda → Buscar actualizaciones…» abre la página de versiones.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/settings_dialog.py" line="141" />
+        <location filename="../widgets/settings_dialog.py" line="135" />
         <source>Plico è installato dal gestore dei pacchetti del sistema, che lo tiene aggiornato.</source>
         <translation>Plico está instalado por el gestor de paquetes del sistema, que lo mantiene actualizado.</translation>
     </message>
@@ -2200,27 +2188,27 @@ válido hasta el {1}</translation>
 </context><context>
     <name>UpdateChecker</name>
     <message>
-        <location filename="../updates.py" line="147" />
+        <location filename="../updates.py" line="133" />
         <source>Risposta di GitHub non valida.</source>
         <translation>La respuesta de GitHub no es válida.</translation>
     </message>
     <message>
-        <location filename="../updates.py" line="179" />
+        <location filename="../updates.py" line="165" />
         <source>Errore HTTP {0} da GitHub.</source>
         <translation>Error HTTP {0} de GitHub.</translation>
     </message>
     <message>
-        <location filename="../updates.py" line="192" />
+        <location filename="../updates.py" line="178" />
         <source>Limite di richieste a GitHub raggiunto, riprova più tardi.</source>
         <translation>Se ha alcanzado el límite de solicitudes a GitHub, inténtelo más tarde.</translation>
     </message>
     <message>
-        <location filename="../updates.py" line="195" />
+        <location filename="../updates.py" line="181" />
         <source>Limite di richieste a GitHub raggiunto (60 all'ora per indirizzo IP): riprova dopo le {0}.</source>
         <translation>Se ha alcanzado el límite de solicitudes a GitHub (60 por hora por dirección IP): inténtelo de nuevo después de las {0}.</translation>
     </message>
     <message>
-        <location filename="../updates.py" line="234" />
+        <location filename="../updates.py" line="220" />
         <source>GitHub non è raggiungibile ({0}).</source>
         <translation>No se puede acceder a GitHub ({0}).</translation>
     </message>

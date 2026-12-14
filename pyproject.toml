@@ -18,9 +18,9 @@ dependencies = [
     # imports that name, and `fitz` survives only as a deprecated alias.
     # Below 2.0: PyMuPDF 2.0 (October 2026) made onnxruntime, numpy, networkx,
     # pymupdf-layout and pymupdf4llm hard dependencies -- about 200 MB that
-    # Plico never imports -- and the Flatpak ships 1.28.2, so CI must test that
-    # line and not the one pip happens to pick. Moving to 2.x is a decision of
-    # its own, made together with flatpak/python3-pymupdf.json.
+    # Plico never imports -- and the AppImage ships 1.28.2, so CI must test
+    # that line and not the one pip happens to pick. Moving to 2.x is a
+    # decision of its own, made together with packaging/appimage/requirements.in.
     "pymupdf>=1.24.3,<2",
     # Compression with a purpose: qpdf through its bindings. `recompress_flate`
     # and `ObjectStreamMode.generate` (the two options that do the work) have
@@ -88,15 +88,15 @@ follow_imports_for_stubs = true
 testpaths = ["tests"]
 
 # Desktop integration files. Installing them through the packaging metadata
-# means one single source of truth: `pip install .` and the Flatpak manifest
-# both end up with the launcher, the AppStream metadata and the icon in the
-# right place, without duplicating install commands.
+# means one single source of truth: `pip install .` puts the launcher, the
+# AppStream metadata and the icon in the right place, from the same files the
+# AppImage, the .deb and the Arch package install.
 # The catalogs a translator edits travel with the package: the compiled `.qm`
 # files are made by each package build (lrelease), the `.ts` are the source.
 [tool.setuptools.package-data]
 plico = ["translations/*.ts", "help/*/index.html"]
 
 [tool.setuptools.data-files]
-"share/applications" = ["flatpak/io.github.gradia64.plico.desktop"]
-"share/metainfo" = ["flatpak/io.github.gradia64.plico.metainfo.xml"]
-"share/icons/hicolor/scalable/apps" = ["flatpak/io.github.gradia64.plico.svg"]
+"share/applications" = ["data/io.github.gradia64.plico.desktop"]
+"share/metainfo" = ["data/io.github.gradia64.plico.metainfo.xml"]
+"share/icons/hicolor/scalable/apps" = ["data/io.github.gradia64.plico.svg"]

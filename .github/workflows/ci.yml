@@ -22,8 +22,8 @@ jobs:
       fail-fast: false
       matrix:
         # Every version pyproject.toml declares: 3.11 is the lowest (and the
-        # one PYSIDE-3474 bites), 3.13 the Flatpak's, 3.12 and 3.14 because a
-        # classifier is a promise (3.14 is also the development machine's).
+        # one PYSIDE-3474 bites), 3.12 and 3.13 because a classifier is a
+        # promise, 3.14 the development machine's.
         python: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v5
@@ -71,25 +71,10 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends \
-            appstream desktop-file-utils python3-jsonschema
+            appstream desktop-file-utils
 
       - name: AppStream metainfo
-        run: appstreamcli validate --no-net --pedantic flatpak/io.github.gradia64.plico.metainfo.xml
+        run: appstreamcli validate --no-net --pedantic data/io.github.gradia64.plico.metainfo.xml
 
       - name: Desktop entry
-        run: desktop-file-validate flatpak/io.github.gradia64.plico.desktop
-
-      - name: Flatpak manifest schema
-        run: |
-          curl -sSfL -o /tmp/schema.json \
-            https://raw.githubusercontent.com/flatpak/flatpak-builder/bd35975d1b089960251809a5bec738ded3cd6f46/data/flatpak-manifest.schema.json
-          python3 -c "
-          import json, jsonschema
-          schema = json.load(open('/tmp/schema.json'))
-          for name in ('io.github.gradia64.plico.json', 'python3-pymupdf.json',
-                       'python3-pikepdf.json', 'python3-pyhanko.json'):
-              data = json.load(open('flatpak/' + name))
-              if name.startswith('io.'):
-                  jsonschema.Draft7Validator(schema).validate(data)
-              print('ok', name)
-          "
+        run: desktop-file-validate data/io.github.gradia64.plico.desktop

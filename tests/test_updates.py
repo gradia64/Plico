@@ -47,31 +47,23 @@ def _next(version: str = __version__) -> str:
 
 
 def test_where_plico_comes_from(tmp_path):
-    missing = tmp_path / "no-flatpak-info"
     checkout = tmp_path / "plico" / "src" / "plico"
-    assert updates.channel({}, checkout, missing) is Channel.PYTHON
-    assert updates.channel({}, Path("/opt/plico/usr/share/plico/plico"), missing) is Channel.DEB
-    assert updates.channel({}, Path("/usr/share/plico/plico"), missing) is Channel.SYSTEM
-    info = tmp_path / ".flatpak-info"
-    info.write_text("[Application]\n")
-    assert updates.channel({}, Path("/app/lib/python3.13/site-packages/plico"), info) is (
-        Channel.FLATPAK
-    )
+    assert updates.channel({}, checkout) is Channel.PYTHON
+    assert updates.channel({}, Path("/opt/plico/usr/share/plico/plico")) is Channel.DEB
+    assert updates.channel({}, Path("/usr/share/plico/plico")) is Channel.SYSTEM
 
 
-def test_the_appimage_is_not_taken_for_the_aur(tmp_path):
+def test_the_appimage_is_not_taken_for_the_aur():
     """Its package is under <mount>/usr/share/plico: the variable decides first."""
     mounted = Path("/tmp/.mount_PlicoX/usr/share/plico/plico")
     env = {"APPIMAGE": "/home/u/Plico-0.1.5-x86_64.AppImage"}
-    assert updates.channel(env, mounted, tmp_path / "none") is Channel.APPIMAGE
+    assert updates.channel(env, mounted) is Channel.APPIMAGE
 
 
 def test_the_daily_check_is_only_where_nothing_else_updates_plico():
     assert {c for c in Channel if updates.automatic_allowed(c)} == {
         Channel.APPIMAGE, Channel.DEB, Channel.PYTHON
     }
-    assert not updates.can_fetch(Channel.FLATPAK), "the sandbox has no network"
-    assert updates.can_fetch(Channel.SYSTEM)
 
 
 # -- versions and the answer -------------------------------------------------- #
@@ -398,9 +390,8 @@ def _offline_counting(state):
     return fetch
 
 
-@pytest.mark.parametrize("source", [Channel.SYSTEM, Channel.FLATPAK])
-def test_no_daily_check_where_something_else_updates_plico(window, github, source):
-    mw = window(source, **{preferences.CHECK_UPDATES: True})
+def test_no_daily_check_where_something_else_updates_plico(window, github):
+    mw = window(Channel.SYSTEM, **{preferences.CHECK_UPDATES: True})
     _check(mw)
     assert github["requests"] == 0
     assert not mw._choices().check_updates
@@ -467,25 +458,6 @@ def test_asking_by_hand_without_network_says_so(window, monkeypatch):
     ]
 
 
-def test_the_flatpak_opens_the_releases_page_and_asks_nothing(
-    window, github, monkeypatch, opened
-):
-    mw = window(Channel.FLATPAK)
-    shown: list[str] = []
-
-    def answer(box):
-        shown.append(box.text())
-        box.buttons()[0].click()
-        return 0
-
-    monkeypatch.setattr(QMessageBox, "exec", answer)
-    mw._check_updates()
-
-    assert github["requests"] == 0
-    assert __version__ in shown[0]
-    assert opened == ["https://github.com/gradia64/Plico/releases"]
-
-
 def test_turning_it_on_in_the_settings_checks_at_once(window, github, monkeypatch):
     mw = window()
     monkeypatch.setattr(SettingsDialog, "exec", lambda self: 1)
@@ -504,7 +476,7 @@ def test_turning_it_on_in_the_settings_checks_at_once(window, github, monkeypatc
 @pytest.mark.parametrize(
     ("source", "offered"),
     [(Channel.APPIMAGE, True), (Channel.DEB, True), (Channel.PYTHON, True),
-     (Channel.SYSTEM, False), (Channel.FLATPAK, False)],
+     (Channel.SYSTEM, False)],
 )
 def test_the_dialog_offers_the_daily_check_where_it_makes_sense(qapp, source, offered):
     dialog = SettingsDialog(Choices("auto", False, False, check_updates=True), None, source)
