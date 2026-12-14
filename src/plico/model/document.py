@@ -337,18 +337,30 @@ def read_outline(path: str, source_id: int, password: str | None = None) -> list
 
     An outline that cannot be read is an empty one: bookmarks are not a reason
     to refuse a document. Entries that point nowhere are left out.
+
+    Walked one entry at a time and stopped at MAX_OUTLINE: ``get_toc()`` reads
+    the whole outline before it can be cut, and 100 000 entries held the
+    opening for seconds (reported by a review).
     """
+    found: list[Bookmark] = []
     try:
         with open_for_reading(path, password) as doc:
-            toc = doc.get_toc(simple=True)[:MAX_OUTLINE]
             count = len(doc)
+            pending = [(doc.outline, 1)]
+            visited = 0
+            while pending and visited < MAX_OUTLINE:
+                node, level = pending.pop()
+                if node is None:
+                    continue
+                visited += 1
+                if 0 <= node.page < count:
+                    found.append(Bookmark(level, str(node.title), source_id, node.page))
+                # The children come before the next sibling: the outline order.
+                pending.append((node.next, level))
+                pending.append((node.down, level + 1))
     except Exception:  # noqa: BLE001 -- see above
         return []
-    return [
-        Bookmark(int(level), str(title), source_id, page - 1)
-        for level, title, page, *_ in toc
-        if 1 <= page <= count
-    ]
+    return found
 
 
 class DocumentModel(QObject):
@@ -371,9 +383,10 @@ class DocumentModel(QObject):
         # scoped, and deliberately NOT cleared when another document is
         # opened: re-opening the same protected file must not ask again.
         self.passwords: dict[str, str] = {}
-        # path -> owner password, for the files with an owner password only
-        # (they open without asking): what the user typed when saving over
-        # one, "" when they did not know it. Same lifetime as ``passwords``.
+        # path -> owner password, for the encrypted files whose owner password
+        # the user gave: typed when saving over one ("" when they did not
+        # know it), or chosen in "Proteggi con password". Same lifetime as
+        # ``passwords``.
         self.owner_passwords: dict[str, str] = {}
 
     @property
@@ -440,11 +453,20 @@ class DocumentModel(QObject):
 
         Remembers *password* on success. The same file is opened again by the
         worker (to render it) and by the save (to copy the pages), and neither
-        of them has anybody to ask.
+        of them has anybody to ask. Only for a file that asks for one: a
+        password remembered for a file saved since without a password made
+        the next save encrypt it again (reported by a review).
         """
         items = self._items_for(source_id, path, password)
-        if password is not None:
+        with pymupdf.open(path) as doc:
+            locked = bool(doc.needs_pass)
+            encrypted = locked or bool(doc.metadata.get("encryption"))
+        if locked and password is not None:
             self.passwords[path] = password
+        elif not locked:
+            self.passwords.pop(path, None)
+            if not encrypted:
+                self.owner_passwords.pop(path, None)
         return items
 
     def open(self, path: str, password: str | None = None) -> None:

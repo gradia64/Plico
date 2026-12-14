@@ -184,3 +184,22 @@ def test_choosing_a_bookmark_shows_its_page(window, qapp, tmp_path) -> None:
     window._thumb_bar.set_current_row(0)
     panel._chosen(item)
     assert window._thumb_bar.current_row() == 0
+
+
+def test_the_outline_is_read_in_order_and_no_further_than_the_limit(tmp_path, monkeypatch) -> None:
+    # get_toc() read the whole outline before it was cut: 100 000 entries
+    # held the opening for seconds (reported by a review). Walked entry by
+    # entry, it gives the same bookmarks and stops at the limit.
+    from plico.model import document
+
+    path = str(tmp_path / "indice.pdf")
+    toc = [[1, "A", 1], [2, "A1", 2], [3, "A1a", 3], [2, "A2", -1], [1, "B", 3], [2, "B1", 1]]
+    with pymupdf.open() as doc:
+        for _ in range(3):
+            doc.new_page()
+        doc.set_toc(toc)
+        doc.save(path)
+    read = [(b.level, b.title, b.source_index) for b in document.read_outline(path, 0)]
+    assert read == [(1, "A", 0), (2, "A1", 1), (3, "A1a", 2), (1, "B", 2), (2, "B1", 0)]
+    monkeypatch.setattr(document, "MAX_OUTLINE", 3)
+    assert [b.title for b in document.read_outline(path, 0)] == ["A", "A1", "A1a"]

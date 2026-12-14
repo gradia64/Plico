@@ -111,10 +111,10 @@ from .model.save import (
     Protection,
     discard_copy,
     file_is_encrypted,
-    owner_only_sources,
     owner_password_matches,
     print_forbidden,
     printable_copy,
+    unknown_owner_sources,
 )
 from .model.sign import SigningError, keep_root, kept_root_intact
 from .printing import print_pdf
@@ -337,9 +337,6 @@ class MainWindow(QMainWindow):
         self._setup_menus()
         self._setup_settings_menu()
         self._setup_toolbar()
-
-        # --- state ---
-        self._current_page_index = 0
 
         # --- restore the previous session's UI state ---
         self._restore_settings()
@@ -975,7 +972,6 @@ class MainWindow(QMainWindow):
         # The model emits ``changed`` and the views rebuild from it. Page
         # sizes come from the model too, so the render thread needs no
         # round-trip before the layout is correct.
-        self._current_page_index = 0
         # Explicit: a fresh document starts at page 1. (The model reset
         # clears the selection, and the bar would otherwise restore the
         # previous document's row.)
@@ -1041,7 +1037,6 @@ class MainWindow(QMainWindow):
         self._thumbnail_cache.clear()
         for source in sources:
             self._worker.evict_requested.emit(source)
-        self._current_page_index = 0
         self._refresh_form_panel()
         self._save_target = None
         self._signed_on_disk = False
@@ -1551,14 +1546,15 @@ class MainWindow(QMainWindow):
     def _ask_owner_passwords(self, path: str) -> bool:
         """Ask for the owner password of the sources written over at *path*.
 
-        Only for a file with an owner password only: it opened without
-        asking, and saving over it keeps its restrictions with an owner
-        password Plico does not know, so a new one is made up. The user who
+        Only for an encrypted file whose owner password Plico does not know
+        (one with an owner password only, or one with restrictions opened
+        with its user password): saving over it keeps its restrictions, and
+        without the owner password a new one is made up. The user who
         knows the original can type it and keep it valid; leaving the field
         empty takes the made-up one. Asked once per file and session.
         Returns False when the user cancels the write.
         """
-        for source in owner_only_sources(self._doc_model, path):
+        for source in unknown_owner_sources(self._doc_model, path):
             name = os.path.basename(source)
             label = self.tr(
                 "«{0}» limita stampa, copia o modifica con una password del "
@@ -1696,7 +1692,8 @@ class MainWindow(QMainWindow):
             return
         mode = printer.printRange()
         if mode == QPrinter.PrintRange.CurrentPage:
-            pages = [min(max(self._current_page_index, 0), count - 1)]
+            # The page selected in the bar, as for every other page command.
+            pages = [min(max(self._thumb_bar.current_row(), 0), count - 1)]
         elif mode == QPrinter.PrintRange.PageRange and printer.fromPage() > 0:
             pages = list(range(printer.fromPage() - 1, min(printer.toPage(), count)))
         else:

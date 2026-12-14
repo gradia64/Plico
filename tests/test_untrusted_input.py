@@ -432,10 +432,16 @@ def test_saving_over_a_protected_file_does_not_ask_its_password_again(
     monkeypatch.setattr(
         window, "_ask_password", lambda *a, **k: asked.append(a) or "segreta"
     )
+    # The file restricts editing and its owner password is not known: that
+    # one is asked, once, and left empty.
+    from PySide6.QtWidgets import QInputDialog
+
+    owner = []
+    monkeypatch.setattr(QInputDialog, "getText", lambda *a, **k: owner.append(a) or ("", True))
     assert window.open_path(path)
     assert len(asked) == 1
     assert window._save_to(path)
-    assert len(asked) == 1
+    assert len(asked) == 1 and len(owner) == 1
     assert window._doc_model.sources == [path]
 
 
@@ -513,9 +519,9 @@ def test_the_owner_password_the_user_knows_stays_valid(qapp, tmp_path) -> None:
     assert not save_module.owner_password_matches(path, "sbagliata")
     model = DocumentModel()
     model.open(path)
-    assert save_module.owner_only_sources(model, path) == [path]
+    assert save_module.unknown_owner_sources(model, path) == [path]
     model.owner_passwords[path] = "titolare"
-    assert save_module.owner_only_sources(model, path) == []
+    assert save_module.unknown_owner_sources(model, path) == []
     save_as(model, path)
     assert save_module.owner_password_matches(path, "titolare")
     with pikepdf.open(path) as pdf:

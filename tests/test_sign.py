@@ -910,3 +910,22 @@ def test_the_certificate_dialog_offers_only_what_plico_reads(qapp, monkeypatch) 
 
     assert "*.p12" in seen[0] and "*.pfx" in seen[0]
     assert "*.pem" not in seen[0]
+
+
+def test_a_field_with_no_widget_does_not_take_the_signature_s_name(certificate, tmp_path) -> None:
+    # A text field "Firma" only in /AcroForm/Fields, on no page: the name was
+    # taken for the signature and pyHanko refused it (reported by a review).
+    path = str(tmp_path / "campo.pdf")
+    with pikepdf.new() as pdf:
+        pdf.add_blank_page()
+        field = pdf.make_indirect(
+            pikepdf.Dictionary(
+                FT=pikepdf.Name("/Tx"), T=pikepdf.String("Firma"), V=pikepdf.String("x")
+            )
+        )
+        pdf.Root.AcroForm = pdf.make_indirect(pikepdf.Dictionary(Fields=pikepdf.Array([field])))
+        pdf.save(path)
+    sign_in_place(path, _request(certificate[0]))
+    with pymupdf.open(path) as doc:
+        names = [w.field_name for page in doc for w in page.widgets()]
+    assert "Firma 2" in names

@@ -537,9 +537,15 @@ class _PageLabel(QLabel):
         if event.type() == QEvent.Type.ToolTip and self.canvas is not None:
             text = self._note_text_at(QPointF(event.pos()))
             if text:
+                from PySide6 import QtGui
                 from PySide6.QtWidgets import QToolTip
 
-                QToolTip.showText(event.globalPos(), text, self)
+                # A tooltip guesses rich text from the string, and a note
+                # comes from the file: its markup would be rendered, a fake
+                # formatted message over the page (reported by a review).
+                # Escaped, it reads as written; normal white space wraps it.
+                html = QtGui.Qt.convertFromPlainText(text, Qt.WhiteSpaceMode.WhiteSpaceNormal)
+                QToolTip.showText(event.globalPos(), html, self)
                 return True
         return super().event(event)
 
@@ -1117,9 +1123,12 @@ def _away(value: float, fixed: float, limit: float) -> float:
     """*value*, at least MIN_ANNOTATION_SIZE from *fixed*, within 0..*limit*."""
     if abs(value - fixed) >= MIN_ANNOTATION_SIZE:
         return value
-    if value >= fixed and fixed + MIN_ANNOTATION_SIZE <= limit:
-        return fixed + MIN_ANNOTATION_SIZE
-    return fixed - MIN_ANNOTATION_SIZE
+    after, before = fixed + MIN_ANNOTATION_SIZE, fixed - MIN_ANNOTATION_SIZE
+    # The side the mouse is on, unless the page ends there: a fixed corner
+    # near the edge gave a box off the page (reported by a review).
+    if value >= fixed:
+        return after if after <= limit else before
+    return before if before >= 0.0 else after
 
 
 @dataclass

@@ -22,7 +22,7 @@ import logging
 import os
 import re
 import tempfile
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -323,6 +323,14 @@ def _free_field_name(data: bytes, wanted: str, password: str | None = None) -> s
                 for xref, kind, *_ in document[index].annot_xrefs()
                 if kind == ANNOT_WIDGET and (name := _field_name(document, xref))
             }
+            # And the fields with no widget on any page, which pyHanko finds
+            # all the same: a text field "Firma" only in /AcroForm/Fields made
+            # the signature fail (reported by a review).
+            taken.update(
+                name
+                for xref in _acroform_fields(document)
+                if (name := _field_name(document, xref))
+            )
     except Exception:  # noqa: BLE001 -- the worst case is the clash pyHanko reports
         return wanted
     if wanted not in taken:
@@ -440,13 +448,10 @@ def _field_name(doc: pymupdf.Document, xref: int) -> str:
 _MAX_FIELD_NODES = 50_000
 
 
-def _acroform_signed(doc: pymupdf.Document) -> bool:
-    """Whether a signature field in ``/AcroForm/Fields`` holds a value.
+def _acroform_fields(doc: pymupdf.Document) -> Iterator[int]:
+    """The xrefs of the nodes of ``/AcroForm/Fields``, kids included.
 
-    The fields and not the pages: a signature whose widget is in no page's
-    /Annots is a signature all the same -- a validator finds it from here --
-    and read from the pages only it left the document "unsigned" (reported by
-    a review).
+    At most :data:`_MAX_FIELD_NODES` of them: the tree comes from the file.
     """
     kind, value = doc.xref_get_key(doc.pdf_catalog(), "AcroForm/Fields")
     if kind == "array":
@@ -455,19 +460,31 @@ def _acroform_signed(doc: pymupdf.Document) -> bool:
         array = doc.xref_object(int(value.split()[0]), compressed=True)
         pending = [int(ref) for ref in re.findall(r"(\d+) 0 R", array)]
     else:
-        return False
+        return
     seen: set[int] = set()
     while pending and len(seen) < _MAX_FIELD_NODES:
         xref = pending.pop()
         if xref in seen or not 0 < xref < doc.xref_length():
             continue
         seen.add(xref)
-        if _field_type(doc, xref) == "/Sig" and doc.xref_get_key(xref, "V")[0] != "null":
-            return True
+        yield xref
         kind, value = doc.xref_get_key(xref, "Kids")
         if kind == "array":
             pending.extend(int(ref) for ref in re.findall(r"(\d+) 0 R", value))
-    return False
+
+
+def _acroform_signed(doc: pymupdf.Document) -> bool:
+    """Whether a signature field in ``/AcroForm/Fields`` holds a value.
+
+    The fields and not the pages: a signature whose widget is in no page's
+    /Annots is a signature all the same -- a validator finds it from here --
+    and read from the pages only it left the document "unsigned" (reported by
+    a review).
+    """
+    return any(
+        _field_type(doc, xref) == "/Sig" and doc.xref_get_key(xref, "V")[0] != "null"
+        for xref in _acroform_fields(doc)
+    )
 
 
 def _field_type(doc: pymupdf.Document, xref: int) -> str | None:
