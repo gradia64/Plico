@@ -1,0 +1,38 @@
+# Avvisi ed errori di rpmlint che un pacchetto autosufficiente in /opt/plico
+# dà per forza (scripts/build-rpm.sh), come packaging/deb/lintian-suppress per
+# il .deb. L'albero è quello dell'AppImage, già collaudato: Python, Qt e le
+# wheel restano come sono. I filtri valgono solo sotto /opt/plico, così un
+# errore nel resto del pacchetto (desktop, metainfo, /usr/bin) blocca ancora.
+# Si aggiungono qui solo dopo averli guardati.
+Filters = [
+    # tutto l'albero sta in /opt, apposta
+    "dir-or-file-in-opt",
+    # le librerie incluse si trovano tra loro con RUNPATH $ORIGIN
+    "binary-or-shlib-defines-rpath /opt/plico/",
+    # file della libreria standard di Python e delle wheel, mai eseguiti come
+    # script: hanno uno shebang (o non lo hanno) per l'uso da riga di comando
+    "env-script-interpreter /opt/plico/",
+    "non-executable-script /opt/plico/",
+    "script-without-shebang /opt/plico/",
+    "potential-bashisms /opt/plico/",
+    "bin-sh-syntax-error /opt/plico/",
+    "zero-length /opt/plico/",
+    "hidden-file-or-dir /opt/plico/",
+    # intestazioni e librerie statiche che le wheel portano con sé
+    "devel-file-in-non-devel-package /opt/plico/",
+    "static-library-without-debuginfo /opt/plico/",
+    # binari delle wheel e di python-build-standalone, non ricompilati qui
+    "unstripped-binary-or-object /opt/plico/",
+    "position-independent-executable-suggested /opt/plico/",
+    "binary-or-shlib-calls-gethostbyname /opt/plico/",
+    "crypto-policy-non-compliance-openssl /opt/plico/",
+    "missing-call-to-setgroups-before-setuid /opt/plico/",
+    # file uguali in più wheel (licenze, __init__ vuoti)
+    "files-duplicate ",
+    "files-duplicated-waste",
+    # /usr/bin/plico è un collegamento a /opt/plico/AppRun: rpmlint non lo segue
+    "desktopfile-without-binary",
+    # nessuna pagina di manuale né documentazione oltre la licenza, come il .deb
+    "no-manual-page-for-binary",
+    "no-documentation",
+]

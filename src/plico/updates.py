@@ -8,9 +8,11 @@ what GitHub sees is the address and ``Plico/<version>`` as user agent.
 
 Only some packages need it. Where Plico came from decides (:func:`channel`):
 
-- the **AppImage** and the **.deb** are files downloaded from a release page,
-  and nothing updates them: the .deb is installed with ``apt install ./…``,
-  from no repository;
+- the **AppImage**, the **.deb** and the **.rpm** are files downloaded from a
+  release page, and nothing updates them: the two packages are installed
+  with ``apt install ./…``, ``dnf install ./…`` or ``zypper install ./…``,
+  from no repository. Both put the same tree in ``/opt/plico``, so they are
+  one channel, ``DEB``;
 - **pip** and a **checkout** are updated by whoever installed them, and are
   told nothing either;
 - the **AUR** package (``/usr/share/plico``) is updated by pacman and the AUR

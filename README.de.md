@@ -79,7 +79,7 @@ Komprimieren nutzt.
   einmal täglich, die eine neue Version mit einem Hinweis über der Seite und
   dem Eintrag *Hilfe → Plico herunterladen…* meldet. Sie ist **aus**, bis man
   sie einschaltet: ohne sie verbindet sich Plico mit nichts. Sie ist für die
-  Fälle gedacht, in denen nichts Plico aktualisiert (AppImage, `.deb`, pip);
+  Fälle gedacht, in denen nichts Plico aktualisiert (AppImage, `.deb`, `.rpm`, pip);
   beim AUR-Paket übernimmt das die Paketverwaltung
 - **Rückgängig/Wiederholen** komplett, gestützt auf `QUndoStack`
 - **Asynchrones Rendering** in einem separaten Thread, sodass die Oberfläche
@@ -406,7 +406,7 @@ bereits enthielt, werden nicht neu geschrieben: eine Seite, halb Text und
 halb Scan, endet nicht mit doppeltem Text.
 
 Sprachdaten (`*.traineddata`) kommen in
-`~/.local/share/plico/tessdata/`, ohne root; AppImage und `.deb` bringen
+`~/.local/share/plico/tessdata/`, ohne root; AppImage, `.deb` und `.rpm` bringen
 bereits Italienisch, Englisch, Spanisch, Französisch und Deutsch mit und
 schlagen die Oberflächensprache zusammen mit Englisch vor. Die
 Tesseract-Bibliothek muss vorhanden sein: auf einer Distribution ist es das
@@ -479,7 +479,7 @@ wurde, wird nicht mit einem signierten Dokument verwechselt.
 - pikepdf ≥ 9 (gezielte Kompression)
 - pyHanko ≥ 0.37 (PAdES-Signatur; bringt Kryptographie und Validierung mit)
 - Tesseract (Bibliothek, 4 oder 5) und mindestens eine Sprachdatei für OCR
-  (AppImage und `.deb` bringen die Sprachdaten mit)
+  (AppImage, `.deb` und `.rpm` bringen die Sprachdaten mit)
 
 ## Installation
 
@@ -501,6 +501,12 @@ Pakete für Linux x86_64, gebaut vom signierten Tag:
   AppImage, installiert in `/opt/plico` mit Menüeintrag und Icon;
   `sudo apt install ./plico_X.Y.Z_amd64.deb`. Dieselben Voraussetzungen wie
   das AppImage; aktualisiert sich nicht selbst.
+- **Fedora und openSUSE** (`plico-X.Y.Z-1.x86_64.rpm`): noch einmal derselbe
+  Inhalt, in `/opt/plico`; `sudo dnf install ./plico-X.Y.Z-1.x86_64.rpm` auf
+  Fedora, `sudo zypper install --allow-unsigned-rpm
+  ./plico-X.Y.Z-1.x86_64.rpm` auf openSUSE Tumbleweed und Leap 16 (die Datei
+  wird mit `SHA256SUMS` und dem Herkunftsnachweis unten geprüft, nicht mit
+  einer rpm-Signatur). Aktualisiert sich nicht selbst.
 - **Arch Linux**: das Paket `plico` aus dem AUR (`paru -S plico` oder ein
   anderer Helper) wird vom signierten Tag gebaut, den `makepkg` mit dem
   Release-Schlüssel prüft; das bereits gebaute Paket ist auch bei den
@@ -533,7 +539,7 @@ Er akzeptiert auch `file:///…`-URLs, die manche Launcher übergeben. Die
 
 Ein Release ist ein signiertes Tag `vX.Y.Z`: von dort prüft
 `.github/workflows/release.yml` Signatur und Version, baut und testet AppImage,
-`.deb` und Arch-Paket und hängt sie mit `SHA256SUMS` und einem
+`.deb`, `.rpm` und Arch-Paket und hängt sie mit `SHA256SUMS` und einem
 Herkunftsnachweis an das Release auf GitHub. Vor dem Tag prüft es, dass:
 
 - die Version in `pyproject.toml`, in `src/plico/__init__.py` und im letzten

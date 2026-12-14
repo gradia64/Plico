@@ -72,7 +72,7 @@ comprimerli.
   può accendere un controllo automatico, al massimo una volta al giorno, che
   annuncia la versione nuova con un avviso sopra la pagina e la voce *Aiuto →
   Scarica Plico…*. È **spento** finché non lo si accende: senza, Plico non si
-  collega a niente. Serve dove nessuno aggiorna Plico (AppImage, `.deb`, pip);
+  collega a niente. Serve dove nessuno aggiorna Plico (AppImage, `.deb`, `.rpm`, pip);
   con il pacchetto dell'AUR se ne occupa il gestore dei pacchetti
 - **Undo/Redo** completo grazie a `QUndoStack`
 - **Rendering asincrono** in un thread separato, quindi l'UI non si blocca mai
@@ -370,7 +370,7 @@ non vengono riscritte: una pagina metà testo e metà scansione non si ritrova i
 testo doppio.
 
 I dati di lingua (`*.traineddata`) si mettono in
-`~/.local/share/plico/tessdata/`, senza root; l'AppImage e il `.deb` portano
+`~/.local/share/plico/tessdata/`, senza root; l'AppImage, il `.deb` e l'`.rpm` portano
 già italiano, inglese, spagnolo, francese e tedesco, e propongono la lingua
 dell'interfaccia insieme all'inglese. La libreria Tesseract deve essere
 presente: su una distribuzione è il pacchetto `tesseract` / `libtesseract`.
@@ -439,7 +439,7 @@ firmato.
 - pikepdf ≥ 9 (compressione mirata)
 - pyHanko ≥ 0.37 (firma PAdES; porta con sé crittografia e validazione)
 - Tesseract (libreria, 4 o 5) e almeno un dato di lingua per l'OCR
-  (l'AppImage e il `.deb` portano i dati di lingua)
+  (l'AppImage, il `.deb` e l'`.rpm` portano i dati di lingua)
 
 ## Installazione
 
@@ -461,6 +461,12 @@ per Linux x86_64, costruiti dal tag firmato:
   dell'AppImage, installato in `/opt/plico` con il menu e l'icona;
   `sudo apt install ./plico_X.Y.Z_amd64.deb`. Stessi requisiti dell'AppImage;
   non si aggiorna da solo.
+- **Fedora e openSUSE** (`plico-X.Y.Z-1.x86_64.rpm`): ancora lo stesso
+  contenuto, in `/opt/plico`; `sudo dnf install ./plico-X.Y.Z-1.x86_64.rpm`
+  su Fedora, `sudo zypper install --allow-unsigned-rpm
+  ./plico-X.Y.Z-1.x86_64.rpm` su openSUSE Tumbleweed e Leap 16 (il file si
+  verifica con `SHA256SUMS` e l'attestazione qui sotto, non con una firma
+  dell'rpm). Non si aggiorna da solo.
 - **Arch Linux**: il pacchetto `plico` dell'AUR (`paru -S plico`, o un altro
   helper) si costruisce dal tag firmato, che `makepkg` verifica con la chiave
   di rilascio; il pacchetto già costruito è anche tra gli allegati della
@@ -491,8 +497,8 @@ Accetta anche gli URL `file:///…` che passano alcuni launcher. Il file
 ## Rilasciare
 
 Una release è un tag `vX.Y.Z` firmato: da lì `.github/workflows/release.yml`
-verifica la firma e la versione, costruisce e collauda AppImage, `.deb` e
-pacchetto Arch, e li allega alla release su GitHub con `SHA256SUMS` e
+verifica la firma e la versione, costruisce e collauda AppImage, `.deb`,
+`.rpm` e pacchetto Arch, e li allega alla release su GitHub con `SHA256SUMS` e
 un'attestazione di provenienza. Prima del tag controlla che:
 
 - la versione sia la stessa in `pyproject.toml`, in `src/plico/__init__.py` e

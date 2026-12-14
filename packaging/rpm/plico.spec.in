@@ -1,0 +1,81 @@
+# Spec di Plico per Fedora e openSUSE (Tumbleweed, Leap 16). Generata da
+# scripts/build-rpm.sh, che sostituisce i segnaposto @…@ e la costruisce in un
+# container Fedora.
+#
+# Come il .deb, il pacchetto è autosufficiente: l'albero dell'AppImage x86_64
+# (build/appimage/AppDir-x86_64, da scripts/build-appimage.sh, già collaudato
+# con la suite di test) messo in /opt/plico. I moduli Python delle
+# distribuzioni non bastano: pyHanko 0.37 vuole cryptography >= 48 e PyMuPDF
+# deve restare sotto la 2.0. Dal sistema vengono solo glibc e le librerie
+# grafiche di base, quelle che l'AppImage lascia al sistema.
+#
+# Le dipendenze le calcola rpm dai file ELF dell'albero (nomi come
+# libxkbcommon-x11.so.0()(64bit), uguali su Fedora e openSUSE), tolte le
+# librerie che l'albero porta con sé (@BUNDLED@). Il pacchetto non dichiara
+# di fornire nessuna libreria: quelle in /opt/plico sono solo sue.
+
+# l'albero è già pronto e collaudato: niente strip, debuginfo, bytecode,
+# riscrittura degli shebang né collegamenti build-id
+%global debug_package %{nil}
+%global __os_install_post %{nil}
+%global __brp_mangle_shebangs %{nil}
+%global _build_id_links none
+%global __provides_exclude_from ^/opt/plico/.*$
+%global __requires_exclude ^(@BUNDLED@|/usr/bin/.*|python.*)$
+# build riproducibile: date dal commit (SOURCE_DATE_EPOCH)
+%global source_date_epoch_from_changelog 0
+%global use_source_date_epoch_as_buildtime 1
+%global clamp_mtime_to_source_date_epoch 1
+%global _buildhost plico-build
+
+Name:           plico
+Version:        @VERSION@
+Release:        1
+Summary:        Native PDF editor for Linux (PySide6/Qt)
+License:        GPL-3.0-or-later AND AGPL-3.0-only AND LGPL-3.0-only AND MPL-2.0 AND Apache-2.0 AND MIT AND PSF-2.0
+URL:            https://github.com/gradia64/Plico
+ExclusiveArch:  x86_64
+
+BuildRequires:  desktop-file-utils
+
+# il Python incluso legge i fusi orari del sistema e pyHanko ne apre uno già
+# all'import (tzdata su Fedora, timezone su openSUSE); libcups per la stampa
+# la trova rpm dal plugin di Qt
+Requires:       (tzdata or timezone)
+Recommends:     (dejavu-sans-fonts or dejavu-fonts)
+
+%description
+Plico works on pages (rotate, delete, reorder, merge PDFs and images,
+extract), really removes the content under a redaction instead of covering
+it, fills in forms, edits text, makes scans searchable with OCR and signs
+with PAdES signatures. The PDF file is never touched until you save.
+
+The package is self-contained: Python, Qt, PyMuPDF, pikepdf, pyHanko and the
+OCR language data (Italian, English, French, German, Spanish) are in
+/opt/plico, the same as in the AppImage.
+
+%prep
+# niente sorgenti: l'albero arriva già costruito, qui serve solo la licenza
+%setup -q -c -T
+cp -p @LICENSE@ .
+
+%build
+# niente da compilare
+
+%install
+cp -a @STAGE@/. %{buildroot}/
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.gradia64.plico.desktop
+
+%files
+%license LICENSE
+/opt/plico/
+%{_bindir}/plico
+%{_datadir}/applications/io.github.gradia64.plico.desktop
+%{_datadir}/icons/hicolor/scalable/apps/io.github.gradia64.plico.svg
+%{_metainfodir}/io.github.gradia64.plico.metainfo.xml
+
+%changelog
+* @CHANGELOG_DATE@ gradia <gradia@disroot.org> - @VERSION@-1
+- Release @VERSION@: https://github.com/gradia64/Plico/releases

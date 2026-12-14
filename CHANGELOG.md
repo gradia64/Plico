@@ -6,6 +6,14 @@ versioni il [Semantic Versioning](https://semver.org/lang/it/).
 
 ## [Non rilasciato]
 
+### Aggiunto
+
+- **Pacchetto per Fedora e openSUSE** (`plico-X.Y.Z-1.x86_64.rpm`): lo stesso
+  contenuto dell'AppImage e del `.deb`, in `/opt/plico`, con menu e icona. Si
+  installa con `sudo dnf install ./plico-X.Y.Z-1.x86_64.rpm` su Fedora e
+  `sudo zypper install --allow-unsigned-rpm ./plico-X.Y.Z-1.x86_64.rpm` su
+  openSUSE Tumbleweed e Leap 16.
+
 ### Rimosso
 
 - **Il pacchetto Flatpak.** Le release non allegano più il bundle
