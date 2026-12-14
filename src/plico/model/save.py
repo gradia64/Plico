@@ -446,9 +446,21 @@ def _protection(model: DocumentModel, target: str) -> Protection | None:
     whoever opens the file could lift the restrictions (reported by a review).
     A file with only an owner password (an empty user password) gets an empty
     user password again: it used to be written back in the clear.
+
+    A file opened with its owner password keeps it as owner password, with
+    its real permissions (PyMuPDF reports all of them to the owner), and as
+    user password the one the user typed when asked (see
+    :func:`unknown_user_sources`); without it, the owner password opens it.
+    It used to become the user password of a file whose owner password
+    nobody knew, and the old user password stopped opening it (2026-12-14).
     """
     for source in model.sources_at(target):
         password = model.passwords.get(source)
+        if password:
+            permissions = owner_permissions(source, password)
+            if permissions is not None:
+                user = model.user_passwords.get(source) or password
+                return Protection(user, password, permissions)
         with open_for_reading(source, password) as doc:
             if not is_encrypted(doc):
                 continue
@@ -485,6 +497,8 @@ def unknown_owner_sources(model: DocumentModel, target: str) -> list[str]:
         if source in model.owner_passwords:
             continue
         password = model.passwords.get(source)
+        if password and owner_password_matches(source, password):
+            continue  # opened with the owner password: it is known
         if password:
             try:
                 with open_for_reading(source, password) as doc:
@@ -516,6 +530,59 @@ def print_forbidden(model: DocumentModel) -> list[str]:
         if forbids:
             found.append(path)
     return found
+
+
+def owner_permissions(path: str, password: str) -> int | None:
+    """The /P of the file at *path* when *password* is its owner password.
+
+    None when it is not (or the file cannot be read). Read with pikepdf: once
+    the owner password is given, PyMuPDF reports every permission as granted.
+    """
+    try:
+        with pikepdf.open(path, password=password) as pdf:
+            if pdf.is_encrypted and pdf.owner_password_matched:
+                return int(pdf.encryption.P)
+    except (pikepdf.PasswordError, OSError, pikepdf.PdfError):
+        pass
+    return None
+
+
+def user_password_matches(path: str, password: str) -> bool:
+    """Whether *password* opens the file at *path* without being its owner's."""
+    try:
+        with pikepdf.open(path, password=password) as pdf:
+            return not pdf.owner_password_matched
+    except (pikepdf.PasswordError, OSError, pikepdf.PdfError):
+        return False
+
+
+def _owner_only(path: str, password: str) -> bool:
+    """Whether *password* is the owner password of *path* and not its user one.
+
+    A file protected with nothing restricted has the same password for both:
+    the one the user typed is then the user password too.
+    """
+    try:
+        with pikepdf.open(path, password=password) as pdf:
+            return bool(pdf.owner_password_matched and not pdf.user_password_matched)
+    except (pikepdf.PasswordError, OSError, pikepdf.PdfError):
+        return False
+
+
+def unknown_user_sources(model: DocumentModel, target: str) -> list[str]:
+    """The sources at *target* opened with their owner password only.
+
+    Their user password is not known: writing over them keeps it valid only
+    if the user types it. The ones the window has already asked for are left
+    out.
+    """
+    return [
+        source
+        for source in model.sources_at(target)
+        if source not in model.user_passwords
+        and (password := model.passwords.get(source))
+        and _owner_only(source, password)
+    ]
 
 
 def owner_password_matches(path: str, password: str) -> bool:
@@ -719,9 +786,11 @@ def save_as(
         else:
             model.passwords.pop(target, None)
         model.owner_passwords[target] = protection.owner
+        model.user_passwords.pop(target, None)
     elif protection is None:
         model.passwords.pop(target, None)
         model.owner_passwords.pop(target, None)
+        model.user_passwords.pop(target, None)
 
 
 @dataclass

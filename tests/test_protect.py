@@ -1,5 +1,7 @@
 """File → Proteggi con password: a password chosen by the user, or none."""
 
+from pathlib import Path
+
 import pikepdf
 import pymupdf
 import pytest
@@ -185,3 +187,67 @@ def test_an_unknown_owner_password_does_not_become_the_user_s(qapp, tmp_path) ->
     fresh = DocumentModel()
     fresh.open(path, "utente")
     assert unknown_owner_sources(fresh, path) == []
+
+
+def _user_and_owner(path: str) -> None:
+    _plain(path + ".plain")
+    with pikepdf.open(path + ".plain") as pdf:
+        pdf.save(path, encryption=pikepdf.Encryption(
+            user="utente", owner="titolare", R=6,
+            allow=pikepdf.Permissions(print_lowres=False, print_highres=False),
+        ))
+
+
+def test_a_file_opened_as_owner_keeps_both_passwords(qapp, tmp_path) -> None:
+    # Opened with the owner password, a save made it the user password of a
+    # file whose owner password nobody knew, and the old user password no
+    # longer opened it.
+    from plico.model.save import unknown_user_sources
+
+    path = str(tmp_path / "protetto.pdf")
+    _user_and_owner(path)
+    model = DocumentModel()
+    model.open(path, "titolare")
+    assert unknown_user_sources(model, path) == [path]
+    model.user_passwords[path] = "utente"
+    assert unknown_user_sources(model, path) == []
+    save_as(model, path)
+    with pikepdf.open(path, password="titolare") as pdf:
+        assert pdf.owner_password_matched
+    with pikepdf.open(path, password="utente") as pdf:
+        assert not pdf.owner_password_matched and not pdf.allow.print_lowres
+    # Without the user password, the owner password opens it, still as owner.
+    model.user_passwords[path] = ""
+    save_as(model, path)
+    with pikepdf.open(path, password="titolare") as pdf:
+        assert pdf.owner_password_matched and not pdf.allow.print_lowres
+
+
+def test_the_window_asks_the_opening_password_once(window, qapp, tmp_path, monkeypatch) -> None:
+    from PySide6.QtWidgets import QInputDialog
+
+    path = str(tmp_path / "protetto.pdf")
+    _user_and_owner(path)
+    monkeypatch.setattr(window, "_ask_password", lambda *a, **k: "titolare")
+    answers = iter([("sbagliata", True), ("utente", True)])
+    asked = []
+    monkeypatch.setattr(QInputDialog, "getText", lambda *a, **k: asked.append(a) or next(answers))
+    assert window.open_path(path)
+    assert window._save_to(path)
+    assert window._save_to(path)
+    assert len(asked) == 2  # the wrong one and the right one, then never again
+    with pikepdf.open(path, password="utente") as pdf:
+        assert not pdf.owner_password_matched
+
+
+def test_cancelling_the_opening_password_saves_nothing(window, qapp, tmp_path, monkeypatch) -> None:
+    from PySide6.QtWidgets import QInputDialog
+
+    path = str(tmp_path / "protetto.pdf")
+    _user_and_owner(path)
+    before = Path(path).read_bytes()
+    monkeypatch.setattr(window, "_ask_password", lambda *a, **k: "titolare")
+    monkeypatch.setattr(QInputDialog, "getText", lambda *a, **k: ("", False))
+    assert window.open_path(path)
+    assert not window._save_to(path)
+    assert Path(path).read_bytes() == before
